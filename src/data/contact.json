@@ -1,0 +1,80 @@
+{
+  "hero": {
+    "title": "Contact us",
+    "description": "Lorem ipsum dolor sit amet consectetur. Et ut faucibus massa tristique nam pellentesque. Condi",
+    "backgroundImage": "/contact/contacthero.png"
+  },
+  "contactInfo": {
+    "title": "Contact us",
+    "description": "Lorem ipsum dolor sit amet consectetur. Et ut faucibus massa tristique nam pellentesque.",
+    "phone": {
+      "label": "Call us",
+      "numbers": [
+        "+971 800722335",
+        "+971 800722335"
+      ]
+    },
+    "website": {
+      "label": "Connect us",
+      "url": "www.pharmc.ae"
+    },
+    "visit": {
+      "label": "Visit Us",
+      "address": "123 Health Street, Wellness City, USA"
+    }
+  },
+  "form": {
+    "fields": {
+      "name": "Name",
+      "email": "Email",
+      "phone": "Phone number",
+      "message": "Message",
+      "placeholder": "Type your message..."
+    },
+    "terms": "I accept the Terms",
+    "submit": "Submit"
+  },
+  "ctaBanner": {
+    "title": "Get the right guidance for your health",
+    "description": "Lorem ipsum dolor sit amet consectetur. Et ut faucibus massa tristique nam pellentesque.",
+    "button": "About us",
+    "image": "/homebranch.png"
+  },
+  "faq": {
+    "title": "Frequently Asked Questions",
+    "description": "Lorem ipsum dolor sit amet consectetur adipiscing elit. Suspendisse varius enim in eros elementum tristique.",
+    "button": "Submit",
+    "questions": [
+      {
+        "id": 1,
+        "question": "Can I access my medical reports online?",
+        "answer": "Lorem ipsum dolor sit amet consectetur. Et ut faucibus massa tristique nam pellentesque."
+      },
+      {
+        "id": 2,
+        "question": "Question text goes here",
+        "answer": "Lorem ipsum dolor sit amet consectetur. Et ut faucibus massa tristique nam pellentesque."
+      },
+      {
+        "id": 3,
+        "question": "Question text goes here",
+        "answer": "Lorem ipsum dolor sit amet consectetur. Et ut faucibus massa tristique nam pellentesque."
+      },
+      {
+        "id": 4,
+        "question": "Question text goes here",
+        "answer": "Lorem ipsum dolor sit amet consectetur. Et ut faucibus massa tristique nam pellentesque."
+      },
+      {
+        "id": 5,
+        "question": "Question text goes here",
+        "answer": "Lorem ipsum dolor sit amet consectetur. Et ut faucibus massa tristique nam pellentesque."
+      }
+    ]
+  },
+  "footerCTA": {
+    "title": "Ready for a Healthier Tomorrow?",
+    "description": "Join thousands of satisfied customers who trust Medon Pharmacy for their healthcare needs.",
+    "button": "Find Branch"
+  }
+}

@@ -1,0 +1,55 @@
+import React from "react";
+import aboutData from "@/data/about.json";
+
+const CoreValues = () => {
+  const { coreValues } = aboutData;
+
+  return (
+    <section className="bg-[#162544] py-16 md:py-24 px-4 md:px-12">
+      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
+        
+        {/* Left Side: Title and Intro */}
+        <div className="flex flex-col text-center lg:text-left">
+          <h2 className="text-white text-3xl md:text-5xl font-semibold mb-6 md:mb-8 text-center lg:text-left">
+            {coreValues.title}
+          </h2>
+          <p className="text-slate-300 text-base md:text-xl leading-relaxed max-w-md mx-auto lg:mx-0">
+            {coreValues.description}
+          </p>
+        </div>
+
+        {/* Right Side: Grid of Values and Image */}
+        <div className="flex flex-col gap-10 md:gap-12">
+          {/* Values Grid */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 md:gap-x-12 gap-y-8 md:gap-y-12">
+            {coreValues.items.map((item: any, idx: number) => (
+              <div key={idx} className="flex flex-col text-center sm:text-left">
+                <span className="text-[#00A1E4] text-base md:text-lg font-bold mb-3 md:mb-4">
+                  {item.id}
+                </span>
+                <h3 className="text-white text-xl md:text-2xl font-bold mb-2 md:mb-3">
+                  {item.title}
+                </h3>
+                <p className="text-slate-300 text-sm md:text-base leading-relaxed">
+                  {item.description}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          {/* Bottom Image */}
+          <div className="w-full rounded-[24px] overflow-hidden shadow-2xl md:mt-4">
+            <img 
+              src={coreValues.image} 
+              alt="Pharmacists at work" 
+              className="w-full h-auto object-cover"
+            />
+          </div>
+        </div>
+
+      </div>
+    </section>
+  );
+};
+
+export default CoreValues;

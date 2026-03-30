@@ -1,0 +1,87 @@
+"use client";
+
+import React, { useState } from "react";
+import { ChevronDown, ChevronUp, Send } from "lucide-react";
+import contactData from "@/data/contact.json";
+
+interface FAQItem {
+  id: number;
+  question: string;
+  answer: string;
+}
+
+interface FAQData {
+  title: string;
+  description: string;
+  button: string;
+  questions: FAQItem[];
+}
+
+interface FAQSectionProps {
+  faqData?: FAQData;
+}
+
+const FAQSection: React.FC<FAQSectionProps> = ({ faqData }) => {
+  const data = faqData || contactData.faq;
+  const [openId, setOpenId] = useState<number | null>(1);
+
+  const toggle = (id: number) => {
+    setOpenId(openId === id ? null : id);
+  };
+
+  return (
+    <section className="py-16 md:py-24 bg-white px-4 sm:px-6 lg:px-8">
+      <div className="max-w-7xl mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20">
+          {/* Left Side: Content */}
+          <div className="space-y-6 md:space-y-8 text-center lg:text-left">
+            <h2 className="text-3xl md:text-5xl font-semibold text-primary-navy font-plus-jakarta leading-tight ">
+              {data.title}
+            </h2>
+            <p className="text-text-secondary font-satoshi leading-relaxed max-w-sm mx-auto lg:mx-0 text-sm md:text-base">
+              {data.description}
+            </p>
+            <div className="pt-2 md:pt-4">
+              <button className="inline-flex items-center gap-3 bg-primary-navy text-white px-8 py-4 rounded-xl font-bold font-plus-jakarta hover:bg-opacity-90 transition group shadow-lg">
+                {data.button}
+                <div className="w-6 h-6 bg-primary-blue rounded-full flex items-center justify-center transition-transform group-hover:translate-x-1">
+                  <Send className="w-3 h-3 text-white" />
+                </div>
+              </button>
+            </div>
+          </div>
+ 
+          {/* Right Side: Accordion */}
+          <div className="space-y-4">
+            {data.questions.map((item) => (
+              <div key={item.id} className="border-b border-gray-100 last:border-0">
+                <button 
+                  onClick={() => toggle(item.id)}
+                  className="w-full py-5 md:py-6 flex items-center justify-between text-left hover:bg-gray-50 transition px-4 rounded-lg gap-4"
+                >
+                  <span className="text-base md:text-lg font-bold text-primary-navy font-plus-jakarta leading-snug">
+                    {item.question}
+                  </span>
+                  {openId === item.id ? (
+                    <ChevronUp className="w-5 h-5 text-primary-blue shrink-0 transition-transform" />
+                  ) : (
+                    <ChevronDown className="w-5 h-5 text-primary-navy/40 shrink-0 transition-transform" />
+                  )}
+                </button>
+                {openId === item.id && (
+                  <div className="px-4 pb-6 animate-in fade-in slide-in-from-top-2 duration-300">
+                    <p className="text-text-secondary font-satoshi text-sm md:text-base leading-relaxed">
+                      {item.answer}
+                    </p>
+                  </div>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default FAQSection;

@@ -1,0 +1,75 @@
+{
+  "hero": {
+    "title": "Our Services",
+    "description": "PharmC is evolving. We are currently building a new digital experience to better serve our community across the UAE and the GCC",
+    "backgroundImage": "/service/hero.png"
+  },
+  "servicesSection": {
+    "title": "Pharm C Services",
+    "description": "Lorem ipsum dolor sit amet consectetur. Et ut faucibus massa tristique nam pellentesque. Condi",
+    "leftColumn": [
+      {
+        "title": "24x7 Online Pharmacy Services",
+        "description": "We provide a fully operational 24x7 online pharmacy service designed for convenience, speed, and reliability."
+      },
+      {
+        "title": "Free Express Delivery Service",
+        "description": "We pride ourselves on offering one of the fastest delivery services across our coverage areas."
+      }
+    ],
+    "middleImage": "/service/services.png",
+    "rightColumn": [
+      {
+        "title": "Payment Methods Accepted",
+        "description": "We provide flexible and secure payment options for customer convenience cash, debit card, credit card, tabby"
+      },
+      {
+        "title": "Insurance Network Coverage",
+        "description": "We are empaneled with major insurance providers across the UAE, ensuring seamless claim processing and hassle-free service for insured customers."
+      }
+    ],
+    "stats": [
+      {
+        "value": 60,
+        "suffix": "+",
+        "label": "Authentic medicines",
+        "icon": "flask"
+      },
+      {
+        "value": 2000,
+        "suffix": "+",
+        "label": "Customers/day",
+        "icon": "users"
+      },
+      {
+        "value": 50,
+        "suffix": "+",
+        "label": "Pharmacists",
+        "icon": "user-check"
+      },
+      {
+        "value": 10,
+        "suffix": "+",
+        "label": "Branches",
+        "icon": "map-pin"
+      }
+    ]
+  },
+  "periodTrackerInfo": {
+    "title": "How Our Period Calculator Works",
+    "steps": [
+      {
+        "number": 1,
+        "text": "Enter the first day of your last period."
+      },
+      {
+        "number": 2,
+        "text": "Enter your average cycle length."
+      },
+      {
+        "number": 3,
+        "text": "View your predicted next period, ovulation day, and fertile window."
+      }
+    ]
+  }
+}

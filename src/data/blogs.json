@@ -1,0 +1,99 @@
+{
+  "hero": {
+    "title": "Blogs",
+    "description": "Lorem ipsum dolor sit amet consectetur. Et ut faucibus massa tristique nam pellentesque. Condi",
+    "backgroundImage": "/home/corevalues.jpg"
+  },
+  "blogList": {
+    "title": "Our Blogs",
+    "description": "Lorem ipsum dolor sit amet consectetur. Et ut faucibus massa tristique nam pellentesque.",
+    "blogs": [
+      {
+        "title": "Stay informed about your health and medicines.",
+        "date": "Jan 10, 2026",
+        "readTime": "5 min read",
+        "image": "/home/blog1.png"
+      },
+      {
+        "title": "Your everyday guide to better health and wellness.",
+        "date": "Jan 10, 2026",
+        "readTime": "5 min read",
+        "image": "/home/blog2.png"
+      },
+      {
+        "title": "Trusted guidance from pharmacy professionals.",
+        "date": "Jan 10, 2026",
+        "readTime": "5 min read",
+        "image": "/home/blog3.png"
+      },
+      {
+        "title": "Stay informed about your health and medicines.",
+        "date": "Jan 10, 2026",
+        "readTime": "5 min read",
+        "image": "/home/blog2.png"
+      },
+      {
+        "title": "Your everyday guide to better health and wellness.",
+        "date": "Jan 10, 2026",
+        "readTime": "5 min read",
+        "image": "/home/blog3.png"
+      },
+      {
+        "title": "Trusted guidance from pharmacy professionals.",
+        "date": "Jan 10, 2026",
+        "readTime": "5 min read",
+        "image": "/home/blog1.png"
+      },
+      {
+        "title": "Stay informed about your health and medicines.",
+        "date": "Jan 10, 2026",
+        "readTime": "5 min read",
+        "image": "/home/blog3.png"
+      },
+      {
+        "title": "Your everyday guide to better health and wellness.",
+        "date": "Jan 10, 2026",
+        "readTime": "5 min read",
+        "image": "/home/blog1.png"
+      },
+      {
+        "title": "Trusted guidance from pharmacy professionals.",
+        "date": "Jan 10, 2026",
+        "readTime": "5 min read",
+        "image": "/home/blog2.png"
+      }
+    ]
+  },
+  "faq": {
+    "title": "Frequently Asked Questions",
+    "description": "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse varius enim in eros elementum tristique.",
+    "button": "Submit",
+    "questions": [
+      {
+        "id": 1,
+        "question": "Can I access my medical reports online?",
+        "answer": "Lorem ipsum dolor sit amet consectetur. Et ut faucibus massa tristique nam pellentesque."
+      },
+      {
+        "id": 2,
+        "question": "Question text goes here",
+        "answer": "Lorem ipsum dolor sit amet consectetur. Et ut faucibus massa tristique nam pellentesque."
+      },
+      {
+        "id": 3,
+        "question": "Question text goes here",
+        "answer": "Lorem ipsum dolor sit amet consectetur. Et ut faucibus massa tristique nam pellentesque."
+      },
+      {
+        "id": 4,
+        "question": "Question text goes here",
+        "answer": "Lorem ipsum dolor sit amet consectetur. Et ut faucibus massa tristique nam pellentesque."
+      }
+    ]
+  },
+  "cta": {
+    "title": "Ready for a Healthier Tomorrow?",
+    "description": "Join thousands of satisfied customers who trust Medan Pharmacy for their healthcare needs.",
+    "buttonText": "Find Branch"
+  }
+}

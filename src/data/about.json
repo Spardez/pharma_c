@@ -1,0 +1,117 @@
+{
+  "hero": {
+    "title": "Welcome to Pharma C",
+    "description": "We are currently building a new digital experience to better serve our community across the UAE and the GCC",
+    "image": "/about/abouthero.png"
+  },
+  "story": {
+    "title": "More Than a Pharmacy. A Promise of Care.",
+    "paragraphs": [
+      "Founded in the UAE in 2012, PharmC began with a simple and heartfelt belief: healthcare should feel humane, not transactional.",
+      "What started as a community-focused pharmacy initiative grew into a trusted group of pharmacy outlets, guided by clinical integrity, patient relationships, and a clear understanding of everyday health needs.",
+      "Today, that strong foundation evolves into PharmC — a renewed identity shaped by experience, strengthened systems, and a forward-looking vision. As a growing pharmacy chain in the UAE, PharmC is steadily expanding its role, moving beyond retail pharmacy toward becoming a comprehensive healthcare provider across the GCC in the years ahead."
+    ]
+  },
+  "features": [
+    { "title": "Certified pharmacists", "icon": "check-circle" },
+    { "title": "Personalized guidance", "icon": "hand" },
+    { "title": "Transparent & fair pricing", "icon": "lightbulb" },
+    { "title": "Fast & reliable service", "icon": "users" }
+  ],
+  "coreValues": {
+    "title": "Our Core Values",
+    "description": "Lorem ipsum dolor sit amet consectetur. Et ut faucibus massa tristique nam pellentesque. Condi",
+    "items": [
+      {
+        "id": "01",
+        "title": "Care First",
+        "description": "Your health comes before profit. Always."
+      },
+      {
+        "id": "02",
+        "title": "Honest Always",
+        "description": "We tell the truth and recommend only what you need—never push unnecessary products."
+      },
+      {
+        "id": "03",
+        "title": "Trust Through Quality",
+        "description": "Every product, every piece of advice—reliable, safe, and proven."
+      },
+      {
+        "id": "04",
+        "title": "Educate & Empower",
+        "description": "We help you understand your health so you can make confident decisions."
+      }
+    ],
+    "image": "/home/corevalues.jpg"
+  },
+  "mission": {
+    "title": "Mission",
+    "description": "Your health is our purpose. We care for you like family—offering honest advice, clear guidance, and only what you truly need.",
+    "image": "/about/aboutmission.png"
+  },
+  "vision": {
+    "title": "Vision",
+    "description": "To be the most trusted pharmacy across the GCC and beyond—where every person feels like family, and healthcare is done the right way.",
+    "image": "/about/aboutvision.jpg"
+  },
+  "timeline": {
+    "title": "Our Milestones",
+    "description": "Over a decade of dedicated healthcare service in the UAE.",
+    "items": [
+      {
+        "year": "2021",
+        "title": "First Product Launch",
+        "description": "Lorem ipsum dolor sit amet conse Lorem ipsum dolor sit amet cectetur. Lorem"
+      },
+      {
+        "year": "2022",
+        "title": "Expansion to Sharjah",
+        "description": "Lorem ipsum dolor sit amet conse Lorem ipsum dolor sit amet cectetur. Lorem",
+        "image": "/about/timeline.jpg"
+      },
+      {
+        "year": "2023",
+        "title": "Award for Excellence",
+        "description": "Lorem ipsum dolor sit amet conse Lorem ipsum dolor sit amet cectetur. Lorem"
+      },
+      {
+        "year": "2024",
+        "title": "Digital Transformation",
+        "description": "Lorem ipsum dolor sit amet conse Lorem ipsum dolor sit amet cectetur. Lorem"
+      }
+    ]
+  },
+  "biography": {
+    "title": "Founder's Biography",
+    "description": "Lorem ipsum dolor sit amet consectetur. Et ut faucibus massa tristique nam pellentesque. Condi",
+    "name": "Abdul Rasheed",
+    "role": "Founder of PharmC group",
+    "bio": [
+      "Abdul Rasheed, Founder of PharmC Group, grew up in a small village in central Kerala where strong community values shaped his outlook on life. When he moved to the UAE to begin his career as a pharmacist, he carried those values with him — serving patients with empathy, listening to their concerns, and understanding that reassurance can be as important as medicine. These early experiences shaped his belief that healthcare is not just a service, but a responsibility toward people and communities.",
+      "In 2012, driven by this vision, he stepped into entrepreneurship and helped build a retail pharmacy venture that grew into a 25-branch network. Known for his people-first leadership, Abdul Rasheed focuses on creating teams that feel valued and supported, believing that empowered caregivers provide better patient care. Today, he leads PharmC's expansion across the UAE and GCC while pursuing a broader vision of clinics, hospitals, and healthcare education platforms that bring compassionate, high-quality care to more communities."
+    ],
+    "image": "/about/abdulrasheed.png"
+  },
+  "whyChoose": {
+    "title": "Why Choose PharmC",
+    "description": "PharmC combines global pharmacy standards with the warmth of neighborhood care, where pharmacists know you by name—not just your prescription. Led by experienced pharmaceutical professionals with strong GCC healthcare expertise, PharmC is built on professionalism, strict safety standards, and trusted service.",
+    "points": [
+      "Certified pharmacists delivering safe care",
+      "Skilled teams with global pharmacy expertise",
+      "Personalized care with attentive, unrushed service",
+      "Transparent and fair pricing you can trust",
+      "Fast, reliable service for a smooth experience",
+      "Community care, in-store and online"
+    ],
+    "images": [
+      "https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=800&q=80",
+      "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400&q=80"
+    ]
+  },
+  "team": {
+    "title": "Meet our Team",
+    "description": "Our dedicated professionals are here to provide the highest standard of care and expertise.",
+    "image": "/about/team.png"
+  }
+}

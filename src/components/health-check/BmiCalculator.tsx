@@ -1,0 +1,237 @@
+"use client";
+
+import React, { useState } from "react";
+import { Calculator, Heart, User, ArrowUp, Weight, ArrowRight, Download, Smile, Info } from "lucide-react";
+import BmiReportModal from "./BmiReportModal";
+
+
+const BmiCalculator = () => {
+  const [name, setName] = useState("");
+  const [height, setHeight] = useState("");
+  const [weight, setWeight] = useState("");
+  const [gender, setGender] = useState<"male" | "female" | null>(null);
+  const [result, setResult] = useState<{
+    bmi: number;
+    category: string;
+    color: string;
+  } | null>(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
+  const calculateBMI = () => {
+    if (!height || !weight) return;
+
+    const h = parseFloat(height) / 100;
+    const w = parseFloat(weight);
+    const bmiValue = parseFloat((w / (h * h)).toFixed(1));
+
+    let category = "";
+    let color = "";
+
+    if (bmiValue < 18.5) {
+      category = "Underweight";
+      color = "text-blue-500";
+    } else if (bmiValue >= 18.5 && bmiValue < 25) {
+      category = "Normal Weight";
+      color = "text-green-500";
+    } else if (bmiValue >= 25 && bmiValue < 30) {
+      category = "Overweight";
+      color = "text-orange-500";
+    } else {
+      category = "Obese";
+      color = "text-red-500";
+    }
+
+    setResult({ bmi: bmiValue, category, color });
+  };
+
+  const resetCalculator = () => {
+    setName("");
+    setHeight("");
+    setWeight("");
+    setGender(null);
+    setResult(null);
+  };
+
+  return (
+    <section className="py-16 md:py-24 bg-white px-4">
+      <div className="max-w-4xl mx-auto text-center mb-12">
+        <h2 className="text-3xl md:text-5xl font-bold text-primary-navy mb-4">
+          Free BMI Calculator – Check Your Body Mass Index
+        </h2>
+        <p className="text-text-secondary text-lg">
+          Calculate your BMI instantly and get personalized health insights based on your height and weight.
+        </p>
+      </div>
+
+      <div className="max-w-4xl mx-auto bg-white rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.05)] border border-gray-100 overflow-hidden">
+        <div className="p-8 md:p-12">
+          {/* Header */}
+          <div className="flex items-center gap-4 mb-10">
+            <div className="w-14 h-14 bg-primary-blue rounded-2xl flex items-center justify-center text-white shadow-lg shadow-primary-blue/20">
+              <Calculator className="w-8 h-8" />
+            </div>
+            <div>
+              <h3 className="text-2xl font-bold text-primary-blue">BMI Calculator</h3>
+              <p className="text-text-secondary flex items-center gap-1.5 text-sm font-medium">
+                <Heart className="w-4 h-4 text-primary-blue" />
+                Track your health metrics
+              </p>
+            </div>
+          </div>          <div className="space-y-6">
+            {/* Name */}
+            <div className="space-y-2 text-left">
+              <label className="flex items-center gap-2 text-sm font-bold text-primary-navy px-1">
+                <User className="w-4 h-4 text-primary-blue" />
+                Name (Optional)
+              </label>
+              <input
+                type="text"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder="Enter your Name"
+                className="w-full bg-[#f8f9fa] border-none rounded-xl p-4 text-primary-navy placeholder:text-gray-400 focus:ring-2 focus:ring-primary-blue transition-all"
+              />
+            </div>
+
+            <div className="space-y-6">
+              {/* Height */}
+              <div className="space-y-2 text-left">
+                <label className="flex items-center gap-2 text-sm font-bold text-primary-navy px-1">
+                  <ArrowUp className="w-4 h-4 text-primary-blue" />
+                  Height (cm)
+                </label>
+                <input
+                  type="number"
+                  value={height}
+                  onChange={(e) => setHeight(e.target.value)}
+                  placeholder="e.g. 175"
+                  className="w-full bg-[#f8f9fa] border-none rounded-xl p-4 text-primary-navy placeholder:text-gray-400 focus:ring-2 focus:ring-primary-blue transition-all"
+                />
+              </div>
+
+              {/* Weight */}
+              <div className="space-y-2 text-left">
+                <label className="flex items-center gap-2 text-sm font-bold text-primary-navy px-1">
+                  <Weight className="w-4 h-4 text-primary-blue" />
+                  Weight (kg)
+                </label>
+                <input
+                  type="number"
+                  value={weight}
+                  onChange={(e) => setWeight(e.target.value)}
+                  placeholder="e.g. 70"
+                  className="w-full bg-[#f8f9fa] border-none rounded-xl p-4 text-primary-navy placeholder:text-gray-400 focus:ring-2 focus:ring-primary-blue transition-all"
+                />
+              </div>
+            </div>
+
+            {/* Gender */}
+            <div className="space-y-4 text-left">
+              <label className="text-sm font-bold text-primary-navy px-1">Gender</label>
+              <div className="grid grid-cols-2 gap-4">
+                <button
+                  onClick={() => setGender("male")}
+                  className={`py-4 rounded-xl font-bold transition-all ${
+                    gender === "male"
+                      ? "bg-primary-blue text-white shadow-lg shadow-primary-blue/30"
+                      : "bg-white border-2 border-primary-blue/20 text-primary-blue hover:bg-primary-blue/5"
+                  }`}
+                >
+                  Male
+                </button>
+                <button
+                  onClick={() => setGender("female")}
+                  className={`py-4 rounded-xl font-bold transition-all ${
+                    gender === "female"
+                      ? "bg-primary-blue text-white shadow-lg shadow-primary-blue/30"
+                      : "bg-white border-2 border-primary-blue/20 text-primary-blue hover:bg-primary-blue/5"
+                  }`}
+                >
+                  Female
+                </button>
+              </div>
+            </div>
+
+            {/* Submit */}
+            <div className="pt-4">
+              <button
+                onClick={calculateBMI}
+                disabled={!height || !weight}
+                className="w-full bg-primary-navy text-white py-4 rounded-xl font-bold flex items-center justify-center gap-2 hover:bg-[#1a2b4d] active:scale-[0.98] transition-all disabled:opacity-50 disabled:cursor-not-allowed group shadow-xl shadow-primary-navy/20"
+              >
+                <Calculator className="w-5 h-5" />
+                Calculate BMI
+                <div className="bg-primary-blue rounded-full p-1 ml-1">
+                  <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
+                </div>
+              </button>
+            </div>
+          </div>
+
+          {result && (
+            <div className="mt-12 pt-12 border-t border-gray-100 space-y-12 animate-in fade-in slide-in-from-bottom-4 duration-500">
+              {/* BMI Result Display */}
+              <div className="text-center space-y-4">
+                <div className="inline-flex items-center justify-center w-24 h-24 bg-primary-blue/10 rounded-full mb-2">
+                  <Smile className="w-16 h-16 text-primary-blue" />
+                </div>
+                <div className="text-6xl md:text-7xl font-bold text-primary-navy">{result.bmi}</div>
+                <div className={`text-2xl md:text-3xl font-bold ${result.color}`}>{result.category}</div>
+                <p className="max-w-md mx-auto text-text-secondary leading-relaxed pt-2 font-medium">
+                  {result.category === "Normal Weight" 
+                    ? "Great job! You are in a healthy weight range. Keep maintaining your healthy lifestyle."
+                    : "Based on your BMI, you are in the " + result.category.toLowerCase() + " category. Consider consulting a healthcare professional for personalized advice."}
+                </p>
+                
+                <button
+                  onClick={() => setIsModalOpen(true)}
+                  className="mt-4 bg-primary-blue text-white px-8 py-4 rounded-xl font-bold flex items-center justify-center gap-2 mx-auto hover:bg-[#208ee3] transition-all shadow-lg shadow-primary-blue/20 active:scale-95"
+                >
+                  <Download className="w-5 h-5" />
+                  Download Result PDF
+                </button>
+              </div>
+
+              {/* Health Insights */}
+              <div className="bg-[#f8f9fa] rounded-[24px] p-8 md:p-10 text-left border border-gray-100">
+                <div className="flex items-center gap-3 mb-8">
+                  <div className="w-8 h-8 bg-primary-blue/20 rounded-lg flex items-center justify-center">
+                    <Info className="w-5 h-5 text-primary-blue" />
+                  </div>
+                  <h4 className="text-xl font-bold text-primary-navy">Health Insights & Tips</h4>
+                </div>
+                
+                <ul className="space-y-5">
+                  <li className="flex items-start gap-4">
+                    <div className="w-1.5 h-1.5 bg-primary-blue rounded-full mt-2.5 flex-shrink-0" />
+                    <p className="text-text-secondary font-medium leading-relaxed">Maintain your current healthy eating habits with balanced meals</p>
+                  </li>
+                  <li className="flex items-start gap-4">
+                    <div className="w-1.5 h-1.5 bg-primary-blue rounded-full mt-2.5 flex-shrink-0" />
+                    <p className="text-text-secondary font-medium leading-relaxed">Continue regular physical activity - aim for at least 150 minutes of moderate exercise per week</p>
+                  </li>
+                  <li className="flex items-start gap-4">
+                    <div className="w-1.5 h-1.5 bg-primary-blue rounded-full mt-2.5 flex-shrink-0" />
+                    <p className="text-text-secondary font-medium leading-relaxed">Stay hydrated by drinking 8-10 glasses of water daily</p>
+                  </li>
+                  <li className="flex items-start gap-4">
+                    <div className="w-1.5 h-1.5 bg-primary-blue rounded-full mt-2.5 flex-shrink-0" />
+                    <p className="text-text-secondary font-medium leading-relaxed">Get 7-9 hours of quality sleep each night</p>
+                  </li>
+                  <li className="flex items-start gap-4">
+                    <div className="w-1.5 h-1.5 bg-primary-blue rounded-full mt-2.5 flex-shrink-0" />
+                    <p className="text-text-secondary font-medium leading-relaxed">Practice stress management through meditation, yoga, or other relaxation techniques</p>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          )}
+        </div>
+      </div>
+
+      <BmiReportModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
+    </section>
+  );
+};
+
+export default BmiCalculator;

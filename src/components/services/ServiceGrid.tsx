@@ -1,0 +1,84 @@
+"use client";
+
+import React from "react";
+import Image from "next/image";
+import servicesData from "@/data/services.json";
+
+const ServiceGrid = () => {
+  const { servicesSection } = servicesData;
+
+  return (
+    <section className="py-16 md:py-24 bg-white">
+      <div className="container mx-auto px-4 md:px-6">
+        {/* Section Header */}
+        <div className="text-center max-w-2xl mx-auto mb-12 md:mb-16">
+          <h2 className="text-3xl md:text-5xl font-bold text-primary-navy font-plus-jakarta mb-4 md:mb-6">
+            {servicesSection.title}
+          </h2>
+          <p className="text-text-secondary font-satoshi text-sm md:text-base leading-relaxed">
+            {servicesSection.description}
+          </p>
+        </div>
+ 
+        {/* 3-Column Grid */}
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 md:gap-12 items-stretch">
+          {/* Left Column */}
+          <div className="bg-white rounded-3xl border border-gray-200 p-6 md:p-10 shadow-sm hover:shadow-md transition-all h-full flex flex-col order-1">
+            <div className="flex flex-col justify-between h-full">
+              {servicesSection.leftColumn.map((service: any, index: number) => (
+                <React.Fragment key={index}>
+                  <div className="py-4 md:py-6 first:pt-0 last:pb-0">
+                    <h3 className="text-lg md:text-2xl font-semibold text-primary-navy mb-2 md:mb-4">
+                      {service.title}
+                    </h3>
+                    <p className="text-text-secondary text-xs md:text-sm leading-relaxed">
+                      {service.description}
+                    </p>
+                  </div>
+ 
+                  {index < servicesSection.leftColumn.length - 1 && (
+                    <div className="border-t border-gray-200 my-4 md:my-6" />
+                  )}
+                </React.Fragment>
+              ))}
+            </div>
+          </div>
+ 
+          {/* Middle Column (Image) */}
+          <div className="relative min-h-[300px] md:min-h-[400px] h-auto rounded-3xl md:rounded-[2.5rem] overflow-hidden shadow-xl order-2">
+            <Image
+              src={servicesSection.middleImage}
+              alt="Pharmacist"
+              fill
+              className="object-cover"
+            />
+          </div>
+ 
+          {/* Right Column */}
+          <div className="bg-white rounded-3xl border border-gray-200 p-6 md:p-10 shadow-sm hover:shadow-md transition-all h-full flex flex-col order-3">
+            <div className="flex flex-col justify-between h-full">
+              {servicesSection.rightColumn.map((service: any, index: number) => (
+                <React.Fragment key={index}>
+                  <div className="py-4 md:py-6 first:pt-0 last:pb-0">
+                    <h3 className="text-lg md:text-2xl font-semibold text-primary-navy mb-2 md:mb-4">
+                      {service.title}
+                    </h3>
+                    <p className="text-text-secondary text-xs md:text-sm leading-relaxed">
+                      {service.description}
+                    </p>
+                  </div>
+ 
+                  {index < servicesSection.rightColumn.length - 1 && (
+                    <div className="border-t border-gray-200 my-4 md:my-6" />
+                  )}
+                </React.Fragment>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default ServiceGrid;

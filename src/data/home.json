@@ -1,0 +1,285 @@
+{
+  "header": {
+    "logo": "/logo/pharma_logo.png",
+    "nav": [
+      {
+        "label": "Home",
+        "href": "/"
+      },
+      {
+        "label": "About us",
+        "href": "/about"
+      },
+      {
+        "label": "Services",
+        "href": "/services"
+      },
+      {
+        "label": "Health check",
+        "href": "#",
+        "dropdown": [
+          { "label": "BMI Calculator", "href": "/health-check/bmi-calculator" },
+          { "label": "Period Tracker", "href": "/health-check/period-tracker" }
+        ]
+      },
+      {
+        "label": "Branches",
+        "href": "/branches"
+      },
+      {
+        "label": "Blogs",
+        "href": "/blogs"
+      },
+      {
+        "label": "Career",
+        "href": "/career"
+      },
+      {
+        "label": "Contact us",
+        "href": "/contact"
+      }
+    ],
+    "cta": "Our Branches"
+  },
+  "heroSlides": [
+    {
+      "badge": "THE TIME IS RIGHT TO",
+      "title": "Where Pharmacy Meets True Care.",
+      "description": "Experience personalized treatments & advanced healthcare solutions.",
+      "image": "/banner1.png",
+      "thumbnail": "/banner2.png",
+      "action": "About us",
+      "subCard": {
+        "title": "The care you deserve",
+        "linkText": "Who we are"
+      }
+    },
+    {
+      "badge": "WE CARE BEYOND",
+      "title": "Personalized Care for Every Patient.",
+      "description": "Our pharmacists are here to provide expert guidance and support for your health journey.",
+      "image": "/banner2.png",
+      "thumbnail": "banner1.png",
+      "action": "Our Services",
+      "subCard": {
+        "title": "The care you deserve",
+        "linkText": "Learn more"
+      }
+    }
+  ],
+  "serviceHighlights": [
+    {
+      "title": "Certified pharmacists",
+      "description": "Expert guidance from professional healthcare providers.",
+      "icon": "user-check"
+    },
+    {
+      "title": "Personalized guidance",
+      "description": "Tailored advice for your specific health needs.",
+      "icon": "heart"
+    },
+    {
+      "title": "Transparent & fair pricing",
+      "description": "Clear, honest pricing with no hidden charges, ensuring patients receive quality care at a fair and affordable cost.",
+      "icon": "pill"
+    },
+    {
+      "title": "Fast & reliable service",
+      "description": "Efficient, dependable support ensuring patients receive medications & expert assistance without delay.",
+      "icon": "users"
+    }
+  ],
+  "stats": [
+    {
+      "label": "Customers/day",
+      "value": "2000+",
+      "icon": "users"
+    },
+    {
+      "label": "Authentic medicines",
+      "value": "60+",
+      "icon": "pill"
+    },
+    {
+      "label": "Rating",
+      "value": "4.8/5",
+      "icon": "star"
+    },
+    {
+      "label": "Branches",
+      "value": "10+",
+      "icon": "map-pin"
+    }
+  ],
+  "branchLocations": {
+    "title": "Bringing Health Closer to You across the Emirates.",
+    "subtext": "With 10+ branches in Sharjah, Ajman, and Dubai, Pharma-C ensures that quality healthcare is always around the corner.",
+    "cta": "Find a branch",
+    "image": "/homebranch.png"
+  },
+  "healthTools": [
+    {
+      "id": "bmi",
+      "title": "Check Your Body Mass Index",
+      "description": "As the UAE's fastest-growing pharmacy chain, we offer more than just medicines.",
+      "cta": "Check BMI",
+      "image": "/home/bmi.png"
+    },
+    {
+      "id": "period",
+      "title": "Check Your Next period",
+      "description": "As the UAE's fastest-growing pharmacy chain, we offer more than just medicines.",
+      "cta": "Check BMI",
+      "image": "/home/period.png"
+    }
+  ],
+  "communityCommitment": {
+    "title": "Our Community Commitment",
+    "description": "Over the years, we have supported community well-being initiatives with UAE government programs, NGOs, and local organizations — promoting health awareness, preventive care, and social responsibility.",
+    "items": [
+      {
+        "title": "Health awareness campaigns",
+        "image": "/home/community1.png"
+      },
+      {
+        "title": "Community outreach programs",
+        "image": "/home/community2.png"
+      },
+      {
+        "title": "Corporate wellness tie-ups",
+        "image": "/home/community3.png"
+      },
+      {
+        "title": "Refill reminder systems",
+        "image": "/home/community4.png"
+      },
+      {
+        "title": "Healthcare provider partnerships",
+        "image": "/home/community5.png"
+      },
+      {
+        "title": "Charitable and social initiatives",
+        "image": "/home/community6.png"
+      }
+    ]
+  },
+  "coreValues": {
+    "title": "Our Core Values",
+    "description": "Lorem ipsum dolor sit amet consectetur. Et ut faucibus massa tristique nam pellentesque. Condi.Lorem ipsum dolor sit amet conse",
+    "image": "/home/corevalues.jpg"
+  },
+  "whyChooseUs": {
+    "title": "Why Choose us",
+    "description": "As the UAE’s fastest-growing pharmacy chain, we offer more than just medicines.",
+    "cta": "About us",
+    "image": "/home/whyus.png"
+  },
+  "blogs": [
+    {
+      "title": "Understanding Blood Pressure: A Complete Guide",
+      "date": "Jan 10, 2026",
+      "readTime": "5 min read",
+      "image": "/home/blog1.png"
+    },
+    {
+      "title": "The Importance of Regular Health Checkups",
+      "date": "Jan 08, 2026",
+      "readTime": "4 min read",
+      "image": "/home/blog2.png"
+    },
+    {
+      "title": "Boosting Your Immune System Naturally",
+      "date": "Jan 05, 2026",
+      "readTime": "6 min read",
+      "image": "/home/blog3.png"
+    }
+  ],
+  "testimonials": {
+    "rating": "4.8/5",
+    "count": "1.260",
+    "reviews": [
+      {
+        "name": "Sarah Ahmed",
+        "role": "Regular Customer",
+        "text": "The staff at Pharma-C are always so helpful and knowledgeable. They take the time to explain my medications properly. I highly recommend them to everyone.",
+        "quote": "Excellent Service and Knowledgeable Staff",
+        "image": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&q=80"
+      },
+      {
+        "name": "John Doe",
+        "role": "Verified Patient",
+        "text": "Pharma-C has the best selection of authentic medicines. The service is fast and reliable, and I never have to wait long.",
+        "quote": "Fast & Reliable Health Partner",
+        "image": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&q=80"
+      },
+      {
+        "name": "Jane Smith",
+        "role": "Local Resident",
+        "text": "As the UAE's fastest-growing pharmacy chain, they truly offer more than just medicines. The health tips and guidance are very helpful.",
+        "quote": "More than just a Pharmacy",
+        "image": "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=150&q=80"
+      }
+    ]
+  },
+  "footer": {
+    "logo": "/logo/logowhite.png",
+    "description": "PharmC combines global pharmacy standards with neighborhood care –where certified pharmacists know you by name, not just your prescription.",
+    "socials": [
+      "instagram",
+      "facebook"
+    ],
+    "links": [
+      {
+        "title": "Explore",
+        "items": [
+          {
+            "label": "Home",
+            "href": "/"
+          },
+          {
+            "label": "About us",
+            "href": "/about"
+          },
+          {
+            "label": "Branches",
+            "href": "/branches"
+          },
+          {
+            "label": "BMI Calculator",
+            "href": "/Period Tracker"
+          },
+          {
+            "label": "Period Tracker",
+            "href": "/Period Tracker"
+          }
+        ]
+      },
+      {
+        "title": "More info",
+        "items": [
+          {
+            "label": "Career",
+            "href": "/career"
+          },
+          {
+            "label": "Contact Us",
+            "href": "/contactUs"
+          },
+          {
+            "label": "Terms of Service",
+            "href": "/terms"
+          },
+          {
+            "label": "Privacy Policy",
+            "href": "/privacy"
+          }
+        ]
+      }
+    ],
+    "contact": {
+      "phone": "+971 6 123 4567",
+      "email": "info@pharma-c.ae",
+      "address": "Sharjah, United Arab Emirates"
+    }
+  }
+}

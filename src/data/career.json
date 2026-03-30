@@ -1,0 +1,122 @@
+{
+  "hero": {
+    "title": "Career",
+    "description": "Lorem ipsum dolor sit amet consectetur. Et ut faucibus massa tristique nam pellentesque. Condi",
+    "backgroundImage": "/career/careerhero.png"
+  },
+  "joinOurTeam": {
+    "title": "Join our Team",
+    "description": "Lorem ipsum dolor sit amet consectetur. Et ut faucibus massa tristique nam pellentesque.",
+    "jobs": [
+      {
+        "id": 1,
+        "title": "Junior Pharmacist",
+        "type": "Full time",
+        "description": "Lorem ipsum dolor sit amet consectetur. Et ut faucibus massa tristique nam pellentesque. Lorem ipsum dolor sit amet consectetur.",
+        "location": "Al Ittihad Street, Ajman",
+        "phone": "+971 054 111 2233",
+        "fax": "06 770 4344"
+      },
+      {
+        "id": 2,
+        "title": "Junior Pharmacist",
+        "type": "Full time",
+        "description": "Lorem ipsum dolor sit amet consectetur. Et ut faucibus massa tristique nam pellentesque. Lorem ipsum dolor sit amet consectetur.",
+        "location": "Al Ittihad Street, Ajman",
+        "phone": "+971 054 111 2233",
+        "fax": "06 770 4344"
+      },
+      {
+        "id": 3,
+        "title": "Junior Pharmacist",
+        "type": "Full time",
+        "description": "Lorem ipsum dolor sit amet consectetur. Et ut faucibus massa tristique nam pellentesque. Lorem ipsum dolor sit amet consectetur.",
+        "location": "Al Ittihad Street, Ajman",
+        "phone": "+971 054 111 2233",
+        "fax": "06 770 4344"
+      },
+      {
+        "id": 4,
+        "title": "Junior Pharmacist",
+        "type": "Full time",
+        "description": "Lorem ipsum dolor sit amet consectetur. Et ut faucibus massa tristique nam pellentesque. Lorem ipsum dolor sit amet consectetur.",
+        "location": "Al Ittihad Street, Ajman",
+        "phone": "+971 054 111 2233",
+        "fax": "06 770 4344"
+      },
+      {
+        "id": 5,
+        "title": "Junior Pharmacist",
+        "type": "Full time",
+        "description": "Lorem ipsum dolor sit amet consectetur. Et ut faucibus massa tristique nam pellentesque. Lorem ipsum dolor sit amet consectetur.",
+        "location": "Al Ittihad Street, Ajman",
+        "phone": "+971 054 111 2233",
+        "fax": "06 770 4344"
+      },
+      {
+        "id": 6,
+        "title": "Junior Pharmacist",
+        "type": "Full time",
+        "description": "Lorem ipsum dolor sit amet consectetur. Et ut faucibus massa tristique nam pellentesque. Lorem ipsum dolor sit amet consectetur.",
+        "location": "Al Ittihad Street, Ajman",
+        "phone": "+971 054 111 2233",
+        "fax": "06 770 4344"
+      },
+      {
+        "id": 7,
+        "title": "Junior Pharmacist",
+        "type": "Full time",
+        "description": "Lorem ipsum dolor sit amet consectetur. Et ut faucibus massa tristique nam pellentesque. Lorem ipsum dolor sit amet consectetur.",
+        "location": "Al Ittihad Street, Ajman",
+        "phone": "+971 054 111 2233",
+        "fax": "06 770 4344"
+      },
+      {
+        "id": 8,
+        "title": "Junior Pharmacist",
+        "type": "Full time",
+        "description": "Lorem ipsum dolor sit amet consectetur. Et ut faucibus massa tristique nam pellentesque. Lorem ipsum dolor sit amet consectetur.",
+        "location": "Al Ittihad Street, Ajman",
+        "phone": "+971 054 111 2233",
+        "fax": "06 770 4344"
+      }
+    ]
+  },
+  "faq": {
+    "title": "Frequently Asked Questions",
+    "description": "Lorem ipsum dolor sit amet consectetur adipiscing elit. Suspendisse varius enim in eros elementum tristique.",
+    "button": "Submit",
+    "questions": [
+      {
+        "id": 1,
+        "question": "Can I access my medical reports online?",
+        "answer": "Lorem ipsum dolor sit amet consectetur. Et ut faucibus massa tristique nam pellentesque."
+      },
+      {
+        "id": 2,
+        "question": "Question text goes here",
+        "answer": "Lorem ipsum dolor sit amet consectetur. Et ut faucibus massa tristique nam pellentesque."
+      },
+      {
+        "id": 3,
+        "question": "Question text goes here",
+        "answer": "Lorem ipsum dolor sit amet consectetur. Et ut faucibus massa tristique nam pellentesque."
+      },
+      {
+        "id": 4,
+        "question": "Question text goes here",
+        "answer": "Lorem ipsum dolor sit amet consectetur. Et ut faucibus massa tristique nam pellentesque."
+      },
+      {
+        "id": 5,
+        "question": "Question text goes here",
+        "answer": "Lorem ipsum dolor sit amet consectetur. Et ut faucibus massa tristique nam pellentesque."
+      }
+    ]
+  },
+  "footerCTA": {
+    "title": "Ready for a Healthier Tomorrow?",
+    "description": "Join thousands of satisfied customers who trust Pharm Pharmacy for their healthcare needs.",
+    "button": "Find Branch"
+  }
+}

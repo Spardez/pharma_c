@@ -1,0 +1,31 @@
+import Navbar from "@/components/layout/Navbar";
+import Footer from "@/components/layout/Footer";
+import PeriodHero from "@/components/health-check/PeriodHero";
+import PeriodCalculator from "@/components/health-check/PeriodCalculator";
+import PeriodInfo from "@/components/health-check/PeriodInfo";
+import PeriodCta from "@/components/health-check/PeriodCta";
+
+const PeriodTrackerPage = () => {
+  return (
+    <main className="min-h-screen">
+      <PeriodHero
+        title="Check Your Next period"
+        description="Lorem ipsum dolor sit amet consectetur. Et ut faucibus massa tristique nam pellentesque. Condi."
+        backgroundImage="/health/periodhero.png"
+      />
+      
+      <div className="-mt-24 relative z-20">
+        <PeriodCalculator />
+      </div>
+
+      <PeriodInfo />
+      
+      <PeriodCta 
+        title="Ready for a Healthier Tomorrow?"
+        description="Join thousands of satisfied customers who trust Pharma-C Pharmacy for their healthcare needs."
+      />
+    </main>
+  );
+};
+
+export default PeriodTrackerPage;
