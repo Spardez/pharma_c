@@ -1,5 +1,7 @@
+"use client";
 import React from "react";
 import { ArrowRight } from "lucide-react";
+import { motion } from "framer-motion";
 
 interface CTASectionProps {
   title?: string;
@@ -17,7 +19,13 @@ const CTASection: React.FC<CTASectionProps> = ({
   return (
     <section className="py-24 bg-white px-4 sm:px-6 lg:px-8">
       <div className="max-w-7xl mx-auto">
-        <div className={`relative ${bgColor} rounded-[32px] md:rounded-[40px] overflow-hidden p-8 md:p-12 lg:p-24 shadow-xl`}>
+        <motion.div 
+          initial={{ opacity: 0, scale: 0.9 }}
+          whileInView={{ opacity: 1, scale: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8, ease: "easeOut" }}
+          className={`relative ${bgColor} rounded-[32px] md:rounded-[40px] overflow-hidden p-8 md:p-12 lg:p-24 shadow-xl`}
+        >
           {/* Decorative Blur */}
           <div className="absolute top-0 right-0 w-[500px] h-[500px] bg-white/10 blur-[100px] rounded-full translate-x-1/2 -translate-y-1/2" />
           <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-primary-navy/5 blur-[100px] rounded-full -translate-x-1/2 translate-y-1/2" />
@@ -30,15 +38,15 @@ const CTASection: React.FC<CTASectionProps> = ({
               {description}
             </p>
             <div className="pt-4 flex justify-center">
-              <button className="flex items-center gap-3 bg-primary-navy text-white px-6 md:px-8 py-3 md:py-4 rounded-xl font-bold font-plus-jakarta hover:bg-opacity-90 transition group shadow-lg text-sm md:text-base">
-                {buttonText}
-                <div className="w-5 h-5 md:w-6 md:h-6 bg-primary-blue rounded-full flex items-center justify-center transition-transform group-hover:translate-x-1">
-                  <ArrowRight className="w-2.5 h-2.5 md:w-3 md:h-3 text-white" />
+              <button className="inline-flex items-center gap-5 bg-[#12284C] text-white pl-8 pr-2.5 py-2.5 rounded-2xl hover:bg-[#0d1e3a] transition-all group cursor-pointer shadow-lg border-none outline-none">
+                <span className="text-base font-semibold font-plus-jakarta">{buttonText}</span>
+                <div className="w-11 h-11 rounded-full bg-[#00A1E4] flex items-center justify-center group-hover:translate-x-1 transition-all">
+                  <ArrowRight className="w-5 h-5 text-white" strokeWidth={2.5} />
                 </div>
               </button>
             </div>
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

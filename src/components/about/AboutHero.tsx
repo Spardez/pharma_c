@@ -5,7 +5,7 @@ const AboutHero = () => {
   const { hero } = aboutData;
 
   return (
-    <section className="relative min-h-[60vh] md:h-[90vh] flex items-center justify-center overflow-hidden py-20 md:py-0">
+    <section className="relative h-[65vh] md:h-[90vh] flex flex-col justify-end overflow-hidden pb-12 md:pb-24">
       {/* Background Image with Overlay */}
       <div 
         className="absolute inset-0 z-0 scale-105"
@@ -19,13 +19,15 @@ const AboutHero = () => {
       </div>
  
       {/* Content */}
-      <div className="relative z-10 max-w-4xl mx-auto px-6 text-center">
-        <h1 className="text-white text-3xl sm:text-4xl md:text-6xl font-bold mb-6 leading-tight">
-          {hero.title}
-        </h1>
-        <p className="text-white/90 text-sm md:text-xl font-medium leading-relaxed max-w-2xl mx-auto">
-          {hero.description}
-        </p>
+      <div className="relative z-10 max-w-7xl mx-auto px-6 w-full">
+        <div className="max-w-3xl text-left">
+          <h1 className="text-white text-4xl sm:text-5xl md:text-7xl font-semibold mb-6 leading-tight font-plus-jakarta">
+            {hero.title}
+          </h1>
+          <p className="text-white/90 text-sm md:text-xl font-medium leading-relaxed max-w-2xl font-satoshi">
+            {hero.description}
+          </p>
+        </div>
       </div>
     </section>
   );

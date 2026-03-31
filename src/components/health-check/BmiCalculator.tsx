@@ -175,7 +175,7 @@ const BmiCalculator = () => {
                 <div className="inline-flex items-center justify-center w-24 h-24 bg-primary-blue/10 rounded-full mb-2">
                   <Smile className="w-16 h-16 text-primary-blue" />
                 </div>
-                <div className="text-6xl md:text-7xl font-bold text-primary-navy">{result.bmi}</div>
+                <div className="text-6xl md:text-7xl font-semibold text-primary-navy">{result.bmi}</div>
                 <div className={`text-2xl md:text-3xl font-bold ${result.color}`}>{result.category}</div>
                 <p className="max-w-md mx-auto text-text-secondary leading-relaxed pt-2 font-medium">
                   {result.category === "Normal Weight" 

@@ -31,14 +31,14 @@ const BlogHero = () => {
 
       {/* Content */}
       <div className="relative z-10 h-full max-w-7xl mx-auto px-6 flex flex-col justify-end pb-12 md:pb-24">
-        <div className="max-w-2xl border-none">
+        <div className="max-w-3xl text-left">
           <h1
-            className="text-5xl md:text-7xl font-bold text-white mb-6 font-plus-jakarta"
-            style={{ textShadow: "0 2px 16px rgba(0,0,0,0.2)" }}
+            className="text-white text-4xl sm:text-5xl md:text-7xl font-semibold mb-6 leading-tight font-plus-jakarta"
+            style={{ textShadow: "0 2px 16px rgba(0,0,0,0.3)" }}
           >
             {hero.title}
           </h1>
-          <p className="text-lg md:text-xl text-white/90 font-medium leading-relaxed font-satoshi max-w-lg">
+          <p className="text-white/90 text-sm md:text-xl font-medium leading-relaxed max-w-2xl font-satoshi">
             {hero.description}
           </p>
         </div>

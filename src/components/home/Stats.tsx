@@ -1,4 +1,6 @@
+"use client";
 import { Users, Pill, Star, MapPin, UserRound, LucideIcon } from "lucide-react";
+import { motion } from "framer-motion";
 import data from "@/data/home.json";
 
 // ─── Types ───────────────────────────────────────────────────────────────────
@@ -74,8 +76,18 @@ function StatCard({ icon, value, label, sub, className = "", noBackground = fals
   const isRating = icon === "star";
 
   return (
-    <div
-      className={`rounded-2xl flex flex-col items-center justify-center gap-2 min-h-[180px] p-8 ${
+    <motion.div
+      initial={{ opacity: 0, scale: 0.8 }}
+      whileInView={{ opacity: 1, scale: 1 }}
+      viewport={{ once: true, margin: "-50px" }}
+      transition={{ 
+        type: "spring", 
+        stiffness: 260, 
+        damping: 20,
+        delay: 0.1 
+      }}
+      whileHover={{ y: -5, boxShadow: "0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1)" }}
+      className={`rounded-2xl flex flex-col items-center justify-center gap-2 min-h-[180px] p-8 transition-shadow duration-300 ${
         noBackground ? "bg-transparent" : "bg-[#F1F5F9]"
       } ${className}`}
     >
@@ -103,19 +115,26 @@ function StatCard({ icon, value, label, sub, className = "", noBackground = fals
           )}
         </>
       )}
-    </div>
+    </motion.div>
   );
 }
 
 function ImageCard({ src, alt = "pharmacy", className = "" }: ImageCardProps) {
   return (
-    <div className={`rounded-2xl overflow-hidden min-h-[180px] ${className}`}>
+    <motion.div 
+      initial={{ opacity: 0, scale: 0.9 }}
+      whileInView={{ opacity: 1, scale: 1 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.6, ease: "easeOut" }}
+      whileHover={{ scale: 1.02 }}
+      className={`rounded-2xl overflow-hidden min-h-[180px] cursor-pointer transition-transform duration-300 ${className}`}
+    >
       <img
         src={src}
         alt={alt}
         className="w-full h-full object-cover block"
       />
-    </div>
+    </motion.div>
   );
 }
 
@@ -128,7 +147,13 @@ const Stats = () => {
         {/* ── Row 1 ── */}
 
         {/* Title card (spans 2) */}
-        <div className="bg-[#162544] rounded-[20px] p-6 md:p-8 flex flex-col justify-center col-span-1 sm:col-span-2 min-h-[180px] md:min-h-[200px]">
+        <motion.div 
+          initial={{ opacity: 0, x: -30 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8, ease: "easeOut" }}
+          className="bg-[#162544] rounded-[20px] p-6 md:p-8 flex flex-col justify-center col-span-1 sm:col-span-2 min-h-[180px] md:min-h-[200px]"
+        >
           <h2 className="text-white text-3xl md:text-4xl font-semibold leading-[1.1] mb-4 ">
             Our Journey<br />in numbers
           </h2>
@@ -137,7 +162,7 @@ const Stats = () => {
             Et ut faucibus massa tristique nam pellen
             Condimentum
           </p>
-        </div>
+        </motion.div>
 
         {/* Customers/day */}
         <StatCard

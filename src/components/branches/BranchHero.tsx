@@ -3,7 +3,7 @@ import Image from "next/image";
 
 const BranchHero = () => {
   return (
-    <section className="relative h-[65vh] md:h-[90vh] w-full flex flex-col items-center justify-center text-center px-6 overflow-hidden">
+    <section className="relative h-[65vh] md:h-[90vh] w-full flex flex-col justify-end text-left px-6 overflow-hidden pb-12 md:pb-24">
       {/* Background Image with Overlay */}
       <div className="absolute inset-0 z-0">
         <Image
@@ -15,19 +15,20 @@ const BranchHero = () => {
         />
         <div 
           className="absolute inset-0 bg-black/40 " 
-          style={{ background: "linear-gradient(rgba(18, 40, 76, 0.45) 0%, rgba(18, 40, 76, 0.75) 100%)" }}
+          style={{ background: "linear-gradient(rgba(18, 40, 76, 0.4) 0%, rgba(18, 40, 76, 0.7) 100%)" }}
         />
       </div>
 
       {/* Content */}
-      <div className="relative z-10 max-w-4xl w-full flex flex-col items-center">
-
-        <h1 className="text-4xl md:text-6xl font-semibold text-white mb-6 tracking-tight leading-tight">
-          Find Your Nearest Pharmacy
-        </h1>
-        <p className="text-lg md:text-xl text-white/90 font-medium max-w-2xl">
-          60+ outlets in 6 Emirates, bringing healthcare closer
-        </p>
+      <div className="relative z-10 max-w-7xl mx-auto w-full px-4 md:px-0">
+        <div className="max-w-3xl">
+          <h1 className="text-4xl md:text-7xl font-semibold text-white mb-6 tracking-tight leading-tight font-plus-jakarta">
+            Find Your Nearest Pharmacy
+          </h1>
+          <p className="text-lg md:text-xl text-white/90 font-medium max-w-2xl font-satoshi">
+            60+ outlets in 6 Emirates, bringing healthcare closer
+          </p>
+        </div>
       </div>
     </section>
   );

@@ -1,7 +1,7 @@
 "use client";
-
 import React from "react";
 import Image from "next/image";
+import { motion } from "framer-motion";
 import data from "@/data/home.json";
 import { ArrowRight } from "lucide-react";
 
@@ -15,17 +15,29 @@ const CoreValues = () => {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           
           {/* Left Image */}
-          <div className="relative w-full h-[300px] md:h-[420px] rounded-3xl overflow-hidden">
+          <motion.div 
+            initial={{ opacity: 0, x: -50 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8, ease: "easeOut" }}
+            className="relative w-full h-[300px] md:h-[420px] rounded-3xl overflow-hidden"
+          >
             <Image
               src={coreValues.image}
               alt={coreValues.title}
               fill
               className="object-cover"
             />
-          </div>
+          </motion.div>
 
           {/* Right Content */}
-          <div className="space-y-6 max-w-lg text-center lg:text-left mx-auto lg:mx-0">
+          <motion.div 
+            initial={{ opacity: 0, x: 50 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
+            className="space-y-6 max-w-lg text-center lg:text-left mx-auto lg:mx-0"
+          >
             <h2 className="text-3xl md:text-4xl font-bold text-gray-900">
               {coreValues.title}
             </h2>
@@ -34,11 +46,13 @@ const CoreValues = () => {
               {coreValues.description}
             </p>
 
-            <button className="inline-flex items-center gap-2 px-6 py-3 bg-[#1e2a44] text-white rounded-xl font-medium shadow hover:bg-opacity-90 transition-all">
-              About us
-              <ArrowRight className="w-4 h-4" />
+            <button className="inline-flex items-center gap-4 bg-[#12284C] text-white pl-8 pr-2 py-2 rounded-2xl hover:bg-[#0d1e3a] transition-all group cursor-pointer shadow-md">
+              <span className="text-base font-semibold">About us</span>
+              <div className="w-10 h-10 rounded-full bg-[#00A1E4] flex items-center justify-center group-hover:translate-x-1 transition-all">
+                <ArrowRight className="w-5 h-5 text-white" strokeWidth={2.5} />
+              </div>
             </button>
-          </div>
+          </motion.div>
 
         </div>
 

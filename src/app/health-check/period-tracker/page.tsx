@@ -14,7 +14,7 @@ const PeriodTrackerPage = () => {
         backgroundImage="/health/periodhero.png"
       />
       
-      <div className="-mt-24 relative z-20">
+      <div className="">
         <PeriodCalculator />
       </div>
 

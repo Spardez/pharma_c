@@ -246,11 +246,11 @@
           },
           {
             "label": "BMI Calculator",
-            "href": "/Period Tracker"
+            "href": "/health-check/bmi-calculator"
           },
           {
             "label": "Period Tracker",
-            "href": "/Period Tracker"
+            "href": "/health-check/period-tracker"
           }
         ]
       },
@@ -263,7 +263,7 @@
           },
           {
             "label": "Contact Us",
-            "href": "/contactUs"
+            "href": "/contact"
           },
           {
             "label": "Terms of Service",

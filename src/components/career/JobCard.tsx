@@ -2,6 +2,7 @@
 
 import React from "react";
 import { Phone, MapPin, PhoneCall } from "lucide-react";
+import { motion } from "framer-motion";
 
 interface Job {
   id: number;
@@ -15,7 +16,18 @@ interface Job {
 
 const JobCard: React.FC<{ job: Job }> = ({ job }) => {
   return (
-    <div className="bg-white rounded-3xl p-6 md:p-8 border border-gray-100 shadow-sm hover:shadow-md transition-shadow space-y-6 flex flex-col justify-between">
+    <motion.div 
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.5, ease: "easeOut" }}
+      whileHover={{ 
+        y: -8, 
+        boxShadow: "0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)",
+        borderColor: "rgba(29, 78, 216, 0.2)"
+      }}
+      className="bg-white rounded-3xl p-6 md:p-8 border border-gray-100 shadow-sm transition-all duration-300 space-y-6 flex flex-col justify-between cursor-pointer"
+    >
       <div className="space-y-4">
         <div className="flex flex-col sm:flex-row justify-between items-start gap-4 sm:gap-0">
           <div className="space-y-1">
@@ -52,7 +64,7 @@ const JobCard: React.FC<{ job: Job }> = ({ job }) => {
           </div>
         </div>
       </div>
-    </div>
+    </motion.div>
   );
 };
 

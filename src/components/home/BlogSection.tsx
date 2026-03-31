@@ -1,7 +1,8 @@
 "use client";
 import React from "react";
 import Image from "next/image";
-import { Clock } from "lucide-react";
+import { Clock, ArrowRight } from "lucide-react";
+import { motion } from "framer-motion";
 import data from "@/data/home.json";
 
 const BlogSection = () => {
@@ -22,17 +23,38 @@ const BlogSection = () => {
             </p>
           </div>
 
-          <button className="bg-[#1D4ED8] text-white px-6 py-3 rounded-xl text-sm font-semibold shadow-md hover:bg-blue-700 transition">
-            More Blogs →
+          <button className="inline-flex items-center gap-4 bg-[#12284C] text-white pl-6 pr-1.5 py-1.5 rounded-xl hover:bg-[#0d1e3a] transition-all group cursor-pointer shadow-md">
+            <span className="text-sm font-semibold">More Blogs</span>
+            <div className="w-9 h-9 rounded-full bg-[#00A1E4] flex items-center justify-center group-hover:translate-x-1 transition-all">
+              <ArrowRight className="w-4 h-4 text-white" strokeWidth={2.5} />
+            </div>
           </button>
         </div>
 
         {/* Blog Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <motion.div 
+          initial="initial"
+          whileInView="animate"
+          viewport={{ once: true, margin: "-100px" }}
+          variants={{
+            initial: {},
+            animate: {
+              transition: {
+                staggerChildren: 0.15
+              }
+            }
+          }}
+          className="grid md:grid-cols-2 lg:grid-cols-3 gap-8"
+        >
           {blogs.map((blog, index) => (
-            <div
+            <motion.div
               key={index}
-              className="group bg-white rounded-2xl overflow-hidden transition duration-300"
+              variants={{
+                initial: { opacity: 0, scale: 0.95 },
+                animate: { opacity: 1, scale: 1 }
+              }}
+              transition={{ duration: 0.5, ease: "easeOut" }}
+              className="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-300"
             >
               {/* Image */}
               <div className="relative h-56 overflow-hidden">
@@ -62,13 +84,16 @@ const BlogSection = () => {
                 </h3>
 
                 {/* CTA */}
-                <button className="flex items-center gap-2 text-sm font-medium text-blue-600 hover:gap-3 transition">
-                  Read Now →
+                <button className="flex items-center gap-2 text-sm font-semibold text-[#12284C] hover:text-[#00A1E4] transition-all group">
+                  Read Now 
+                  <div className="w-7 h-7 rounded-full bg-[#00A1E4] flex items-center justify-center group-hover:translate-x-1 transition-all">
+                    <ArrowRight className="w-3.5 h-3.5 text-white" strokeWidth={2.5} />
+                  </div>
                 </button>
               </div>
-            </div>
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
       </div>
     </section>
   );
