@@ -4,6 +4,7 @@ import React, { useState, useMemo } from "react";
 import BranchFilter from "./BranchFilter";
 import BranchCard from "./BranchCard";
 import { ChevronLeft, ChevronRight } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
 
 interface Branch {
   id: string;
@@ -50,6 +51,25 @@ const BranchGrid = ({
     currentPage * itemsPerPage
   );
 
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.1,
+      },
+    },
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 20 },
+    visible: { 
+      opacity: 1, 
+      y: 0,
+      transition: { duration: 0.5 }
+    },
+  };
+
   return (
     <div className="bg-white pb-20 px-4 md:px-0">
       <BranchFilter
@@ -61,16 +81,25 @@ const BranchGrid = ({
       <div className="max-w-7xl mx-auto px-6">
         {currentBranches.length > 0 ? (
           <>
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
-              {currentBranches.map((branch) => (
-                <BranchCard 
-                  key={branch.id} 
-                  branch={branch} 
-                  isActive={selectedBranchId === branch.id}
-                  onClick={() => onBranchSelect(branch.id)}
-                />
-              ))}
-            </div>
+            <AnimatePresence mode="wait">
+              <motion.div 
+                key={currentPage + searchQuery + selectedEmirate}
+                variants={containerVariants}
+                initial="hidden"
+                animate="visible"
+                className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12"
+              >
+                {currentBranches.map((branch) => (
+                  <motion.div variants={itemVariants} key={branch.id}>
+                    <BranchCard 
+                      branch={branch} 
+                      isActive={selectedBranchId === branch.id}
+                      onClick={() => onBranchSelect(branch.id)}
+                    />
+                  </motion.div>
+                ))}
+              </motion.div>
+            </AnimatePresence>
 
             {/* Pagination / Navigation Controls */}
             {totalPages > 1 && (
@@ -87,7 +116,6 @@ const BranchGrid = ({
                   <ChevronLeft className="w-6 h-6" />
                 </button>
              
-
                 <button 
                   onClick={() => setCurrentPage(prev => Math.min(totalPages, prev + 1))}
                   disabled={currentPage === totalPages}

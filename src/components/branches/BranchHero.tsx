@@ -1,5 +1,8 @@
+"use client";
+
 import React from "react";
 import Image from "next/image";
+import { motion } from "framer-motion";
 
 const BranchHero = () => {
   return (
@@ -21,14 +24,19 @@ const BranchHero = () => {
 
       {/* Content */}
       <div className="relative z-10 max-w-7xl mx-auto w-full px-4 md:px-0">
-        <div className="max-w-3xl">
+        <motion.div 
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.8, ease: "easeOut" }}
+          className="max-w-3xl"
+        >
           <h1 className="text-4xl md:text-7xl font-semibold text-white mb-6 tracking-tight leading-tight font-plus-jakarta">
             Find Your Nearest Pharmacy
           </h1>
           <p className="text-lg md:text-xl text-white/90 font-medium max-w-2xl font-satoshi">
             60+ outlets in 6 Emirates, bringing healthcare closer
           </p>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

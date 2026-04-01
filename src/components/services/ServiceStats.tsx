@@ -4,6 +4,7 @@ import React from "react";
 import { FlaskConical, Users, Stethoscope, MapPinned } from "lucide-react";
 import servicesData from "@/data/services.json";
 import Counter from "./Counter";
+import { motion } from "framer-motion";
 
 const iconMap = {
   flask: <FlaskConical className="w-12 h-12 stroke-[1.5]" />,
@@ -18,9 +19,22 @@ const ServiceStats = () => {
   return (
     <section className="py-16 md:py-20 bg-primary-navy text-white overflow-hidden">
       <div className="container mx-auto px-4 md:px-6">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-x-8 gap-y-12 md:gap-12 text-center">
+        <motion.div 
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8, staggerChildren: 0.1 }}
+          className="grid grid-cols-2 md:grid-cols-4 gap-x-8 gap-y-12 md:gap-12 text-center"
+        >
           {stats.map((stat, index) => (
-            <div key={index} className="flex flex-col items-center">
+            <motion.div 
+              key={index} 
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: index * 0.1 }}
+              className="flex flex-col items-center"
+            >
               {/* Icon Container */}
               <div className="mb-4 md:mb-6 opacity-90 scale-75 md:scale-100">
                 {iconMap[stat.icon as keyof typeof iconMap]}
@@ -36,9 +50,9 @@ const ServiceStats = () => {
               <p className="text-white/70 font-satoshi text-[10px] md:text-sm uppercase tracking-wider">
                 {stat.label}
               </p>
-            </div>
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
       </div>
     </section>
   );

@@ -3,6 +3,24 @@
 import { useState, useMemo } from "react";
 import { Calendar, Droplet, ChevronLeft, ChevronRight, Info, CalendarDays, ArrowRight } from "lucide-react";
 import { format, addDays, subDays, startOfMonth, endOfMonth, eachDayOfInterval, isSameDay, isWithinInterval, startOfToday, getMonth, getYear, addMonths, subMonths } from "date-fns";
+import { motion, AnimatePresence } from "framer-motion";
+
+const Activity = ({ className, rotate }: { className?: string; rotate?: string }) => (
+  <svg 
+    xmlns="http://www.w3.org/2000/svg" 
+    width="24" 
+    height="24" 
+    viewBox="0 0 24 24" 
+    fill="none" 
+    stroke="currentColor" 
+    strokeWidth="2" 
+    strokeLinecap="round" 
+    strokeLinejoin="round" 
+    className={`${className} ${rotate ? `transform rotate-${rotate}` : ""}`}
+  >
+    <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+  </svg>
+);
 
 const PeriodCalculator = () => {
   const [lastDate, setLastDate] = useState<string>(format(new Date(), "yyyy-MM-dd"));
@@ -62,18 +80,30 @@ const PeriodCalculator = () => {
   };
 
   return (
-    <section className="py-24 bg-white relative">
+    <section className="py-24 bg-white relative overflow-hidden">
       <div className="container mx-auto px-4 max-w-6xl">
-        <div className="text-center mb-16 space-y-4">
+        <motion.div 
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="text-center mb-16 space-y-4"
+        >
           <h2 className="text-4xl md:text-5xl font-bold text-primary-navy font-heading">
             Free Period Calculator – Accurate, <br className="hidden md:block" /> Private & Mobile-Friendly
           </h2>
           <p className="text-text-secondary max-w-2xl mx-auto text-lg font-medium leading-relaxed">
             Our advanced period calculator provides instant, accurate predictions for your menstrual cycle.
           </p>
-        </div>
+        </motion.div>
 
-        <div className="max-w-4xl mx-auto bg-white rounded-[32px] shadow-[0_20px_50px_rgba(0,0,0,0.05)] border border-gray-100 overflow-hidden">
+        <motion.div 
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8, ease: "easeOut" }}
+          className="max-w-4xl mx-auto bg-white rounded-[32px] shadow-[0_20px_50px_rgba(0,0,0,0.05)] border border-gray-100 overflow-hidden"
+        >
           <div className="p-8 md:p-12">
             {/* Header */}
             <div className="flex items-center gap-4 mb-10">
@@ -152,135 +182,127 @@ const PeriodCalculator = () => {
               </button>
             </div>
 
-            {showResults && (
-              <div className="mt-12 pt-12 border-t border-gray-100 space-y-12 animate-in fade-in slide-in-from-bottom-4 duration-500">
-                {/* Calendar View */}
-                <div className="bg-white rounded-3xl p-6 border border-gray-100 shadow-sm">
-                  <div className="flex items-center justify-between mb-8">
-                    <button onClick={() => setViewDate(subMonths(viewDate, 1))} className="p-2 hover:bg-gray-100 rounded-full transition-colors">
-                      <ChevronLeft className="w-5 h-5 text-gray-600" />
-                    </button>
-                    <h4 className="text-xl font-bold text-primary-navy capitalize">
-                      {format(viewDate, "MMMM yyyy")}
-                    </h4>
-                    <button onClick={() => setViewDate(addMonths(viewDate, 1))} className="p-2 hover:bg-gray-100 rounded-full transition-colors">
-                      <ChevronRight className="w-5 h-5 text-gray-600" />
-                    </button>
-                  </div>
+            <AnimatePresence mode="wait">
+              {showResults && (
+                <motion.div 
+                  initial={{ opacity: 0, height: 0 }}
+                  animate={{ opacity: 1, height: "auto" }}
+                  exit={{ opacity: 0, height: 0 }}
+                  transition={{ duration: 0.5 }}
+                  className="mt-12 pt-12 border-t border-gray-100 space-y-12"
+                >
+                  {/* Calendar View */}
+                  <div className="bg-white rounded-3xl p-6 border border-gray-100 shadow-sm">
+                    <div className="flex items-center justify-between mb-8">
+                      <button onClick={() => setViewDate(subMonths(viewDate, 1))} className="p-2 hover:bg-gray-100 rounded-full transition-colors">
+                        <ChevronLeft className="w-5 h-5 text-gray-600" />
+                      </button>
+                      <h4 className="text-xl font-bold text-primary-navy capitalize">
+                        {format(viewDate, "MMMM yyyy")}
+                      </h4>
+                      <button onClick={() => setViewDate(addMonths(viewDate, 1))} className="p-2 hover:bg-gray-100 rounded-full transition-colors">
+                        <ChevronRight className="w-5 h-5 text-gray-600" />
+                      </button>
+                    </div>
 
-                  <div className="grid grid-cols-7 gap-1 md:gap-4 mb-4">
-                    {["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map(day => (
-                      <div key={day} className="text-center text-xs font-bold text-gray-400 uppercase py-2">
-                        {day}
-                      </div>
-                    ))}
-                    {/* Placeholder for empty cells */}
-                    {Array.from({ length: startOfMonth(viewDate).getDay() }).map((_, i) => (
-                      <div key={`empty-${i}`} />
-                    ))}
-                    {daysInMonth.map(day => {
-                      const type = getDayType(day);
-                      const isToday = isSameDay(day, today);
-                      return (
-                        <div
-                          key={day.toISOString()}
-                          className={`
-                            relative aspect-square flex items-center justify-center rounded-xl text-sm font-bold transition-all
-                            ${isToday ? "border-2 border-pink-400" : ""}
-                            ${type === "period" ? "bg-pink-100 text-pink-600" : ""}
-                            ${type === "ovulation" ? "bg-green-100 text-green-600" : ""}
-                            ${type === "fertile" ? "bg-blue-100 text-blue-600" : ""}
-                            ${!type ? "text-primary-navy hover:bg-gray-50" : ""}
-                          `}
-                        >
-                          {format(day, "d")}
-                          {isToday && (
-                            <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 bg-pink-400 rounded-full" />
-                          )}
+                    <div className="grid grid-cols-7 gap-1 md:gap-4 mb-4">
+                      {["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map(day => (
+                        <div key={day} className="text-center text-xs font-bold text-gray-400 uppercase py-2">
+                          {day}
                         </div>
-                      );
-                    })}
+                      ))}
+                      {/* Placeholder for empty cells */}
+                      {Array.from({ length: startOfMonth(viewDate).getDay() }).map((_, i) => (
+                        <div key={`empty-${i}`} />
+                      ))}
+                      {daysInMonth.map(day => {
+                        const type = getDayType(day);
+                        const isToday = isSameDay(day, today);
+                        return (
+                          <div
+                            key={day.toISOString()}
+                            className={`
+                              relative aspect-square flex items-center justify-center rounded-xl text-sm font-bold transition-all
+                              ${isToday ? "border-2 border-pink-400" : ""}
+                              ${type === "period" ? "bg-pink-100 text-pink-600" : ""}
+                              ${type === "ovulation" ? "bg-green-100 text-green-600" : ""}
+                              ${type === "fertile" ? "bg-blue-100 text-blue-600" : ""}
+                              ${!type ? "text-primary-navy hover:bg-gray-50" : ""}
+                            `}
+                          >
+                            {format(day, "d")}
+                            {isToday && (
+                              <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-1 h-1 bg-pink-400 rounded-full" />
+                            )}
+                          </div>
+                        );
+                      })}
+                    </div>
+
+                    {/* Legend */}
+                    <div className="flex flex-wrap items-center justify-center gap-6 pt-6 border-t border-gray-50 mt-8">
+                      <div className="flex items-center gap-2">
+                        <div className="w-3 h-3 rounded-full bg-pink-100" />
+                        <span className="text-xs font-bold text-gray-500 uppercase">Period Day</span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <div className="w-3 h-3 rounded-full bg-green-100" />
+                        <span className="text-xs font-bold text-gray-500 uppercase">Ovulation Day</span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <div className="w-3 h-3 rounded-full bg-blue-100" />
+                        <span className="text-xs font-bold text-gray-500 uppercase">Fertile Days</span>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <div className="w-3 h-3 rounded-full border-2 border-pink-400" />
+                        <span className="text-xs font-bold text-gray-500 uppercase">Today</span>
+                      </div>
+                    </div>
                   </div>
 
-                  {/* Legend */}
-                  <div className="flex flex-wrap items-center justify-center gap-6 pt-6 border-t border-gray-50 mt-8">
-                    <div className="flex items-center gap-2">
-                      <div className="w-3 h-3 rounded-full bg-pink-100" />
-                      <span className="text-xs font-bold text-gray-500 uppercase">Period Day</span>
+                  {/* Summary Cards */}
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div className="bg-pink-50/50 rounded-3xl p-8 border border-pink-100/50 space-y-4">
+                      <h4 className="text-lg font-bold text-pink-600">Next Period</h4>
+                      <div className="space-y-1">
+                        <p className="text-sm font-bold text-gray-500 uppercase">Start</p>
+                        <p className="text-xl font-bold text-primary-navy">{format(predictions.nextPeriodStart, "EEEE, MMMM d, yyyy")}</p>
+                      </div>
+                      <div className="space-y-1">
+                        <p className="text-sm font-bold text-gray-500 uppercase">Duration</p>
+                        <p className="text-xl font-bold text-primary-navy">{periodLength} days</p>
+                      </div>
                     </div>
-                    <div className="flex items-center gap-2">
-                      <div className="w-3 h-3 rounded-full bg-green-100" />
-                      <span className="text-xs font-bold text-gray-500 uppercase">Ovulation Day</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <div className="w-3 h-3 rounded-full bg-blue-100" />
-                      <span className="text-xs font-bold text-gray-500 uppercase">Fertile Days</span>
-                    </div>
-                    <div className="flex items-center gap-2">
-                      <div className="w-3 h-3 rounded-full border-2 border-pink-400" />
-                      <span className="text-xs font-bold text-gray-500 uppercase">Today</span>
-                    </div>
-                  </div>
-                </div>
 
-                {/* Summary Cards */}
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <div className="bg-pink-50/50 rounded-3xl p-8 border border-pink-100/50 space-y-4">
-                    <h4 className="text-lg font-bold text-pink-600">Next Period</h4>
-                    <div className="space-y-1">
-                      <p className="text-sm font-bold text-gray-500 uppercase">Start</p>
-                      <p className="text-xl font-bold text-primary-navy">{format(predictions.nextPeriodStart, "EEEE, MMMM d, yyyy")}</p>
-                    </div>
-                    <div className="space-y-1">
-                      <p className="text-sm font-bold text-gray-500 uppercase">Duration</p>
-                      <p className="text-xl font-bold text-primary-navy">{periodLength} days</p>
+                    <div className="bg-blue-50/50 rounded-3xl p-8 border border-blue-100/50 space-y-4">
+                      <h4 className="text-lg font-bold text-blue-600">Next Ovulation & Fertility</h4>
+                      <div className="space-y-1">
+                        <p className="text-sm font-bold text-gray-500 uppercase">Ovulation</p>
+                        <p className="text-xl font-bold text-primary-navy">{format(predictions.ovulationDay, "EEEE, MMMM d, yyyy")}</p>
+                      </div>
+                      <div className="space-y-1">
+                        <p className="text-sm font-bold text-gray-500 uppercase">Fertile Window</p>
+                        <p className="text-xl font-bold text-primary-navy">
+                          {format(predictions.fertileStart, "MMMM d")} - {format(predictions.fertileEnd, "MMMM d, yyyy")}
+                        </p>
+                      </div>
                     </div>
                   </div>
 
-                  <div className="bg-blue-50/50 rounded-3xl p-8 border border-blue-100/50 space-y-4">
-                    <h4 className="text-lg font-bold text-blue-600">Next Ovulation & Fertility</h4>
-                    <div className="space-y-1">
-                      <p className="text-sm font-bold text-gray-500 uppercase">Ovulation</p>
-                      <p className="text-xl font-bold text-primary-navy">{format(predictions.ovulationDay, "EEEE, MMMM d, yyyy")}</p>
-                    </div>
-                    <div className="space-y-1">
-                      <p className="text-sm font-bold text-gray-500 uppercase">Fertile Window</p>
-                      <p className="text-xl font-bold text-primary-navy">
-                        {format(predictions.fertileStart, "MMMM d")} - {format(predictions.fertileEnd, "MMMM d, yyyy")}
-                      </p>
-                    </div>
-                  </div>
-                </div>
-
-                <p className="text-gray-400 text-sm italic text-left leading-relaxed">
-                  If your cycle changes a lot (comes very early, very late, or sometimes skips), this prediction might not line up perfectly. 
-                  That's extremely common and not your fault. If it keeps happening, checking in with a clinician can help rule out things like hormone imbalances or stress.
-                </p>
-              </div>
-            )}
+                  <p className="text-gray-400 text-sm italic text-left leading-relaxed">
+                    If your cycle changes a lot (comes very early, very late, or sometimes skips), this prediction might not line up perfectly. 
+                    That's extremely common and not your fault. If it keeps happening, checking in with a clinician can help rule out things like hormone imbalances or stress.
+                  </p>
+                </motion.div>
+              )}
+            </AnimatePresence>
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );
 };
 
 // Simple Activity icon replacement for Droplet logic
-const Activity = ({ className, rotate }: { className?: string; rotate?: string }) => (
-  <svg 
-    xmlns="http://www.w3.org/2000/svg" 
-    width="24" 
-    height="24" 
-    viewBox="0 0 24 24" 
-    fill="none" 
-    stroke="currentColor" 
-    strokeWidth="2" 
-    strokeLinecap="round" 
-    strokeLinejoin="round" 
-    className={`${className} ${rotate ? `transform rotate-${rotate}` : ""}`}
-  >
-    <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
-  </svg>
-);
-
 export default PeriodCalculator;
+

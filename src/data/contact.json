@@ -43,34 +43,7 @@
   "faq": {
     "title": "Frequently Asked Questions",
     "description": "Lorem ipsum dolor sit amet consectetur adipiscing elit. Suspendisse varius enim in eros elementum tristique.",
-    "button": "Submit",
-    "questions": [
-      {
-        "id": 1,
-        "question": "Can I access my medical reports online?",
-        "answer": "Lorem ipsum dolor sit amet consectetur. Et ut faucibus massa tristique nam pellentesque."
-      },
-      {
-        "id": 2,
-        "question": "Question text goes here",
-        "answer": "Lorem ipsum dolor sit amet consectetur. Et ut faucibus massa tristique nam pellentesque."
-      },
-      {
-        "id": 3,
-        "question": "Question text goes here",
-        "answer": "Lorem ipsum dolor sit amet consectetur. Et ut faucibus massa tristique nam pellentesque."
-      },
-      {
-        "id": 4,
-        "question": "Question text goes here",
-        "answer": "Lorem ipsum dolor sit amet consectetur. Et ut faucibus massa tristique nam pellentesque."
-      },
-      {
-        "id": 5,
-        "question": "Question text goes here",
-        "answer": "Lorem ipsum dolor sit amet consectetur. Et ut faucibus massa tristique nam pellentesque."
-      }
-    ]
+    "button": "Submit"
   },
   "footerCTA": {
     "title": "Ready for a Healthier Tomorrow?",

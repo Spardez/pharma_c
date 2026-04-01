@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { Calculator, Heart, User, ArrowUp, Weight, ArrowRight, Download, Smile, Info } from "lucide-react";
 import BmiReportModal from "./BmiReportModal";
+import { motion, AnimatePresence } from "framer-motion";
 
 
 const BmiCalculator = () => {
@@ -53,17 +54,29 @@ const BmiCalculator = () => {
   };
 
   return (
-    <section className="py-16 md:py-24 bg-white px-4">
-      <div className="max-w-4xl mx-auto text-center mb-12">
+    <section className="py-16 md:py-24 bg-white px-4 overflow-hidden">
+      <motion.div 
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.6 }}
+        className="max-w-4xl mx-auto text-center mb-12"
+      >
         <h2 className="text-3xl md:text-5xl font-bold text-primary-navy mb-4">
           Free BMI Calculator – Check Your Body Mass Index
         </h2>
         <p className="text-text-secondary text-lg">
           Calculate your BMI instantly and get personalized health insights based on your height and weight.
         </p>
-      </div>
+      </motion.div>
 
-      <div className="max-w-4xl mx-auto bg-white rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.05)] border border-gray-100 overflow-hidden">
+      <motion.div 
+        initial={{ opacity: 0, y: 30 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.8, ease: "easeOut" }}
+        className="max-w-4xl mx-auto bg-white rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.05)] border border-gray-100 overflow-hidden"
+      >
         <div className="p-8 md:p-12">
           {/* Header */}
           <div className="flex items-center gap-4 mb-10">
@@ -168,66 +181,74 @@ const BmiCalculator = () => {
             </div>
           </div>
 
-          {result && (
-            <div className="mt-12 pt-12 border-t border-gray-100 space-y-12 animate-in fade-in slide-in-from-bottom-4 duration-500">
-              {/* BMI Result Display */}
-              <div className="text-center space-y-4">
-                <div className="inline-flex items-center justify-center w-24 h-24 bg-primary-blue/10 rounded-full mb-2">
-                  <Smile className="w-16 h-16 text-primary-blue" />
-                </div>
-                <div className="text-6xl md:text-7xl font-semibold text-primary-navy">{result.bmi}</div>
-                <div className={`text-2xl md:text-3xl font-bold ${result.color}`}>{result.category}</div>
-                <p className="max-w-md mx-auto text-text-secondary leading-relaxed pt-2 font-medium">
-                  {result.category === "Normal Weight" 
-                    ? "Great job! You are in a healthy weight range. Keep maintaining your healthy lifestyle."
-                    : "Based on your BMI, you are in the " + result.category.toLowerCase() + " category. Consider consulting a healthcare professional for personalized advice."}
-                </p>
-                
-                <button
-                  onClick={() => setIsModalOpen(true)}
-                  className="mt-4 bg-primary-blue text-white px-8 py-4 rounded-xl font-bold flex items-center justify-center gap-2 mx-auto hover:bg-[#208ee3] transition-all shadow-lg shadow-primary-blue/20 active:scale-95"
-                >
-                  <Download className="w-5 h-5" />
-                  Download Result PDF
-                </button>
-              </div>
-
-              {/* Health Insights */}
-              <div className="bg-[#f8f9fa] rounded-[24px] p-8 md:p-10 text-left border border-gray-100">
-                <div className="flex items-center gap-3 mb-8">
-                  <div className="w-8 h-8 bg-primary-blue/20 rounded-lg flex items-center justify-center">
-                    <Info className="w-5 h-5 text-primary-blue" />
+          <AnimatePresence mode="wait">
+            {result && (
+              <motion.div 
+                initial={{ opacity: 0, height: 0 }}
+                animate={{ opacity: 1, height: "auto" }}
+                exit={{ opacity: 0, height: 0 }}
+                transition={{ duration: 0.5 }}
+                className="mt-12 pt-12 border-t border-gray-100 space-y-12"
+              >
+                {/* BMI Result Display */}
+                <div className="text-center space-y-4">
+                  <div className="inline-flex items-center justify-center w-24 h-24 bg-primary-blue/10 rounded-full mb-2">
+                    <Smile className="w-16 h-16 text-primary-blue" />
                   </div>
-                  <h4 className="text-xl font-bold text-primary-navy">Health Insights & Tips</h4>
+                  <div className="text-6xl md:text-7xl font-semibold text-primary-navy">{result.bmi}</div>
+                  <div className={`text-2xl md:text-3xl font-bold ${result.color}`}>{result.category}</div>
+                  <p className="max-w-md mx-auto text-text-secondary leading-relaxed pt-2 font-medium">
+                    {result.category === "Normal Weight" 
+                      ? "Great job! You are in a healthy weight range. Keep maintaining your healthy lifestyle."
+                      : "Based on your BMI, you are in the " + result.category.toLowerCase() + " category. Consider consulting a healthcare professional for personalized advice."}
+                  </p>
+                  
+                  <button
+                    onClick={() => setIsModalOpen(true)}
+                    className="mt-4 bg-primary-blue text-white px-8 py-4 rounded-xl font-bold flex items-center justify-center gap-2 mx-auto hover:bg-[#208ee3] transition-all shadow-lg shadow-primary-blue/20 active:scale-95"
+                  >
+                    <Download className="w-5 h-5" />
+                    Download Result PDF
+                  </button>
                 </div>
-                
-                <ul className="space-y-5">
-                  <li className="flex items-start gap-4">
-                    <div className="w-1.5 h-1.5 bg-primary-blue rounded-full mt-2.5 flex-shrink-0" />
-                    <p className="text-text-secondary font-medium leading-relaxed">Maintain your current healthy eating habits with balanced meals</p>
-                  </li>
-                  <li className="flex items-start gap-4">
-                    <div className="w-1.5 h-1.5 bg-primary-blue rounded-full mt-2.5 flex-shrink-0" />
-                    <p className="text-text-secondary font-medium leading-relaxed">Continue regular physical activity - aim for at least 150 minutes of moderate exercise per week</p>
-                  </li>
-                  <li className="flex items-start gap-4">
-                    <div className="w-1.5 h-1.5 bg-primary-blue rounded-full mt-2.5 flex-shrink-0" />
-                    <p className="text-text-secondary font-medium leading-relaxed">Stay hydrated by drinking 8-10 glasses of water daily</p>
-                  </li>
-                  <li className="flex items-start gap-4">
-                    <div className="w-1.5 h-1.5 bg-primary-blue rounded-full mt-2.5 flex-shrink-0" />
-                    <p className="text-text-secondary font-medium leading-relaxed">Get 7-9 hours of quality sleep each night</p>
-                  </li>
-                  <li className="flex items-start gap-4">
-                    <div className="w-1.5 h-1.5 bg-primary-blue rounded-full mt-2.5 flex-shrink-0" />
-                    <p className="text-text-secondary font-medium leading-relaxed">Practice stress management through meditation, yoga, or other relaxation techniques</p>
-                  </li>
-                </ul>
-              </div>
-            </div>
-          )}
+
+                {/* Health Insights */}
+                <div className="bg-[#f8f9fa] rounded-[24px] p-8 md:p-10 text-left border border-gray-100">
+                  <div className="flex items-center gap-3 mb-8">
+                    <div className="w-8 h-8 bg-primary-blue/20 rounded-lg flex items-center justify-center">
+                      <Info className="w-5 h-5 text-primary-blue" />
+                    </div>
+                    <h4 className="text-xl font-bold text-primary-navy">Health Insights & Tips</h4>
+                  </div>
+                  
+                  <ul className="space-y-5">
+                    <li className="flex items-start gap-4">
+                      <div className="w-1.5 h-1.5 bg-primary-blue rounded-full mt-2.5 flex-shrink-0" />
+                      <p className="text-text-secondary font-medium leading-relaxed">Maintain your current healthy eating habits with balanced meals</p>
+                    </li>
+                    <li className="flex items-start gap-4">
+                      <div className="w-1.5 h-1.5 bg-primary-blue rounded-full mt-2.5 flex-shrink-0" />
+                      <p className="text-text-secondary font-medium leading-relaxed">Continue regular physical activity - aim for at least 150 minutes of moderate exercise per week</p>
+                    </li>
+                    <li className="flex items-start gap-4">
+                      <div className="w-1.5 h-1.5 bg-primary-blue rounded-full mt-2.5 flex-shrink-0" />
+                      <p className="text-text-secondary font-medium leading-relaxed">Stay hydrated by drinking 8-10 glasses of water daily</p>
+                    </li>
+                    <li className="flex items-start gap-4">
+                      <div className="w-1.5 h-1.5 bg-primary-blue rounded-full mt-2.5 flex-shrink-0" />
+                      <p className="text-text-secondary font-medium leading-relaxed">Get 7-9 hours of quality sleep each night</p>
+                    </li>
+                    <li className="flex items-start gap-4">
+                      <div className="w-1.5 h-1.5 bg-primary-blue rounded-full mt-2.5 flex-shrink-0" />
+                      <p className="text-text-secondary font-medium leading-relaxed">Practice stress management through meditation, yoga, or other relaxation techniques</p>
+                    </li>
+                  </ul>
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>
         </div>
-      </div>
+      </motion.div>
 
       <BmiReportModal 
         isOpen={isModalOpen} 

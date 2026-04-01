@@ -4,6 +4,7 @@ import React, { useState, useEffect } from "react";
 import { ChevronDown, ChevronUp, Send, Loader2 } from "lucide-react";
 import contactData from "@/data/contact.json";
 import { getData } from "@/lib/api";
+import { motion, AnimatePresence } from "framer-motion";
 
 interface FAQItem {
   id: string | number;
@@ -24,9 +25,9 @@ interface FAQSectionProps {
 }
 
 const FAQSection: React.FC<FAQSectionProps> = ({ faqData, page: pageCategory = "contact" }) => {
-  const data = faqData || contactData.faq;
+  const data = (faqData || contactData.faq) as FAQData;
   const [openId, setOpenId] = useState<string | number | null>(null);
-  const [questions, setQuestions] = useState<FAQItem[]>(data.questions || []);
+  const [questions, setQuestions] = useState<FAQItem[]>(data?.questions || []);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -52,12 +53,41 @@ const FAQSection: React.FC<FAQSectionProps> = ({ faqData, page: pageCategory = "
     setOpenId(openId === id ? null : id);
   };
 
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.1,
+      },
+    },
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 10 },
+    visible: { 
+      opacity: 1, 
+      y: 0,
+      transition: { duration: 0.4 }
+    },
+  };
+
+  if (!loading && questions.length === 0) {
+    return null;
+  }
+
   return (
-    <section className="py-16 md:py-24 bg-white px-4 sm:px-6 lg:px-8">
+    <section className="py-16 md:py-24 bg-white px-4 sm:px-6 lg:px-8 overflow-hidden">
       <div className="max-w-7xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20">
           {/* Left Side: Content */}
-          <div className="space-y-6 md:space-y-8 text-center lg:text-left">
+          <motion.div 
+            initial={{ opacity: 0, x: -30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8, ease: "easeOut" }}
+            className="space-y-6 md:space-y-8 text-center lg:text-left"
+          >
             <h2 className="text-3xl md:text-5xl font-semibold text-primary-navy font-plus-jakarta leading-tight ">
               {data.title}
             </h2>
@@ -72,8 +102,8 @@ const FAQSection: React.FC<FAQSectionProps> = ({ faqData, page: pageCategory = "
                 </div>
               </button>
             </div>
-          </div>
- 
+          </motion.div>
+  
           {/* Right Side: Accordion */}
           <div className="space-y-4">
           {loading ? (
@@ -81,30 +111,53 @@ const FAQSection: React.FC<FAQSectionProps> = ({ faqData, page: pageCategory = "
               <Loader2 className="w-8 h-8 animate-spin text-primary-blue" />
             </div>
           ) : questions.length > 0 ? (
-            questions.map((item) => (
-              <div key={item.id} className="border-b border-gray-100 last:border-0">
-                <button 
-                  onClick={() => toggle(item.id)}
-                  className="w-full py-5 md:py-6 flex items-center justify-between text-left hover:bg-gray-50 transition px-4 rounded-lg gap-4"
+            <motion.div 
+              variants={containerVariants}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              className="space-y-2"
+            >
+              {questions.map((item) => (
+                <motion.div 
+                  key={item.id} 
+                  variants={itemVariants}
+                  className="border-b border-gray-100 last:border-0"
                 >
-                  <span className="text-base md:text-lg font-bold text-primary-navy font-plus-jakarta leading-snug">
-                    {item.question}
-                  </span>
-                  {openId === item.id ? (
-                    <ChevronUp className="w-5 h-5 text-primary-blue shrink-0 transition-transform" />
-                  ) : (
-                    <ChevronDown className="w-5 h-5 text-primary-navy/40 shrink-0 transition-transform" />
-                  )}
-                </button>
-                {openId === item.id && (
-                  <div className="px-4 pb-6 animate-in fade-in slide-in-from-top-2 duration-300">
-                    <p className="text-text-secondary font-satoshi text-sm md:text-base leading-relaxed">
-                      {item.answer}
-                    </p>
-                  </div>
-                )}
-              </div>
-            ))
+                  <button 
+                    onClick={() => toggle(item.id)}
+                    className="w-full py-5 md:py-6 flex items-center justify-between text-left hover:bg-gray-50 transition px-4 rounded-lg gap-4"
+                  >
+                    <span className="text-base md:text-lg font-bold text-primary-navy font-plus-jakarta leading-snug">
+                      {item.question}
+                    </span>
+                    <motion.div
+                      animate={{ rotate: openId === item.id ? 180 : 0 }}
+                      transition={{ duration: 0.3 }}
+                    >
+                      <ChevronDown className={`w-5 h-5 ${openId === item.id ? 'text-primary-blue' : 'text-primary-navy/40'} shrink-0`} />
+                    </motion.div>
+                  </button>
+                  <AnimatePresence>
+                    {openId === item.id && (
+                      <motion.div 
+                        initial={{ opacity: 0, height: 0 }}
+                        animate={{ opacity: 1, height: "auto" }}
+                        exit={{ opacity: 0, height: 0 }}
+                        transition={{ duration: 0.3, ease: "easeInOut" }}
+                        className="overflow-hidden"
+                      >
+                        <div className="px-4 pb-6">
+                          <p className="text-text-secondary font-satoshi text-sm md:text-base leading-relaxed">
+                            {item.answer}
+                          </p>
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </motion.div>
+              ))}
+            </motion.div>
           ) : (
             <p className="text-text-secondary">No FAQs available.</p>
           )}

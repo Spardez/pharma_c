@@ -5,6 +5,7 @@ import { Phone, Globe, MapPin, Send, ArrowRight, Loader2 } from "lucide-react";
 import contactData from "@/data/contact.json";
 import { postData } from "@/lib/api";
 import { toast } from "sonner";
+import { motion } from "framer-motion";
 
 const ContactForm = () => {
   const { contactInfo, form } = contactData;
@@ -38,11 +39,17 @@ const ContactForm = () => {
   };
 
   return (
-    <section className="py-16 md:py-24 bg-white">
+    <section className="py-16 md:py-24 bg-white overflow-hidden">
       <div className="container max-w-7xl mx-auto px-4 md:px-6">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-start">
           {/* Left Column: Contact Info */}
-          <div className="space-y-8 md:space-y-12 text-center lg:text-left">
+          <motion.div 
+            initial={{ opacity: 0, x: -30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8, ease: "easeOut" }}
+            className="space-y-8 md:space-y-12 text-center lg:text-left"
+          >
             <div>
               <h2 className="text-3xl md:text-5xl font-bold text-primary-navy font-plus-jakarta mb-4 md:mb-6">
                 {contactInfo.title}
@@ -90,10 +97,16 @@ const ContactForm = () => {
                 </div>
               </div>
             </div>
-          </div>
+          </motion.div>
  
           {/* Right Column: Form */}
-          <div className="p-3 pb-10">
+          <motion.div 
+            initial={{ opacity: 0, x: 30 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8, ease: "easeOut" }}
+            className="p-3 pb-10"
+          >
             <form onSubmit={handleSubmit} className="space-y-5 md:space-y-6">
               {/* Name Field */}
               <div className="space-y-2">
@@ -170,7 +183,7 @@ const ContactForm = () => {
                 </div>
               </button>
             </form>
-          </div>
+          </motion.div>
         </div>
       </div>
     </section>

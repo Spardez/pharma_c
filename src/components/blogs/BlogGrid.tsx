@@ -6,6 +6,7 @@ import Link from "next/link";
 import { Clock, ArrowRight, Loader2 } from "lucide-react";
 import { getData } from "@/lib/api";
 import blogsData from "@/data/blogs.json";
+import { motion } from "framer-motion";
 
 const BlogGrid = () => {
   const { blogList } = blogsData;
@@ -29,18 +30,43 @@ const BlogGrid = () => {
     fetchBlogs();
   }, []);
 
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.1,
+      },
+    },
+  };
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 20 },
+    visible: { 
+      opacity: 1, 
+      y: 0,
+      transition: { duration: 0.5 }
+    },
+  };
+
   return (
     <section className="py-20 bg-white">
       <div className="max-w-7xl mx-auto px-4 lg:px-8">
         {/* Header */}
-        <div className="text-center mb-16 space-y-4">
+        <motion.div 
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.6 }}
+          className="text-center mb-16 space-y-4"
+        >
           <h2 className="text-3xl md:text-5xl font-semibold text-[#0F172A] font-plus-jakarta">
             {blogList.title}
           </h2>
           <p className="text-[#64748B] font-satoshi max-w-2xl mx-auto text-sm md:text-base">
             {blogList.description}
           </p>
-        </div>
+        </motion.div>
 
         {/* Blog Grid */}
         {loading ? (
@@ -48,55 +74,67 @@ const BlogGrid = () => {
             <Loader2 className="w-10 h-10 animate-spin text-primary-blue" />
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12">
+          <motion.div 
+            variants={containerVariants}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-12"
+          >
             {blogs.map((blog, index) => (
-              <Link
-                href={`/blogs/${blog.slug}`}
+              <motion.div 
                 key={index}
-                className="group bg-white overflow-hidden transition-all duration-300 block cursor-pointer"
+                variants={itemVariants}
+                whileHover={{ y: -5 }}
+                transition={{ duration: 0.3 }}
               >
-                {/* Image */}
-                <div className="relative h-64 overflow-hidden rounded-xl mb-6 shadow-sm">
-                  <Image
-                    src={blog.image}
-                    alt={blog.title}
-                    fill
-                    className="object-cover group-hover:scale-105 transition duration-500"
-                  />
-                </div>
-
-                {/* Content */}
-                <div className="space-y-4">
-                  {/* Meta */}
-                  <div className="flex justify-between items-center text-xs md:text-sm text-[#64748B] font-satoshi">
-                    <div className="flex items-center gap-1.5 font-medium">
-                      {blog.readTime}
-                    </div>
-                    <span className="font-medium">
-                      {new Date(blog.dateOfPosting).toLocaleDateString("en-US", {
-                        month: "short",
-                        day: "numeric",
-                        year: "numeric",
-                      })}
-                    </span>
+                <Link
+                  href={`/blogs/${blog.slug}`}
+                  className="group bg-white overflow-hidden transition-all duration-300 block cursor-pointer"
+                >
+                  {/* Image */}
+                  <div className="relative h-64 overflow-hidden rounded-xl mb-6 shadow-sm">
+                    <Image
+                      src={blog.image}
+                      alt={blog.title}
+                      fill
+                      className="object-cover group-hover:scale-105 transition duration-500"
+                    />
                   </div>
 
-                  {/* Title */}
-                  <h3 className="text-lg md:text-xl font-bold text-[#0F172A] leading-tight group-hover:text-primary-blue transition-colors font-plus-jakarta">
-                    {blog.title}
-                  </h3>
-
-                  {/* CTA */}
-                  <button className="flex items-center gap-2 text-sm font-bold text-primary-navy hover:text-primary-blue transition-all group/btn">
-                    Read Now
-                    <div className="w-5 h-5 rounded-full bg-primary-blue/10 flex items-center justify-center group-hover/btn:bg-primary-blue group-hover/btn:text-white transition-colors">
-                      <ArrowRight size={12} strokeWidth={3} className="text-primary-blue group-hover/btn:text-white" />
+                  {/* Content */}
+                  <div className="space-y-4">
+                    {/* Meta */}
+                    <div className="flex justify-between items-center text-xs md:text-sm text-[#64748B] font-satoshi">
+                      <div className="flex items-center gap-1.5 font-medium">
+                        {blog.readTime}
+                      </div>
+                      <span className="font-medium">
+                        {new Date(blog.dateOfPosting).toLocaleDateString("en-US", {
+                          month: "short",
+                          day: "numeric",
+                          year: "numeric",
+                        })}
+                      </span>
                     </div>
-                  </button>
-                </div>
-              </Link>
+
+                    {/* Title */}
+                    <h3 className="text-lg md:text-xl font-bold text-[#0F172A] leading-tight group-hover:text-primary-blue transition-colors font-plus-jakarta">
+                      {blog.title}
+                    </h3>
+
+                    {/* CTA */}
+                    <div className="flex items-center gap-2 text-sm font-bold text-primary-navy hover:text-primary-blue transition-all group/btn">
+                      Read Now
+                      <div className="w-5 h-5 rounded-full bg-primary-blue/10 flex items-center justify-center group-hover/btn:bg-primary-blue group-hover/btn:text-white transition-colors">
+                        <ArrowRight size={12} strokeWidth={3} className="text-primary-blue group-hover/btn:text-white" />
+                      </div>
+                    </div>
+                  </div>
+                </Link>
+              </motion.div>
             ))}
-          </div>
+          </motion.div>
         )}
       </div>
     </section>
