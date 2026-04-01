@@ -1,1 +1,1 @@
-export const BASE_URL = 'https://pharma-backend.code-ox.com/'
+export const BASE_URL = 'https://pharma-backend.code-ox.com/api'
