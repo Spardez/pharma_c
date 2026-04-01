@@ -16,7 +16,7 @@ const FounderBio = () => {
       </div>
 
       <div className="max-w-6xl mx-auto bg-[#F8FAFC] rounded-[32px] p-6 md:p-12 overflow-hidden shadow-sm border border-slate-50 text-center md:text-left">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 md:gap-12 items-center">
           {/* Founder Image */}
           <div className="rounded-[24px] overflow-hidden aspect-[4/5] max-w-[400px] mx-auto md:max-w-none">
             <img 

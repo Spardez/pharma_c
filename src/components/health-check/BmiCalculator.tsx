@@ -104,7 +104,7 @@ const BmiCalculator = () => {
                   type="number"
                   value={height}
                   onChange={(e) => setHeight(e.target.value)}
-                  placeholder="e.g. 175"
+                  placeholder="Enter height"
                   className="w-full bg-[#f8f9fa] border-none rounded-xl p-4 text-primary-navy placeholder:text-gray-400 focus:ring-2 focus:ring-primary-blue transition-all"
                 />
               </div>
@@ -119,7 +119,7 @@ const BmiCalculator = () => {
                   type="number"
                   value={weight}
                   onChange={(e) => setWeight(e.target.value)}
-                  placeholder="e.g. 70"
+                  placeholder="Enter weight"
                   className="w-full bg-[#f8f9fa] border-none rounded-xl p-4 text-primary-navy placeholder:text-gray-400 focus:ring-2 focus:ring-primary-blue transition-all"
                 />
               </div>
@@ -229,7 +229,17 @@ const BmiCalculator = () => {
         </div>
       </div>
 
-      <BmiReportModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
+      <BmiReportModal 
+        isOpen={isModalOpen} 
+        onClose={() => setIsModalOpen(false)} 
+        bmiData={{
+          bmi: result?.bmi || 0,
+          category: result?.category || "",
+          height: parseFloat(height),
+          weight: parseFloat(weight),
+          name: name
+        }}
+      />
     </section>
   );
 };

@@ -13,10 +13,22 @@
     ]
   },
   "features": [
-    { "title": "Certified pharmacists", "icon": "check-circle" },
-    { "title": "Personalized guidance", "icon": "hand" },
-    { "title": "Transparent & fair pricing", "icon": "lightbulb" },
-    { "title": "Fast & reliable service", "icon": "users" }
+    {
+      "title": "Certified pharmacists",
+      "icon": "check-circle"
+    },
+    {
+      "title": "Personalized guidance",
+      "icon": "hand"
+    },
+    {
+      "title": "Transparent & fair pricing",
+      "icon": "lightbulb"
+    },
+    {
+      "title": "Fast & reliable service",
+      "icon": "users"
+    }
   ],
   "coreValues": {
     "title": "Our Core Values",

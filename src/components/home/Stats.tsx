@@ -2,6 +2,8 @@
 import { Users, Pill, Star, MapPin, UserRound, LucideIcon } from "lucide-react";
 import { motion } from "framer-motion";
 import data from "@/data/home.json";
+import Counter from "../services/Counter";
+
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 
@@ -66,7 +68,7 @@ function StarRating({ value }: StarRatingProps) {
           <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
         </svg>
       ))}
-      <span className="text-[14px] font-bold ml-1 text-slate-800">{value}</span>
+      <span className="text-[14px] font-bold ml-1 text-slate-800"><Counter end={value} decimals={1} /></span>
     </div>
   );
 }
@@ -106,7 +108,7 @@ function StatCard({ icon, value, label, sub, className = "", noBackground = fals
             </div>
           )}
           <span className="text-[42px] font-semibold text-slate-900  leading-none">
-            {value}
+            <Counter end={parseFloat(String(value))} />{String(value).replace(/[0-9.]/g, '')}
           </span>
           {label && (
             <span className="text-[14px] text-slate-800  font-medium mt-1">

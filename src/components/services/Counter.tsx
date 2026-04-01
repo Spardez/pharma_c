@@ -5,10 +5,11 @@ import React, { useState, useEffect, useRef } from "react";
 interface CounterProps {
   end: number;
   duration?: number;
+  decimals?: number;
 }
 
-const Counter: React.FC<CounterProps> = ({ end, duration = 2000 }) => {
-  const [count, setCount] = useState(0);
+const Counter: React.FC<CounterProps> = ({ end, duration = 2000, decimals = 0 }) => {
+  const [count, setCount] = useState<string>("0");
   const countRef = useRef<HTMLSpanElement>(null);
   const [isVisible, setIsVisible] = useState(false);
 
@@ -43,7 +44,7 @@ const Counter: React.FC<CounterProps> = ({ end, duration = 2000 }) => {
       const progress = timestamp - startTime;
       const percentage = Math.min(progress / duration, 1);
       
-      const currentCount = Math.floor(end * percentage);
+      const currentCount = (end * percentage).toFixed(decimals);
       setCount(currentCount);
 
       if (percentage < 1) {
@@ -52,7 +53,7 @@ const Counter: React.FC<CounterProps> = ({ end, duration = 2000 }) => {
     };
 
     requestAnimationFrame(animate);
-  }, [isVisible, end, duration]);
+  }, [isVisible, end, duration, decimals]);
 
   return <span ref={countRef}>{count}</span>;
 };

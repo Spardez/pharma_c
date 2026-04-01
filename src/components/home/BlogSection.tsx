@@ -1,12 +1,30 @@
 "use client";
-import React from "react";
+import React, { useEffect, useState } from "react";
 import Image from "next/image";
-import { Clock, ArrowRight } from "lucide-react";
+import Link from "next/link";
+import { Clock, ArrowRight, Loader2 } from "lucide-react";
 import { motion } from "framer-motion";
-import data from "@/data/home.json";
+import { getData } from "@/lib/api";
 
 const BlogSection = () => {
-  const blogs = data?.blogs || [];
+  const [blogs, setBlogs] = useState<any[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchBlogs = async () => {
+      try {
+        const response = await getData("/blog/weblist?limit=3");
+        if (response.status) {
+          setBlogs(response.data);
+        }
+      } catch (error) {
+        console.error("Failed to fetch blogs for home:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+    fetchBlogs();
+  }, []);
 
   return (
     <section className="py-20 bg-[#fff]">
@@ -23,15 +41,20 @@ const BlogSection = () => {
             </p>
           </div>
 
-          <button className="inline-flex items-center gap-4 bg-[#12284C] text-white pl-6 pr-1.5 py-1.5 rounded-xl hover:bg-[#0d1e3a] transition-all group cursor-pointer shadow-md">
-            <span className="text-sm font-semibold">More Blogs</span>
-            <div className="w-9 h-9 rounded-full bg-[#00A1E4] flex items-center justify-center group-hover:translate-x-1 transition-all">
-              <ArrowRight className="w-4 h-4 text-white" strokeWidth={2.5} />
+          <Link href="/blogs" className="inline-flex w-fit items-center gap-3 md:gap-4 bg-[#12284C] text-white pl-4 md:pl-6 pr-1.5 py-1.5 rounded-xl hover:bg-[#0d1e3a] transition-all group cursor-pointer shadow-md">
+            <span className="text-[12px] md:text-sm font-semibold">More Blogs</span>
+            <div className="w-8 h-8 md:w-9 md:h-9 rounded-full bg-[#00A1E4] flex items-center justify-center group-hover:translate-x-1 transition-all">
+              <ArrowRight className="w-3.5 h-3.5 md:w-4 md:h-4 text-white" strokeWidth={2.5} />
             </div>
-          </button>
+          </Link>
         </div>
 
         {/* Blog Grid */}
+    {loading ? (
+      <div className="flex justify-center py-20">
+        <Loader2 className="w-10 h-10 animate-spin text-primary-blue" />
+      </div>
+    ) : blogs.length > 0 ? (
         <motion.div 
           initial="initial"
           whileInView="animate"
@@ -47,17 +70,17 @@ const BlogSection = () => {
           className="grid md:grid-cols-2 lg:grid-cols-3 gap-8"
         >
           {blogs.map((blog, index) => (
+            <Link href={`/blogs/${blog.slug}`} key={index} className="block group">
             <motion.div
-              key={index}
               variants={{
                 initial: { opacity: 0, scale: 0.95 },
                 animate: { opacity: 1, scale: 1 }
               }}
               transition={{ duration: 0.5, ease: "easeOut" }}
-              className="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-300"
+              className="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-300 h-full flex flex-col"
             >
               {/* Image */}
-              <div className="relative h-56 overflow-hidden">
+              <div className="relative h-56 overflow-hidden shrink-0">
                 <Image
                   src={blog.image}
                   alt={blog.title}
@@ -67,7 +90,7 @@ const BlogSection = () => {
               </div>
 
               {/* Content */}
-              <div className="p-6 space-y-4">
+              <div className="p-6 space-y-4 flex flex-col flex-1">
 
                 {/* Meta */}
                 <div className="flex justify-between text-sm text-[#64748B]">
@@ -75,7 +98,13 @@ const BlogSection = () => {
                     <Clock size={16} />
                     {blog.readTime}
                   </div>
-                  <span>{blog.date}</span>
+                  <span>
+                    {new Date(blog.dateOfPosting).toLocaleDateString("en-US", {
+                      month: "short",
+                      day: "numeric",
+                      year: "numeric",
+                    })}
+                  </span>
                 </div>
 
                 {/* Title */}
@@ -84,16 +113,24 @@ const BlogSection = () => {
                 </h3>
 
                 {/* CTA */}
-                <button className="flex items-center gap-2 text-sm font-semibold text-[#12284C] hover:text-[#00A1E4] transition-all group">
+              <div className="mt-auto pt-4">
+                <button className="flex items-center gap-2 text-sm font-semibold text-[#12284C] hover:text-[#00A1E4] transition-all group-hover:text-[#00A1E4]">
                   Read Now 
                   <div className="w-7 h-7 rounded-full bg-[#00A1E4] flex items-center justify-center group-hover:translate-x-1 transition-all">
                     <ArrowRight className="w-3.5 h-3.5 text-white" strokeWidth={2.5} />
                   </div>
                 </button>
               </div>
+              </div>
             </motion.div>
-          ))}
-        </motion.div>
+          </Link>
+        ))}
+      </motion.div>
+    ) : (
+      <div className="text-center py-20 text-[#64748B]">
+        No blogs available at the moment.
+      </div>
+    )}
       </div>
     </section>
   );

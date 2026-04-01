@@ -1,11 +1,12 @@
 "use client";
 
-import React, { useState } from "react";
-import { ChevronDown, ChevronUp, Send } from "lucide-react";
+import React, { useState, useEffect } from "react";
+import { ChevronDown, ChevronUp, Send, Loader2 } from "lucide-react";
 import contactData from "@/data/contact.json";
+import { getData } from "@/lib/api";
 
 interface FAQItem {
-  id: number;
+  id: string | number;
   question: string;
   answer: string;
 }
@@ -14,7 +15,7 @@ interface FAQData {
   title: string;
   description: string;
   button: string;
-  questions: FAQItem[];
+  questions?: FAQItem[];
 }
 
 interface FAQSectionProps {
@@ -23,9 +24,29 @@ interface FAQSectionProps {
 
 const FAQSection: React.FC<FAQSectionProps> = ({ faqData }) => {
   const data = faqData || contactData.faq;
-  const [openId, setOpenId] = useState<number | null>(1);
+  const [openId, setOpenId] = useState<string | number | null>(null);
+  const [questions, setQuestions] = useState<FAQItem[]>(data.questions || []);
+  const [loading, setLoading] = useState(true);
 
-  const toggle = (id: number) => {
+  useEffect(() => {
+    const fetchFAQs = async () => {
+      try {
+        const response = await getData("/faq/weblist");
+        if (response.status && response.data.length > 0) {
+          setQuestions(response.data);
+          setOpenId(response.data[0].id);
+        }
+      } catch (error) {
+        console.error("Failed to fetch FAQs:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchFAQs();
+  }, []);
+
+  const toggle = (id: string | number) => {
     setOpenId(openId === id ? null : id);
   };
 
@@ -53,7 +74,12 @@ const FAQSection: React.FC<FAQSectionProps> = ({ faqData }) => {
  
           {/* Right Side: Accordion */}
           <div className="space-y-4">
-            {data.questions.map((item) => (
+          {loading ? (
+            <div className="flex justify-center items-center py-10">
+              <Loader2 className="w-8 h-8 animate-spin text-primary-blue" />
+            </div>
+          ) : questions.length > 0 ? (
+            questions.map((item) => (
               <div key={item.id} className="border-b border-gray-100 last:border-0">
                 <button 
                   onClick={() => toggle(item.id)}
@@ -76,7 +102,10 @@ const FAQSection: React.FC<FAQSectionProps> = ({ faqData }) => {
                   </div>
                 )}
               </div>
-            ))}
+            ))
+          ) : (
+            <p className="text-text-secondary">No FAQs available.</p>
+          )}
           </div>
         </div>
       </div>

@@ -1,25 +1,51 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useRef } from "react";
 import { Search, MapPin, Maximize2 } from "lucide-react";
 import BranchCard from "./BranchCard";
 
 interface Branch {
   id: string;
-  name: string;
+  Name: string;
   emirate: string;
   address: string;
   phones: string[];
-  timing: string;
+  timings: string;
   image: string;
   whatsapp: string;
   mapIframe: string;
+  mapUrl: string;
 }
 
-const BranchMapSection = ({ branches }: { branches: Branch[] }) => {
-  const [selectedBranchId, setSelectedBranchId] = useState(branches[0]?.id);
+const BranchMapSection = ({ 
+  branches, 
+  selectedBranchId, 
+  onBranchSelect 
+}: { 
+  branches: Branch[]; 
+  selectedBranchId: string | null;
+  onBranchSelect: (id: string) => void;
+}) => {
+  const [searchQuery, setSearchQuery] = useState("");
+  const mapRef = useRef<HTMLDivElement>(null);
 
-  const selectedBranch = branches.find((b) => b.id === selectedBranchId) || branches[0];
+  const handleBranchSelect = (id: string) => {
+    onBranchSelect(id);
+    if (window.innerWidth < 1024 && mapRef.current && id) {
+      mapRef.current.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  };
+
+  const filteredBranches = branches.filter((branch) => {
+    const query = searchQuery.toLowerCase();
+    return (
+      branch.Name.toLowerCase().includes(query) ||
+      branch.emirate.toLowerCase().includes(query) ||
+      branch.address.toLowerCase().includes(query)
+    );
+  });
+
+  const selectedBranch = filteredBranches.find((b) => b.id === selectedBranchId) || filteredBranches[0];
 
   return (
     <section className="py-20 bg-white overflow-hidden">
@@ -35,11 +61,11 @@ const BranchMapSection = ({ branches }: { branches: Branch[] }) => {
         </div>
 
         {/* Interactive Map Layout */}
-        <div className="flex flex-col lg:flex-row h-auto lg:h-[750px] rounded-3xl overflow-hidden border border-gray-100 shadow-2xl">
+        <div className="flex flex-col-reverse lg:flex-row h-auto lg:h-[750px] rounded-[32px] md:rounded-3xl overflow-hidden border border-gray-100 shadow-2xl">
           {/* Left: Scrollable List (1/3) */}
-          <div className="w-full lg:w-1/3 flex flex-col bg-[#f8fafc] h-[500px] lg:h-full">
+          <div className="w-full lg:w-1/3 flex flex-col bg-[#f8fafc] h-[550px] lg:h-full">
             {/* Search Top */}
-            <div className="p-6 border-b border-gray-200 bg-white">
+            <div className="block p-6 border-b border-gray-200 bg-white">
               <div className="relative">
                  <div className="flex items-center gap-2 mb-3">
                     <MapPin className="w-4 h-4 text-primary-blue" />
@@ -49,7 +75,9 @@ const BranchMapSection = ({ branches }: { branches: Branch[] }) => {
                   <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
                   <input
                     type="text"
-                    placeholder="Enter zip code or address"
+                    placeholder="Enter Emirates or address"
+                    value={searchQuery}
+                    onChange={(e) => setSearchQuery(e.target.value)}
                     className="w-full bg-[#f8fafc] border border-gray-100 rounded-xl pl-10 pr-4 py-3.5 text-[14px] outline-none focus:ring-2 focus:ring-primary-blue/10 transition-shadow"
                   />
                 </div>
@@ -58,20 +86,27 @@ const BranchMapSection = ({ branches }: { branches: Branch[] }) => {
 
             {/* Scrollable Cards */}
             <div className="flex-1 overflow-y-auto p-4 custom-scrollbar space-y-2 bg-[#f8fafc]">
-              {branches.map((branch) => (
-                <div key={branch.id} className="scale-95 origin-top transition-transform active:scale-[0.93]">
-                    <BranchCard 
-                      branch={branch} 
+              {filteredBranches.length > 0 ? (
+                filteredBranches.map((branch) => (
+                <div key={branch.id} className="scale-[0.98] lg:scale-95 origin-top transition-transform active:scale-[0.93]">
+                    <BranchCard
+                      branch={branch}
                       isActive={selectedBranchId === branch.id}
-                      onClick={() => setSelectedBranchId(branch.id)}
+                      onClick={() => handleBranchSelect(branch.id)}
                     />
+                  </div>
+                ))
+              ) : (
+                <div className="flex flex-col items-center justify-center h-full text-center p-6 text-gray-500">
+                  <Search className="w-10 h-10 mb-3 opacity-20" />
+                  <p className="text-sm font-medium">No branches found matching your search</p>
                 </div>
-              ))}
+              )}
             </div>
           </div>
 
           {/* Right: Map Area (2/3) */}
-          <div className="w-full lg:w-2/3 relative h-[400px] lg:h-full bg-gray-100">
+          <div ref={mapRef} className="w-full lg:w-2/3 relative h-[350px] sm:h-[450px] lg:h-full bg-gray-100">
             {selectedBranch && (
               <iframe
                 src={selectedBranch.mapIframe}
@@ -81,21 +116,24 @@ const BranchMapSection = ({ branches }: { branches: Branch[] }) => {
                 allowFullScreen={false}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
-                title={selectedBranch.name}
+                title={selectedBranch.Name}
                 className="w-full h-full"
               ></iframe>
             )}
-            
+
             {/* Overlay button to open full map */}
+          {selectedBranch && (
             <div className="absolute bottom-6 right-6 flex flex-col gap-2">
                <a 
-                 href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(selectedBranch.name + " " + selectedBranch.address)}`}
+                 href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(selectedBranch.Name + " " + selectedBranch.address)}`}
                  target="_blank"
+                 rel="noopener noreferrer"
                  className="bg-white p-3 rounded-xl shadow-lg border border-gray-100 text-[#12284C] hover:bg-gray-50 transition-colors"
                >
                   <Maximize2 className="w-5 h-5" />
                </a>
             </div>
+            )}
           </div>
         </div>
       </div>

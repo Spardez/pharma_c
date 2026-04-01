@@ -1,11 +1,41 @@
 "use client";
 
-import React from "react";
-import { Phone, Globe, MapPin, Send, ArrowRight } from "lucide-react";
+import React, { useState } from "react";
+import { Phone, Globe, MapPin, Send, ArrowRight, Loader2 } from "lucide-react";
 import contactData from "@/data/contact.json";
+import { postData } from "@/lib/api";
+import { toast } from "sonner";
 
 const ContactForm = () => {
   const { contactInfo, form } = contactData;
+  const [formData, setFormData] = useState({
+    name: "",
+    email: "",
+    phone: "",
+    message: "",
+  });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setIsSubmitting(true);
+    const toastId = toast.loading("Sending your enquiry...");
+
+    try {
+      const response = await postData("/enquiry/create", formData);
+      if (response.status) {
+        toast.success("Enquiry submitted successfully! We'll get back to you soon.", { id: toastId });
+        setFormData({ name: "", email: "", phone: "", message: "" });
+      } else {
+        throw new Error(response.message || "Something went wrong.");
+      }
+    } catch (error: any) {
+      console.error("Submission error:", error);
+      toast.error(error.message || "Failed to submit enquiry. Please try again later.", { id: toastId });
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
 
   return (
     <section className="py-16 md:py-24 bg-white">
@@ -63,8 +93,8 @@ const ContactForm = () => {
           </div>
  
           {/* Right Column: Form */}
-          <div className="p-1 pb-10">
-            <form className="space-y-5 md:space-y-6">
+          <div className="p-3 pb-10">
+            <form onSubmit={handleSubmit} className="space-y-5 md:space-y-6">
               {/* Name Field */}
               <div className="space-y-2">
                 <label className="text-xs md:text-sm font-semibold text-primary-navy font-plus-jakarta">
@@ -72,6 +102,9 @@ const ContactForm = () => {
                 </label>
                 <input 
                   type="text" 
+                  required
+                  value={formData.name}
+                  onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                   className="w-full px-4 md:px-5 py-3 md:py-4 bg-gray-50 rounded-xl border border-transparent focus:border-primary-blue focus:bg-white outline-none transition text-sm md:text-base"
                   placeholder={form.fields.name}
                 />
@@ -85,6 +118,9 @@ const ContactForm = () => {
                   </label>
                   <input 
                     type="email" 
+                    required
+                    value={formData.email}
+                    onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                     className="w-full px-4 md:px-5 py-3 md:py-4 bg-gray-50 rounded-xl border border-transparent focus:border-primary-blue focus:bg-white outline-none transition text-sm md:text-base"
                     placeholder={form.fields.email}
                   />
@@ -95,6 +131,8 @@ const ContactForm = () => {
                   </label>
                   <input 
                     type="tel" 
+                    value={formData.phone}
+                    onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
                     className="w-full px-4 md:px-5 py-3 md:py-4 bg-gray-50 rounded-xl border border-transparent focus:border-primary-blue focus:bg-white outline-none transition text-sm md:text-base"
                     placeholder={form.fields.phone}
                   />
@@ -108,6 +146,9 @@ const ContactForm = () => {
                 </label>
                 <textarea 
                   rows={4}
+                  required
+                  value={formData.message}
+                  onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                   className="w-full px-4 md:px-5 py-3 md:py-4 bg-gray-50 rounded-xl border border-transparent focus:border-primary-blue focus:bg-white outline-none transition resize-none text-sm md:text-base"
                   placeholder={form.fields.placeholder}
                 />
@@ -116,11 +157,16 @@ const ContactForm = () => {
               {/* Submit Button */}
               <button 
                 type="submit"
-                className="w-full sm:w-auto flex items-center justify-center gap-3 bg-primary-navy text-white px-8 py-4 rounded-xl font-bold font-plus-jakarta hover:bg-opacity-90 transition group shadow-lg"
+                disabled={isSubmitting}
+                className="w-full sm:w-auto flex items-center justify-center gap-3 bg-primary-navy text-white px-8 py-4 rounded-xl font-bold font-plus-jakarta hover:bg-opacity-90 transition group shadow-lg disabled:opacity-70 disabled:cursor-not-allowed"
               >
-                {form.submit}
+                {isSubmitting ? "Submitting..." : form.submit}
                 <div className="w-6 h-6 bg-primary-blue rounded-full flex items-center justify-center transition-transform group-hover:translate-x-1">
-                  <ArrowRight className="w-3 h-3 text-white" />
+                  {isSubmitting ? (
+                    <Loader2 className="w-3 h-3 text-white animate-spin" />
+                  ) : (
+                    <ArrowRight className="w-3 h-3 text-white" />
+                  )}
                 </div>
               </button>
             </form>

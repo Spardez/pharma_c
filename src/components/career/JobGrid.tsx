@@ -1,11 +1,32 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import careerData from "@/data/career.json";
 import JobCard from "./JobCard";
+import { getData } from "@/lib/api";
+import { Loader2 } from "lucide-react";
 
 const JobGrid = () => {
   const { joinOurTeam } = careerData;
+  const [jobs, setJobs] = useState<any[]>([]);
+  const [loading, setLoading] = useState(true);
+
+  useEffect(() => {
+    const fetchJobs = async () => {
+      try {
+        const response = await getData("/career/weblist");
+        if (response.status) {
+          setJobs(response.data);
+        }
+      } catch (error) {
+        console.error("Failed to fetch jobs:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchJobs();
+  }, []);
 
   return (
     <section className="py-24 bg-[#F9F9F9]">
@@ -20,9 +41,19 @@ const JobGrid = () => {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10">
-          {joinOurTeam.jobs.map((job) => (
-            <JobCard key={job.id} job={job} />
-          ))}
+          {loading ? (
+            <div className="col-span-full flex justify-center py-20">
+              <Loader2 className="w-10 h-10 animate-spin text-primary-blue" />
+            </div>
+          ) : jobs.length > 0 ? (
+            jobs.map((job) => (
+              <JobCard key={job.id} job={job} />
+            ))
+          ) : (
+            <div className="col-span-full text-center py-20 bg-white rounded-2xl border border-dashed border-gray-200">
+              <p className="text-text-secondary font-semibold text-lg">No job openings found at the moment.</p>
+            </div>
+          )}
         </div>
       </div>
     </section>

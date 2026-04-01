@@ -3,9 +3,11 @@
 import React from "react";
 import { Phone, MapPin, PhoneCall } from "lucide-react";
 import { motion } from "framer-motion";
+import Link from "next/link";
 
 interface Job {
   id: number;
+  slug?: string;
   title: string;
   type: string;
   description: string;
@@ -16,7 +18,8 @@ interface Job {
 
 const JobCard: React.FC<{ job: Job }> = ({ job }) => {
   return (
-    <motion.div 
+    <Link href={`/career/${job.slug || job.id}`} className="block">
+      <motion.div 
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
@@ -38,9 +41,9 @@ const JobCard: React.FC<{ job: Job }> = ({ job }) => {
               {job.type}
             </p>
           </div>
-          <button className="w-full sm:w-auto px-5 py-2 rounded-lg border border-primary-blue text-primary-blue font-bold text-sm hover:bg-primary-blue hover:text-white transition">
+          <div className="w-full sm:w-auto px-5 py-2 rounded-lg border border-primary-blue text-primary-blue font-bold text-sm hover:bg-primary-blue hover:text-white transition flex items-center justify-center">
             Apply Now
-          </button>
+          </div>
         </div>
         
         <p className="text-text-secondary font-satoshi text-xs md:text-sm leading-relaxed border-t border-gray-100 pt-4">
@@ -65,6 +68,7 @@ const JobCard: React.FC<{ job: Job }> = ({ job }) => {
         </div>
       </div>
     </motion.div>
+    </Link>
   );
 };
 

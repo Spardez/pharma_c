@@ -1,7 +1,8 @@
 "use client";
-import { useState } from "react";
-import { ChevronLeft, ChevronRight, Star } from "lucide-react";
+import React, { useEffect, useState } from "react";
+import { ChevronLeft, ChevronRight, Star, Loader2 } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
+import { getData } from "@/lib/api";
 import data from "@/data/home.json";
 
 interface Review {
@@ -10,23 +11,64 @@ interface Review {
   text: string;
   quote: string;
   image: string;
+  rating: number;
 }
 
 const Testimonials = () => {
-  const { rating, count, reviews } = data.testimonials;
+  const { rating: staticRating, count: staticCount } = data.testimonials;
+  const [reviews, setReviews] = useState<Review[]>([]);
+  const [loading, setLoading] = useState(true);
   const [activeIndex, setActiveIndex] = useState(0);
 
+  useEffect(() => {
+    const fetchTestimonials = async () => {
+      try {
+        const response = await getData("/testimonial/weblist");
+        if (response.status) {
+          const mappedReviews = response.data.map((t: any) => ({
+            name: t.name,
+            role: t.title,
+            text: t.description,
+            quote: t.title, // Using title for quote as well
+            image: t.profileImage,
+            rating: t.rating,
+          }));
+          setReviews(mappedReviews);
+        }
+      } catch (error) {
+        console.error("Failed to fetch testimonials:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchTestimonials();
+  }, []);
   const handlePrev = () => {
+    if (reviews.length === 0) return;
     setActiveIndex((prev) => (prev === 0 ? reviews.length - 1 : prev - 1));
   };
 
   const handleNext = () => {
+    if (reviews.length === 0) return;
     setActiveIndex((prev) => (prev === reviews.length - 1 ? 0 : prev + 1));
   };
 
+  if (loading) {
+    return (
+      <div className="flex justify-center items-center py-20 bg-[#F8FAFC]">
+        <Loader2 className="w-10 h-10 animate-spin text-primary-blue" />
+      </div>
+    );
+  }
+
+  if (reviews.length === 0) {
+    return null; // Or show nothing if no testimonials
+  }
+
   return (
     <section className="bg-[#F8FAFC] py-24 px-6 md:px-12 overflow-hidden">
-      <motion.div 
+      <motion.div
         initial={{ opacity: 0, y: 30 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
@@ -60,7 +102,7 @@ const Testimonials = () => {
                   transition={{ duration: 0.5 }}
                   className="bg-white rounded-[32px] p-10 md:p-16 shadow-[0_10px_50px_rgba(0,0,0,0.04)] border border-slate-50 flex flex-col items-center"
                 >
-                  
+
                   {/* Avatar */}
                   <div className="w-24 h-24 rounded-full overflow-hidden border-4 border-slate-50 mb-8 shadow-sm">
                     <img src={testimonial.image} alt={testimonial.name} className="w-full h-full object-cover" />
@@ -69,13 +111,13 @@ const Testimonials = () => {
                   {/* Stars */}
                   <div className="flex gap-1.5 justify-center mb-3">
                     {[...Array(5)].map((_, i) => (
-                      <Star key={i} size={18} fill="#1F2937" className="text-slate-900" />
+                      <Star key={i} size={18} fill="#1F2937" className={i < testimonial.rating ? "text-slate-900" : "text-slate-200"} />
                     ))}
                   </div>
                   
                   {/* Rating Value */}
                   <div className="text-[14px] font-bold text-slate-800 mb-6">
-                    {rating} ({count})
+                    {testimonial.rating}/5
                   </div>
 
                   {/* Name */}

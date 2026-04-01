@@ -24,7 +24,7 @@ const OurStory = () => {
           {story.title}
         </h2>
 
-        <div className="space-y-8">
+        <div className="space-y-6">
           {story.paragraphs.map((p: string, idx: number) => (
             <p key={idx} className="text-slate-600 text-lg md:text-xl leading-relaxed mx-auto max-w-3xl">
               {p}

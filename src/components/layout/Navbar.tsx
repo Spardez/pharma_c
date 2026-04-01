@@ -8,7 +8,12 @@ import Image from "next/image";
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
   const { header } = data;
+
+  const toggleDropdown = (label: string) => {
+    setActiveDropdown(activeDropdown === label ? null : label);
+  };
 
   // Add scroll lock when mobile menu is open
   React.useEffect(() => {
@@ -97,19 +102,27 @@ const Navbar = () => {
             {header.nav.map((item: any, index: number) => (
               <div key={index}>
                 {item.dropdown ? (
-                  <div className="space-y-3">
-                    <div className="text-[12px] font-bold text-primary-navy opacity-40 uppercase tracking-widest">{item.label}</div>
-                    <div className="pl-4 space-y-3 border-l-2 border-primary-blue/10">
-                      {item.dropdown.map((subItem: any, subIndex: number) => (
-                        <Link
-                          key={subIndex}
-                          href={subItem.href}
-                          className="block text-[15px] font-semibold text-text-secondary hover:text-primary-blue"
-                          onClick={() => setIsOpen(false)}
-                        >
-                          {subItem.label}
-                        </Link>
-                      ))}
+                  <div className="space-y-1">
+                    <button 
+                      onClick={() => toggleDropdown(item.label)}
+                      className="flex items-center justify-between w-full text-[18px] font-bold text-primary-navy hover:text-primary-blue transition-colors group"
+                    >
+                      <span>{item.label}</span>
+                      <ChevronDown className={`w-5 h-5 opacity-40 transition-transform ${activeDropdown === item.label ? 'rotate-180 opacity-100 text-primary-blue' : ''}`} />
+                    </button>
+                    <div className={`overflow-hidden transition-all duration-300 ease-in-out ${activeDropdown === item.label ? 'max-h-96 opacity-100 mt-4' : 'max-h-0 opacity-0'}`}>
+                      <div className="pl-4 space-y-4 border-l-2 border-primary-blue/10">
+                        {item.dropdown.map((subItem: any, subIndex: number) => (
+                          <Link
+                            key={subIndex}
+                            href={subItem.href}
+                          className="block text-[16px] font-semibold text-text-secondary hover:text-primary-blue"
+                            onClick={() => setIsOpen(false)}
+                          >
+                            {subItem.label}
+                          </Link>
+                        ))}
+                      </div>
                     </div>
                   </div>
                 ) : (
@@ -125,7 +138,7 @@ const Navbar = () => {
             ))}
             <div className="pt-4">
               <Link 
-                href="/contact" 
+                href="/branches" 
                 className="w-full bg-primary-navy text-white px-6 py-4 rounded-xl font-bold hover:bg-primary-blue transition-colors flex items-center justify-center gap-3"
                 onClick={() => setIsOpen(false)}
               >

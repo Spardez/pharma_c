@@ -7,16 +7,26 @@ import { ChevronLeft, ChevronRight } from "lucide-react";
 
 interface Branch {
   id: string;
-  name: string;
+  Name: string;
   emirate: string;
   address: string;
   phones: string[];
-  timing: string;
+  timings: string;
   image: string;
   whatsapp: string;
+  mapIframe: string;
+  mapUrl: string;
 }
 
-const BranchGrid = ({ branches }: { branches: Branch[] }) => {
+const BranchGrid = ({ 
+  branches, 
+  selectedBranchId, 
+  onBranchSelect 
+}: { 
+  branches: Branch[]; 
+  selectedBranchId: string | null;
+  onBranchSelect: (id: string) => void;
+}) => {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedEmirate, setSelectedEmirate] = useState("All");
   const [currentPage, setCurrentPage] = useState(1);
@@ -26,8 +36,8 @@ const BranchGrid = ({ branches }: { branches: Branch[] }) => {
     setCurrentPage(1); // Reset page on filter change
     return branches.filter((branch) => {
       const matchesSearch =
-        branch.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-        branch.address.toLowerCase().includes(searchQuery.toLowerCase());
+        (branch.Name?.toLowerCase().includes(searchQuery.toLowerCase()) ||
+          branch.address?.toLowerCase().includes(searchQuery.toLowerCase())) ?? false;
       const matchesEmirate =
         selectedEmirate === "All" || branch.emirate === selectedEmirate;
       return matchesSearch && matchesEmirate;
@@ -53,7 +63,12 @@ const BranchGrid = ({ branches }: { branches: Branch[] }) => {
           <>
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-12">
               {currentBranches.map((branch) => (
-                <BranchCard key={branch.id} branch={branch} />
+                <BranchCard 
+                  key={branch.id} 
+                  branch={branch} 
+                  isActive={selectedBranchId === branch.id}
+                  onClick={() => onBranchSelect(branch.id)}
+                />
               ))}
             </div>
 
