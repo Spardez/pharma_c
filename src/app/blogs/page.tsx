@@ -8,7 +8,7 @@ import CTASection from "@/components/home/CTASection";
 import blogsData from "@/data/blogs.json";
 
 export default function BlogsPage() {
-  const { faq, cta } = blogsData;
+  const { cta } = blogsData;
 
   return (
     <main className="min-h-screen">
@@ -19,7 +19,7 @@ export default function BlogsPage() {
       <BlogGrid />
 
       {/* FAQ Section */}
-      <FAQSection faqData={faq} />
+      <FAQSection />
 
       {/* CTA Section */}
       <CTASection 

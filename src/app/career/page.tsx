@@ -8,13 +8,13 @@ import CTASection from "@/components/home/CTASection";
 import careerData from "@/data/career.json";
 
 export default function CareerPage() {
-  const { faq, footerCTA } = careerData;
+  const { footerCTA } = careerData;
 
   return (
     <>
       <CareerHero />
       <JobGrid />
-      <FAQSection faqData={faq} />
+      <FAQSection  />
       <CTASection 
         title={footerCTA.title}
         description={footerCTA.description}
