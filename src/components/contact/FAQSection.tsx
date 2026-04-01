@@ -20,9 +20,10 @@ interface FAQData {
 
 interface FAQSectionProps {
   faqData?: FAQData;
+  page?: "blog" | "contact" | "career" | "about";
 }
 
-const FAQSection: React.FC<FAQSectionProps> = ({ faqData }) => {
+const FAQSection: React.FC<FAQSectionProps> = ({ faqData, page: pageCategory = "contact" }) => {
   const data = faqData || contactData.faq;
   const [openId, setOpenId] = useState<string | number | null>(null);
   const [questions, setQuestions] = useState<FAQItem[]>(data.questions || []);
@@ -31,7 +32,7 @@ const FAQSection: React.FC<FAQSectionProps> = ({ faqData }) => {
   useEffect(() => {
     const fetchFAQs = async () => {
       try {
-        const response = await getData("/faq/weblist");
+        const response = await getData(`/faq/weblist?category=${pageCategory}`);
         if (response.status && response.data.length > 0) {
           setQuestions(response.data);
           setOpenId(response.data[0].id);
@@ -44,7 +45,8 @@ const FAQSection: React.FC<FAQSectionProps> = ({ faqData }) => {
     };
 
     fetchFAQs();
-  }, []);
+  }, [pageCategory]);
+
 
   const toggle = (id: string | number) => {
     setOpenId(openId === id ? null : id);

@@ -6,10 +6,10 @@ import { motion } from "framer-motion";
 import data from "@/data/home.json";
 
 const iconMap = {
-  "user-check": <BadgeCheck className="w-5 h-5" />,
-  heart: <Heart className="w-5 h-5" />,
-  pill: <Pill className="w-5 h-5" />,
-  users: <Users className="w-5 h-5" />,
+  "user-check": <BadgeCheck className="w-8 h-8" />,
+  heart: <Heart className="w-8 h-8" />,
+  pill: <Pill className="w-8 h-8" />,
+  users: <Users className="w-8 h-8" />,
 };
 
 const About = () => {
@@ -69,12 +69,12 @@ const About = () => {
                 </div>
 
                 {/* Title */}
-                <h3 className="font-semibold text-sm mb-2">
+                <h3 className="font-semibold text-lg mb-2">
                   {service.title}
                 </h3>
 
                 {/* Description */}
-                <p className="text-xs leading-relaxed text-gray-500 group-hover:text-blue-100">
+                <p className="text-base leading-relaxed text-gray-500 group-hover:text-blue-100">
                   {service.description}
                 </p>
               </motion.div>

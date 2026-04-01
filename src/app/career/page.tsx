@@ -14,7 +14,7 @@ export default function CareerPage() {
     <>
       <CareerHero />
       <JobGrid />
-      <FAQSection  />
+      <FAQSection page="career" />
       <CTASection 
         title={footerCTA.title}
         description={footerCTA.description}

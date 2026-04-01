@@ -8,6 +8,8 @@ import FounderBio from "@/components/about/FounderBio";
 import WhyChoosePharmC from "@/components/about/WhyChoosePharmC";
 import TeamSection from "@/components/about/TeamSection";
 
+import FAQSection from "@/components/contact/FAQSection";
+
 export default function AboutPage() {
   return (
     <>
@@ -19,7 +21,9 @@ export default function AboutPage() {
       <FounderBio/>
       <WhyChoosePharmC/>
       <TeamSection/>
+      <FAQSection page="about" />
       <CTASection />
     </>
   );
 }
+

@@ -19,7 +19,7 @@ export default function BlogsPage() {
       <BlogGrid />
 
       {/* FAQ Section */}
-      <FAQSection />
+      <FAQSection page="blog" />
 
       {/* CTA Section */}
       <CTASection 

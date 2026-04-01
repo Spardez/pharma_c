@@ -16,7 +16,7 @@ export default function ContactPage() {
       <ContactHero />
       <ContactForm />
       <ContactCTA />
-      <FAQSection />
+      <FAQSection page="contact" />
       <CTASection 
         title={footerCTA.title}
         description={footerCTA.description}

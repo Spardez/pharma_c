@@ -70,12 +70,12 @@
   "serviceHighlights": [
     {
       "title": "Certified pharmacists",
-      "description": "Expert guidance from professional healthcare providers.",
+      "description": "Licensed pharmacists review prescriptions to ensure the right medication, correct dosage, and safe guidance for every patient.",
       "icon": "user-check"
     },
     {
       "title": "Personalized guidance",
-      "description": "Tailored advice for your specific health needs.",
+      "description": "We take the time to understand each patient’s needs, offering clear advice and attentive care without rushing the consultation.",
       "icon": "heart"
     },
     {

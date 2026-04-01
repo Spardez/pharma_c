@@ -1,8 +1,16 @@
-import React from "react";
+"use client";
+import React, { useState } from "react";
 import aboutData from "@/data/about.json";
+import { motion, AnimatePresence } from "framer-motion";
+import { ChevronDown } from "lucide-react";
 
 const Timeline = () => {
   const { timeline } = aboutData;
+  const [expandedIndex, setExpandedIndex] = useState<number | null>(0);
+
+  const toggleItem = (idx: number) => {
+    setExpandedIndex(expandedIndex === idx ? null : idx);
+  };
 
   return (
     <section className="bg-white py-16 md:py-24 px-4 md:px-12">
@@ -24,34 +32,59 @@ const Timeline = () => {
           <div className="absolute left-0 top-0 bottom-0 w-[2px] bg-[#00A1E4]/30 ml-[5px] md:ml-[7px]" />
 
           <div className="space-y-12 md:space-y-16">
-            {timeline.items.map((item: any, idx: number) => (
-              <div key={idx} className="relative">
-                {/* Timeline Dot */}
-                <div className="absolute -left-[35px] md:-left-[47px] top-1.5 w-3 h-3 md:w-4 md:h-4 rounded-full bg-[#00A1E4] border-4 border-white shadow-sm z-10" />
+            {timeline.items.map((item: any, idx: number) => {
+              const isExpanded = expandedIndex === idx;
+              
+              return (
+                <div key={idx} className="relative">
+                  {/* Timeline Dot */}
+                  <div className={`absolute -left-[35px] md:-left-[47px] top-1.5 w-3 h-3 md:w-4 md:h-4 rounded-full border-4 border-white shadow-sm z-10 transition-colors duration-300 ${isExpanded ? 'bg-[#00A1E4]' : 'bg-slate-200'}`} />
 
-                <div className="flex flex-col">
-                  <span className="text-[#00A1E4] text-base md:text-lg font-bold mb-1 md:mb-2">
-                    {item.year}
-                  </span>
-                  <h3 className="text-slate-900 text-xl md:text-2xl font-bold mb-2 md:mb-3">
-                    {item.title}:
-                  </h3>
-                  <p className="text-slate-600 text-sm md:text-base leading-relaxed mb-4 md:mb-6">
-                    {item.description}
-                  </p>
-                  
-                  {item.image && (
-                    <div className="w-full max-w-[500px] rounded-[24px] overflow-hidden shadow-lg mt-2">
-                      <img 
-                        src={item.image} 
-                        alt={item.title} 
-                        className="w-full h-auto object-cover"
-                      />
+                  <div 
+                    className="flex flex-col cursor-pointer group"
+                    onClick={() => toggleItem(idx)}
+                  >
+                    <div className="flex items-center justify-between gap-4 mb-1 md:mb-2 text-[#00A1E4]">
+                      <span className="text-base md:text-lg font-bold">
+                        {item.year}
+                      </span>
+                      <motion.div
+                        animate={{ rotate: isExpanded ? 180 : 0 }}
+                        transition={{ duration: 0.3 }}
+                        className="text-slate-400 group-hover:text-[#00A1E4]"
+                      >
+                        <ChevronDown size={20} />
+                      </motion.div>
                     </div>
-                  )}
+                    
+                    <h3 className={`text-slate-900 text-xl md:text-2xl font-bold mb-2 md:mb-3 transition-colors duration-300 ${isExpanded ? 'text-[#00A1E4]' : 'text-slate-900'}`}>
+                      {item.title}:
+                    </h3>
+                    <p className="text-slate-600 text-sm md:text-base leading-relaxed mb-1 md:mb-2">
+                      {item.description}
+                    </p>
+                    
+                    <AnimatePresence>
+                      {isExpanded && item.image && (
+                        <motion.div 
+                          initial={{ height: 0, opacity: 0, marginTop: 0 }}
+                          animate={{ height: "auto", opacity: 1, marginTop: 16 }}
+                          exit={{ height: 0, opacity: 0, marginTop: 0 }}
+                          transition={{ duration: 0.4, ease: "easeInOut" }}
+                          className="w-full max-w-[500px] rounded-[24px] overflow-hidden shadow-lg"
+                        >
+                          <img 
+                            src={item.image} 
+                            alt={item.title} 
+                            className="w-full h-auto object-cover"
+                          />
+                        </motion.div>
+                      )}
+                    </AnimatePresence>
+                  </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
 
@@ -61,3 +94,4 @@ const Timeline = () => {
 };
 
 export default Timeline;
+

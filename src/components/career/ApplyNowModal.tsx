@@ -61,6 +61,12 @@ export default function ApplyNowModal({ isOpen, onClose, selectedJobId }: ApplyN
     const file = e.target.files?.[0];
     if (!file) return;
 
+    // Check if it's a PDF
+    if (file.type !== "application/pdf" && !file.name.toLowerCase().endsWith(".pdf")) {
+      toast.error("only pdf and document type is supported");
+      return;
+    }
+
     if (file.size > 10 * 1024 * 1024) {
       toast.error("File size too large (max 10MB)");
       return;
@@ -259,7 +265,7 @@ export default function ApplyNowModal({ isOpen, onClose, selectedJobId }: ApplyN
             type="file" 
             ref={fileInputRef}
             className="hidden"
-            accept=".pdf,.doc,.docx"
+            accept=".pdf"
             onChange={handleFileChange}
           />
           
@@ -282,7 +288,7 @@ export default function ApplyNowModal({ isOpen, onClose, selectedJobId }: ApplyN
             ) : (
               <div className="flex flex-col items-center">
                 <span className="text-sm font-bold">Upload Resume</span>
-                <span className="text-[10px] opacity-60">PDF, DOC, DOCX up to 10MB</span>
+                <span className="text-[10px] opacity-60">Only PDF up to 10MB</span>
               </div>
             )}
           </button>

@@ -74,7 +74,8 @@
       {
         "year": "2021",
         "title": "First Product Launch",
-        "description": "Lorem ipsum dolor sit amet conse Lorem ipsum dolor sit amet cectetur. Lorem"
+        "description": "Lorem ipsum dolor sit amet conse Lorem ipsum dolor sit amet cectetur. Lorem",
+        "image": "/about/timeline.jpg"
       },
       {
         "year": "2022",
@@ -85,12 +86,14 @@
       {
         "year": "2023",
         "title": "Award for Excellence",
-        "description": "Lorem ipsum dolor sit amet conse Lorem ipsum dolor sit amet cectetur. Lorem"
+        "description": "Lorem ipsum dolor sit amet conse Lorem ipsum dolor sit amet cectetur. Lorem",
+        "image": "/about/timeline.jpg"
       },
       {
         "year": "2024",
         "title": "Digital Transformation",
-        "description": "Lorem ipsum dolor sit amet conse Lorem ipsum dolor sit amet cectetur. Lorem"
+        "description": "Lorem ipsum dolor sit amet conse Lorem ipsum dolor sit amet cectetur. Lorem",
+        "image": "/about/timeline.jpg"
       }
     ]
   },
