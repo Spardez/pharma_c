@@ -75,10 +75,10 @@ const Testimonials = () => {
         transition={{ duration: 0.8 }}
         className="max-w-[1240px] mx-auto text-center mb-16"
       >
-        <h2 className="text-slate-900 text-4xl md:text-5xl font-semibold mb-6 font-plus-jakarta">
+        <h2 className="text-black font-medium text-[28px] leading-[34px] md:text-[36px] md:leading-[42px] lg:text-[40px] lg:leading-[48px] mb-6 font-plus-jakarta">
           Testimonials
         </h2>
-        <p className="text-slate-600 text-[17px] leading-relaxed max-w-[600px] mx-auto font-satoshi">
+        <p className=" max-w-[600px] mx-auto font-satoshi font-normal text-[16px] leading-[24px] md:text-[18px] md:leading-[26px] lg:text-[20px] lg:leading-[28px]">
           As the UAE&apos;s fastest-growing pharmacy chain, we offer more than just medicines.
         </p>
       </motion.div>
@@ -86,16 +86,16 @@ const Testimonials = () => {
       <div className="relative max-w-[1000px] mx-auto group">
         {/* Carousel Container */}
         <div className="overflow-hidden">
-          <motion.div 
+          <motion.div
             animate={{ x: `-${activeIndex * 100}%` }}
             transition={{ type: "spring", stiffness: 300, damping: 30 }}
             className="flex"
           >
             {reviews.map((testimonial: Review, index: number) => (
               <div key={index} className="w-full flex-shrink-0 px-4">
-                <motion.div 
+                <motion.div
                   initial={{ opacity: 0.5, scale: 0.95 }}
-                  animate={{ 
+                  animate={{
                     opacity: activeIndex === index ? 1 : 0.5,
                     scale: activeIndex === index ? 1 : 0.95
                   }}
@@ -114,24 +114,24 @@ const Testimonials = () => {
                       <Star key={i} size={18} fill="#1F2937" className={i < testimonial.rating ? "text-slate-900" : "text-slate-200"} />
                     ))}
                   </div>
-                  
+
                   {/* Rating Value */}
                   <div className="text-[14px] font-bold text-slate-800 mb-6">
                     {testimonial.rating}/5
                   </div>
 
                   {/* Name */}
-                  <div className="text-slate-500 font-medium mb-2 text-lg">
+                  <div className="text-black font-satoshi font-normal text-[16px] leading-[24px] md:text-[18px] md:leading-[26px] lg:text-[20px] lg:leading-[28px] mb-2">
                     {testimonial.name}
                   </div>
 
                   {/* Quote */}
-                  <div className="text-slate-900 text-xl md:text-2xl font-bold mb-6 text-center leading-tight">
+                  <div className="text-black font-satoshi font-bold text-[16px] leading-[24px] md:text-[18px] md:leading-[26px] lg:text-[20px] lg:leading-[28px] mb-6 text-center ">
                     &quot;{testimonial.quote}&quot;
                   </div>
 
                   {/* Body Text */}
-                  <p className="text-slate-600 text-center leading-[1.8] max-w-[680px] text-[17px]">
+                  <p className="text-black text-center font-satoshi font-normal text-[16px] leading-[24px] text-center md:text-[18px] md:leading-[26px] lg:text-[20px] lg:leading-[28px] max-w-[680px]">
                     {testimonial.text}
                   </p>
                 </motion.div>
@@ -142,14 +142,14 @@ const Testimonials = () => {
 
         {/* Controls */}
         <div className="flex justify-center gap-4 mt-12">
-          <button 
+          <button
             onClick={handlePrev}
             className="w-14 h-14 rounded-full bg-slate-200 text-slate-500 flex items-center justify-center hover:bg-slate-300 transition-all shadow-sm"
             aria-label="Previous testimonial"
           >
             <ChevronLeft size={28} />
           </button>
-          <button 
+          <button
             onClick={handleNext}
             className="w-14 h-14 rounded-full bg-[#00A1E4] text-white flex items-center justify-center hover:bg-[#0088CC] transition-all shadow-md"
             aria-label="Next testimonial"

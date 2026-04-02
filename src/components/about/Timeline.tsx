@@ -31,10 +31,10 @@ const Timeline = () => {
         
         {/* Left Side: Sticky Title and Description */}
         <div className="lg:sticky lg:top-32 h-fit text-center lg:text-left">
-          <h2 className="text-slate-900 text-3xl md:text-5xl font-semibold mb-6 md:mb-8">
+          <h2 className="text-black font-plus-jakarta font-medium text-[28px] leading-[28px] sm:text-[32px] sm:leading-[28px] md:text-[36px] md:leading-[28px] lg:text-[40px] lg:leading-[28px] tracking-normal mb-6 md:mb-8">
             {timeline.title}
           </h2>
-          <p className="text-slate-600 text-base md:text-xl leading-relaxed max-w-md mx-auto lg:mx-0">
+          <p className="text-black font-satoshi font-normal text-[16px] leading-[24px] sm:text-[18px] sm:leading-[26px] md:text-[20px] md:leading-[28px] tracking-normal max-w-md mx-auto lg:mx-0">
             {timeline.description}
           </p>
         </div>
@@ -72,10 +72,10 @@ const Timeline = () => {
                       </motion.div>
                     </div>
                     
-                    <h3 className={`text-slate-900 text-xl md:text-2xl font-bold mb-2 md:mb-3 transition-colors duration-300 ${isExpanded ? 'text-[#00A1E4]' : 'text-slate-900'}`}>
+                    <h3 className={`text-black font-plus-jakarta font-medium text-[20px] leading-[28px] sm:text-[22px] sm:leading-[30px] md:text-[24px] md:leading-[32px] tracking-normal mb-2 md:mb-3 transition-colors duration-300 ${isExpanded ? 'text-[#00A1E4]' : 'text-slate-900'}`}>
                       {item.title}:
                     </h3>
-                    <p className="text-slate-600 text-sm md:text-base leading-relaxed mb-1 md:mb-2">
+                    <p className="text-black font-satoshi font-normal text-[16px] leading-[16px] sm:text-[18px] sm:leading-[18px] md:text-[18px] md:leading-[22px] tracking-normal mb-1 md:mb-2">
                       {item.description}
                     </p>
                     

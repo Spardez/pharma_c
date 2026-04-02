@@ -12,7 +12,7 @@ const BmiHero = ({ title, description, backgroundImage }: BmiHeroProps) => {
   return (
     <section className="relative h-[65vh] md:h-[80vh] flex flex-col justify-end overflow-hidden pb-12 md:pb-24">
       {/* Background Image with Overlay */}
-      <div 
+      <div
         className="absolute inset-0 z-0"
         style={{
           backgroundImage: `url('${backgroundImage}')`,
@@ -25,11 +25,11 @@ const BmiHero = ({ title, description, backgroundImage }: BmiHeroProps) => {
 
       {/* Content */}
       <div className="relative z-10 max-w-7xl mx-auto px-6 w-full">
-        <div className="max-w-3xl text-left text-white">
-          <h1 className="text-4xl md:text-7xl font-semibold font-plus-jakarta mb-6 leading-tight">
+        <div className="max-w-4xl text-left text-white">
+          <h1 className="font-plus-jakarta font-bold text-[32px] leading-[36px] sm:text-[40px] sm:leading-[48px] md:text-[48px] md:leading-[56px] lg:text-[60px] lg:leading-[68px] tracking-normal text-left text-white mb-6">
             {title}
           </h1>
-          <p className="text-lg md:text-xl font-medium opacity-90 max-w-2xl leading-relaxed font-satoshi">
+          <p className="font-satoshi text-white font-normal text-[14px] leading-[22px] sm:text-[16px] sm:leading-[24px] md:text-[18px] md:leading-[26px] tracking-normal max-w-2xl">
             {description}
           </p>
         </div>

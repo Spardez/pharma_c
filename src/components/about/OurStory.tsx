@@ -33,7 +33,7 @@ const OurStory = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.2 }}
-          className="text-slate-900 text-3xl md:text-4xl font-semibold mb-10"
+          className="font-satoshi font-normal text-[24px] leading-[32px] sm:text-[30px] sm:leading-[38px] md:text-[34px] md:leading-[42px] lg:text-[38px] lg:leading-[46px] mb-6 tracking-normal text-center"
         >
           {story.title}
         </motion.h2>
@@ -46,7 +46,7 @@ const OurStory = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.3 + idx * 0.1 }}
-              className="text-slate-600 text-lg md:text-xl leading-relaxed mx-auto max-w-3xl"
+              className="font-satoshi text-[#3C3C3C] font-normal text-[14px] leading-[22px] sm:text-[16px] sm:leading-[24px] md:text-[18px] md:leading-[26px] tracking-normal text-center mx-auto max-w-3xl"
             >
               {p}
             </motion.p>
@@ -93,7 +93,7 @@ const OurStory = () => {
               <div className="w-16 h-16 rounded-full bg-slate-50 flex items-center justify-center mb-4 transition-all duration-300 group-hover:bg-[#00A1E4] group-hover:text-white">
                 <Icon size={32} className="text-[#00A1E4] group-hover:text-white transition-colors" />
               </div>
-              <p className="text-slate-900 text-lg font-semibold">
+              <p className="font-plus-jakarta font-medium text-[16px] leading-[24px] sm:text-[18px] sm:leading-[26px] md:text-[20px] md:leading-[28px] tracking-normal">
                 {item.title}
               </p>
             </motion.div>

@@ -18,19 +18,19 @@ const About = () => {
   return (
     <section className="py-20 bg-[#ffffff]">
       <div className="max-w-7xl mx-auto px-4 text-center">
-        
+
         {/* Heading */}
-        <h2 className="text-3xl font-semibold  uppercase text-gray-800 mb-4">
+        <h2 className="font-plus-jakarta font-semibold text-[20px] leading-[28px] text-center uppercase md:text-[24px] md:leading-[32px] lg:text-[28px] lg:leading-[36px] mb-4">
           About Us
         </h2>
 
         {/* Description */}
-        <p className="text-[#3C3C3C] max-w-5xl mx-auto text-3xl leading-relaxed mb-12">
+        <p className="text-[#3C3C3C] max-w-5xl mx-auto font-satoshi font-normal text-[24px] leading-[32px] text-center md:text-[28px] md:leading-[36px] lg:text-[32px] lg:leading-[40px] mb-12">
           Unlike large chains, PharmC combines global pharmacy standards with neighborhood care — where certified pharmacists know you by name, not just your prescription.
         </p>
 
         {/* Cards */}
-        <motion.div 
+        <motion.div
           initial="initial"
           whileInView="animate"
           viewport={{ once: true, margin: "-100px" }}
@@ -67,12 +67,12 @@ const About = () => {
                 </div>
 
                 {/* Title */}
-                <h3 className="font-semibold text-xl mb-2">
+                <h3 className="font-plus-jakarta font-semibold text-[16px] leading-[22px] md:text-[18px] md:leading-[24px] lg:text-[20px] lg:leading-[28px] mb-2">
                   {service.title}
                 </h3>
 
                 {/* Description */}
-                <p className="text-base leading-relaxed text-gray-500 group-hover:text-blue-100">
+                <p className="font-satoshi font-normal text-[12px] leading-[20px] md:text-[14px] md:leading-[22px] lg:text-[16px] lg:leading-[24px">
                   {service.description}
                 </p>
               </motion.div>

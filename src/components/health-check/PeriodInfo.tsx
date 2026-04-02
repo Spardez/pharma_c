@@ -48,13 +48,13 @@ const PeriodInfo = () => {
             <div className="w-12 h-12 bg-primary-blue rounded-xl flex items-center justify-center text-white shadow-lg shadow-primary-blue/20">
               <Info className="w-6 h-6" />
             </div>
-            <h3 className="text-3xl md:text-4xl font-bold text-primary-navy">How Our Period Calculator Works</h3>
+            <h3 className="text-3xl md:text-4xl font-bold text-black">How Our Period Calculator Works</h3>
           </div>
 
           <div className="space-y-10">
             <div className="space-y-4">
-              <h4 className="text-xl font-bold text-primary-navy">Based on Menstrual Cycle Science</h4>
-              <p className="text-text-secondary font-medium leading-relaxed">
+              <h4 className="text-xl font-bold text-black">Based on Menstrual Cycle Science</h4>
+              <p className="text-black font-medium leading-relaxed">
                 Our calculator is built on established medical knowledge about the menstrual cycle. 
                 The average menstrual cycle consists of two main phases: the follicular phase (from menstruation to ovulation) 
                 and the luteal phase (from ovulation to the next period). While the follicular phase can vary significantly 
@@ -64,8 +64,8 @@ const PeriodInfo = () => {
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               <div className="bg-blue-50/50 rounded-3xl p-8 border border-blue-100/50 space-y-4">
-                <h5 className="text-lg font-bold text-primary-navy">Medical Calculation Method</h5>
-                <p className="text-text-secondary text-sm font-medium leading-relaxed">
+                <h5 className="text-lg font-bold text-black">Medical Calculation Method</h5>
+                <p className="text-black text-sm font-medium leading-relaxed">
                   Our algorithm uses the "reverse calculation" method recommended by gynecologists. 
                   Instead of adding 14 days to your last period start date, we subtract 14 days from 
                   your predicted next period start date to estimate ovulation. This method is more 
@@ -75,8 +75,8 @@ const PeriodInfo = () => {
               </div>
 
               <div className="bg-green-50/50 rounded-3xl p-8 border border-green-100/50 space-y-4">
-                <h5 className="text-lg font-bold text-primary-navy">Accuracy & Reliability</h5>
-                <p className="text-text-secondary text-sm font-medium leading-relaxed">
+                <h5 className="text-lg font-bold text-black">Accuracy & Reliability</h5>
+                <p className="text-black text-sm font-medium leading-relaxed">
                   For women with regular cycles (varying by 3 days or less), our calculator achieves 
                   approximately 85-90% accuracy for next period prediction. Ovulation estimates are 
                   accurate within 1-2 days for about 70-80% of women with regular cycles. These 
@@ -91,8 +91,8 @@ const PeriodInfo = () => {
         {/* Cycle Phases */}
         <div className="space-y-16">
           <div className="text-center space-y-4">
-            <h3 className="text-3xl md:text-5xl font-bold text-primary-navy">Understanding Your Monthly Cycle Phases</h3>
-            <p className="text-text-secondary max-w-2xl mx-auto text-lg font-medium leading-relaxed">
+            <h3 className="text-3xl md:text-5xl font-bold text-black">Understanding Your Monthly Cycle Phases</h3>
+            <p className="text-black max-w-2xl mx-auto text-lg font-medium leading-relaxed">
               Tracking your cycle is about more than just periods—it's understanding how your hormones impact your energy, 
               mood, and overall health throughout the month.
             </p>
@@ -104,17 +104,17 @@ const PeriodInfo = () => {
                 <div className={`w-14 h-14 ${phase.color} rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform`}>
                   {phase.icon}
                 </div>
-                <h4 className="text-xl font-bold text-primary-navy mb-1">{phase.name}</h4>
-                <p className="text-[#9ca3af] text-sm font-bold uppercase tracking-wider mb-6">{phase.days}</p>
+                <h4 className="font-satoshi font-medium text-[16px] leading-[24px] sm:text-[17px] sm:leading-[26px] md:text-[18px] md:leading-[28px] tracking-normal text-center text-black mb-1">{phase.name}</h4>
+                <p className="text-[#9ca3af] font-satoshi font-normal text-[14px] leading-[22px] sm:text-[15px] sm:leading-[24px] md:text-[16px] md:leading-[28px] tracking-normal text-center mb-6">{phase.days}</p>
                 
                 <div className="space-y-6 w-full pt-6 border-t border-gray-50">
                   <div className="space-y-2">
                     <p className="text-[10px] font-black text-gray-400 uppercase tracking-[0.2em]">What happens:</p>
-                    <p className="text-text-secondary text-sm font-bold leading-relaxed">{phase.whatHappens}</p>
+                    <p className="text-black text-sm font-bold leading-relaxed">{phase.whatHappens}</p>
                   </div>
                   <div className="space-y-2">
                     <p className="text-[10px] font-black text-gray-400 uppercase tracking-[0.2em]">You might feel:</p>
-                    <p className="text-text-secondary text-sm font-bold leading-relaxed">{phase.mightFeel}</p>
+                    <p className="text-black text-sm font-bold leading-relaxed">{phase.mightFeel}</p>
                   </div>
                 </div>
               </div>
@@ -123,7 +123,7 @@ const PeriodInfo = () => {
 
           {/* Cycle Diagram */}
           <div className="bg-white rounded-2xl p-10 md:p-16 shadow-sm border border-gray-100 flex flex-col items-center text-center">
-            <h4 className="text-2xl font-bold text-primary-navy mb-12">Understanding Your Monthly Cycle Phases</h4>
+            <h4 className="font-plus-jakarta font-semibold text-[20px] leading-[28px] sm:text-[24px] sm:leading-[32px] md:text-[28px] md:leading-[36px] tracking-normal text-center text-[#00A1E4] mb-12">Understanding Your Monthly Cycle Phases</h4>
             <div className="relative w-full  flex items-center justify-center rounded-3xl">
                <Image 
                 src="/health/periodimg2.png" 

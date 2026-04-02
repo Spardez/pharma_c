@@ -28,14 +28,14 @@ const AboutHero = () => {
           transition={{ duration: 0.8, delay: 0.2, ease: "easeOut" }}
           className="max-w-3xl text-left"
         >
-          <h1 className="text-white text-4xl sm:text-5xl md:text-7xl font-semibold mb-6 leading-tight font-plus-jakarta">
+          <h1 className="text-white font-bold text-[30px] leading-[40px] sm:text-[40px] sm:leading-[48px] md:text-[48px] md:leading-[56px] lg:text-[60px] lg:leading-[68px] tracking-normal text-start mb-6 font-plus-jakarta">
             {hero.title}
           </h1>
           <motion.p 
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.4, ease: "easeOut" }}
-            className="text-white/90 text-sm md:text-xl font-medium leading-relaxed max-w-2xl font-satoshi"
+            className="text-white/90 font-normal text-[14px] leading-[22px] sm:text-[16px] sm:leading-[24px] md:text-[18px] md:leading-[26px] tracking-normal max-w-xl font-satoshi"
           >
             {hero.description}
           </motion.p>

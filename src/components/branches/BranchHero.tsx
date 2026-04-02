@@ -30,10 +30,10 @@ const BranchHero = () => {
           transition={{ duration: 0.8, ease: "easeOut" }}
           className="max-w-3xl"
         >
-          <h1 className="text-4xl md:text-7xl font-semibold text-white mb-6 tracking-tight leading-tight font-plus-jakarta">
+          <h1 className="font-plus-jakarta font-bold text-[32px] leading-[36px] sm:text-[40px] sm:leading-[48px] md:text-[48px] md:leading-[56px] lg:text-[60px] lg:leading-[68px] tracking-normal text-left text-white mb-6">
             Find Your Nearest Pharmacy
           </h1>
-          <p className="text-lg md:text-xl text-white/90 font-medium max-w-2xl font-satoshi">
+          <p className="font-satoshi text-white font-normal text-[14px] leading-[22px] sm:text-[16px] sm:leading-[24px] md:text-[18px] md:leading-[26px] tracking-normal max-w-2xl">
             60+ outlets in 6 Emirates, bringing healthcare closer
           </p>
         </motion.div>

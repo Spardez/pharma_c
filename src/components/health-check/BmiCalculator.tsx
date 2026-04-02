@@ -91,12 +91,12 @@ const BmiCalculator = () => {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true }}
         transition={{ duration: 0.6 }}
-        className="max-w-4xl mx-auto text-center mb-12"
+        className="max-w-2xl mx-auto text-center mb-12"
       >
-        <h2 className="text-3xl md:text-5xl font-bold text-primary-navy mb-4">
+        <h2 className="font-plus-jakarta font-medium text-[32px] leading-[38px] sm:text-[36px] sm:leading-[44px] md:text-[38px] md:leading-[46px] lg:text-[40px] lg:leading-[48px] tracking-normal text-center text-black mb-4">
           Free BMI Calculator – Check Your Body Mass Index
         </h2>
-        <p className="text-text-secondary text-lg">
+        <p className="text-black font-satoshi font-normal text-[16px] leading-[24px] sm:text-[18px] sm:leading-[26px] md:text-[20px] md:leading-[28px] tracking-normal text-center">
           Calculate your BMI instantly and get personalized health insights based on your height and weight.
         </p>
       </motion.div>
@@ -197,11 +197,11 @@ const BmiCalculator = () => {
             </div>
 
             {/* Submit */}
-            <div className="pt-4">
+            <div className="pt-4 flex justify-center">
               <button
                 onClick={calculateBMI}
                 disabled={!height || !weight}
-                className="w-full bg-primary-navy text-white py-4 rounded-xl font-bold flex items-center justify-center gap-2 hover:bg-[#1a2b4d] active:scale-[0.98] transition-all disabled:opacity-50 disabled:cursor-not-allowed group shadow-xl shadow-primary-navy/20"
+                className="bg-primary-navy text-white py-4 px-8 rounded-xl font-bold flex items-center justify-center gap-2 hover:bg-[#1a2b4d] active:scale-[0.98] transition-all disabled:opacity-50 disabled:cursor-not-allowed group shadow-xl shadow-primary-navy/20"
               >
                 <Calculator className="w-5 h-5" />
                 Calculate BMI
@@ -260,7 +260,7 @@ const BmiCalculator = () => {
                     {bmiRecommendations[result.category as keyof typeof bmiRecommendations].map((tip, index) => (
                       <li key={index} className="flex items-start gap-4">
                         <div className="w-1.5 h-1.5 bg-primary-blue rounded-full mt-2.5 flex-shrink-0" />
-                        <p className="text-text-secondary font-medium leading-relaxed">{tip}</p>
+                        <p className="text-black font-medium leading-relaxed">{tip}</p>
                       </li>
                     ))}
                   </ul>

@@ -14,7 +14,7 @@ const FounderBio = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="text-slate-900 text-3xl md:text-5xl font-semibold mb-4 md:mb-6"
+          className="text-black font-plus-jakarta font-medium text-[28px] leading-[28px] sm:text-[32px] sm:leading-[28px] md:text-[36px] md:leading-[28px] lg:text-[40px] lg:leading-[28px] tracking-normal text-center mb-4 md:mb-6"
         >
           {biography.title}
         </motion.h2>
@@ -23,7 +23,7 @@ const FounderBio = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6, delay: 0.2 }}
-          className="text-slate-600 text-base md:text-xl leading-relaxed max-w-2xl mx-auto"
+          className="text-black font-satoshi font-normal text-[16px] leading-[24px] sm:text-[18px] sm:leading-[26px] md:text-[20px] md:leading-[28px] tracking-normal text-center max-w-2xl mx-auto"
         >
           {biography.description}
         </motion.p>
@@ -54,15 +54,15 @@ const FounderBio = () => {
             transition={{ duration: 0.8, ease: "easeOut" }}
             className="flex flex-col"
           >
-            <h3 className="text-slate-900 text-2xl md:text-3xl font-bold mb-2">
+            <h3 className="text-black font-plus-jakarta font-medium text-[24px] leading-[32px] sm:text-[26px] sm:leading-[34px] md:text-[28px] md:leading-[36px] lg:text-[30px] lg:leading-[38px] tracking-normal mb-2">
               {biography.name}
             </h3>
-            <p className="text-[#00A1E4] text-base md:text-lg font-semibold mb-6 md:mb-8">
+            <p className="text-black font-satoshi font-normal text-[16px] leading-[24px] sm:text-[17px] sm:leading-[26px] md:text-[18px] md:leading-[28px] tracking-normal mb-6 md:mb-8">
               {biography.role}
             </p>
             <div className="space-y-4 md:space-y-6">
               {biography.bio.map((para: string, idx: number) => (
-                <p key={idx} className="text-slate-600 text-sm md:text-[17px] leading-relaxed">
+                <p key={idx} className="text-black font-satoshi font-normal text-[16px] leading-[24px] sm:text-[17px] sm:leading-[26px] md:text-[18px] md:leading-[28px] tracking-normal">
                   {para}
                 </p>
               ))}

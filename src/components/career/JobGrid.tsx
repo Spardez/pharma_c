@@ -58,10 +58,10 @@ const JobGrid = () => {
           transition={{ duration: 0.6 }}
           className="text-center space-y-4 mb-16"
         >
-          <h2 className="text-4xl md:text-5xl font-bold text-primary-navy font-plus-jakarta">
+          <h2 className="font-plus-jakarta font-medium text-[32px] leading-[38px] sm:text-[36px] sm:leading-[44px] md:text-[38px] md:leading-[46px] lg:text-[40px] lg:leading-[48px] tracking-normal text-center">
             {joinOurTeam.title}
           </h2>
-          <p className="text-text-secondary font-satoshi max-w-2xl mx-auto leading-relaxed">
+          <p className="text-black font-satoshi font-normal text-[16px] leading-[24px] sm:text-[18px] sm:leading-[26px] md:text-[20px] md:leading-[28px] tracking-normal text-center max-w-2xl mx-auto">
             {joinOurTeam.description}
           </p>
         </motion.div>

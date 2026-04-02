@@ -12,11 +12,11 @@ const CoreValues = () => {
   return (
     <section className="py-24 bg-[#f5f7fa]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
+
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-          
+
           {/* Left Image */}
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, x: -50 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
@@ -31,22 +31,22 @@ const CoreValues = () => {
             />
           </motion.div>
           {/* Right Content */}
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, x: 50 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
             className="space-y-6 max-w-lg text-center lg:text-left mx-auto lg:mx-0"
           >
-            <h2 className="text-3xl md:text-4xl font-bold text-gray-900">
+            <h2 className="font-plus-jakarta font-medium text-[28px] leading-[34px] md:text-[36px] md:leading-[42px] lg:text-[40px] lg:leading-[48px] text-black">
               {coreValues.title}
             </h2>
 
-            <p className="text-gray-600 leading-relaxed text-sm md:text-base">
+            <p className="text-black font-satoshi font-normal text-[16px] leading-[24px] md:text-[18px] md:leading-[26px] lg:text-[20px] lg:leading-[28px]">
               {coreValues.description}
             </p>
 
-            <Link 
+            <Link
               href={{ pathname: '/about', hash: 'core-values' }}
               className="inline-flex items-center gap-4 bg-[#12284C] text-white pl-8 pr-2 py-2 rounded-2xl hover:bg-[#0d1e3a] transition-all group cursor-pointer shadow-md w-fit mx-auto lg:mx-0"
             >

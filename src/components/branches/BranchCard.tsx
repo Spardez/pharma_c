@@ -49,13 +49,13 @@ const BranchCard = ({ branch, onClick, isActive }: { branch: Branch; onClick?: (
       <div className="flex flex-col flex-1">
         {/* Branch Name & Note */}
         <div className="flex flex-wrap items-baseline gap-2 mb-2">
-          <h3 className="text-2xl font-bold text-[#12284C] leading-tight">
+          <h3 className="text-black font-plus-jakarta font-medium text-[16px] leading-[24px] sm:text-[18px] sm:leading-[26px] md:text-[20px] md:leading-[28px] tracking-normal">
             {branch.Name}
           </h3>
         </div>
 
         {/* Address */}
-        <p className="text-gray-600 text-sm font-medium mb-6 leading-relaxed">
+        <p className="text-black font-satoshi font-normal text-[14px] leading-[20px] sm:text-[15px] sm:leading-[21px] md:text-[16px] md:leading-[22px] tracking-normal mb-6 ">
           {branch.address}
         </p>
 
@@ -64,12 +64,12 @@ const BranchCard = ({ branch, onClick, isActive }: { branch: Branch; onClick?: (
           {branch.phones?.map((phone, idx) => (
             <div key={idx} className="flex items-center gap-3 text-text-secondary">
               <Phone className="w-3.5 h-3.5 text-primary-blue" />
-              <span className="text-[12px] font-bold">{phone}</span>
+              <span className="text-[12px] font-semibold text-black">{phone}</span>
             </div>
           ))}
           <div className="flex items-center gap-2 text-gray-700">
             <Clock className="w-4 h-4 text-[#489DE2]" />
-            <span className="text-[11px] font-medium">{branch.timings || "8 AM - 8 PM"}</span>
+            <span className="text-[11px] font-semibold text-black">{branch.timings || "8 AM - 8 PM"}</span>
           </div>
         </div>
 

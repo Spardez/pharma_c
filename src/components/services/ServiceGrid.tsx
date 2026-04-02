@@ -38,10 +38,10 @@ const ServiceGrid = () => {
           transition={{ duration: 0.6 }}
           className="text-center max-w-2xl mx-auto mb-12 md:mb-16"
         >
-          <h2 className="text-3xl md:text-5xl font-bold text-primary-navy font-plus-jakarta mb-4 md:mb-6">
+          <h2 className="font-plus-jakarta font-medium text-[28px] leading-[28px] sm:text-[32px] sm:leading-[28px] md:text-[36px] md:leading-[28px] lg:text-[40px] lg:leading-[28px] tracking-normal text-black  mb-4 md:mb-6">
             {servicesSection.title}
           </h2>
-          <p className="text-text-secondary font-satoshi text-sm md:text-base leading-relaxed">
+          <p className="font-satoshi text-black font-normal text-[16px] leading-[24px] sm:text-[18px] sm:leading-[26px] md:text-[20px] md:leading-[28px] tracking-normal text-center">
             {servicesSection.description}
           </p>
         </motion.div>
@@ -63,10 +63,10 @@ const ServiceGrid = () => {
               {servicesSection.leftColumn.map((service: any, index: number) => (
                 <React.Fragment key={index}>
                   <div className="py-4 md:py-6 first:pt-0 last:pb-0">
-                    <h3 className="text-lg md:text-2xl font-semibold text-primary-navy mb-2 md:mb-4">
+                    <h3 className="font-plus-jakarta font-medium text-[16px] leading-[24px] sm:text-[18px] sm:leading-[26px] md:text-[20px] md:leading-[28px] tracking-normal text-black text-black text-center md:mb-4">
                       {service.title}
                     </h3>
-                    <p className="text-text-secondary text-xs md:text-sm leading-relaxed">
+                    <p className="font-satoshi font-normal text-[14px] leading-[20px] sm:text-[15px] sm:leading-[22px] md:text-[16px] md:leading-[24px] tracking-normal text-center">
                       {service.description}
                     </p>
                   </div>
@@ -101,10 +101,10 @@ const ServiceGrid = () => {
               {servicesSection.rightColumn.map((service: any, index: number) => (
                 <React.Fragment key={index}>
                   <div className="py-4 md:py-6 first:pt-0 last:pb-0">
-                    <h3 className="text-lg md:text-2xl font-semibold text-primary-navy mb-2 md:mb-4">
+                    <h3 className="font-plus-jakarta font-medium text-[16px] leading-[24px] sm:text-[18px] sm:leading-[26px] md:text-[20px] md:leading-[28px] tracking-normal text-black text-black text-center md:mb-4">
                       {service.title}
                     </h3>
-                    <p className="text-text-secondary text-xs md:text-sm leading-relaxed">
+                    <p className="font-satoshi font-normal text-[14px] leading-[20px] sm:text-[15px] sm:leading-[22px] md:text-[16px] md:leading-[24px] tracking-normal text-center">
                       {service.description}
                     </p>
                   </div>

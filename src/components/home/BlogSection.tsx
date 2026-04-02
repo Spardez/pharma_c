@@ -33,10 +33,10 @@ const BlogSection = () => {
         {/* Header */}
         <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6 mb-12">
           <div>
-            <h2 className="text-3xl lg:text-4xl font-semibold text-[#0F172A]">
+            <h2 className=" font-plus-jakarta font-medium text-[28px] leading-[34px] md:text-[36px] md:leading-[42px] lg:text-[40px] lg:leading-[48px] text-black">
               Our Blogs
             </h2>
-            <p className="text-[#64748B] mt-2 max-w-md font-normal">
+            <p className="text-black mt-2 max-w-md font-satoshi font-normal text-[16px] leading-[24px] md:text-[18px] md:leading-[26px] lg:text-[20px] lg:leading-[28px]">
               As the UAE's fastest-growing pharmacy chain, we offer more than just medicines.
             </p>
           </div>
@@ -50,87 +50,87 @@ const BlogSection = () => {
         </div>
 
         {/* Blog Grid */}
-    {loading ? (
-      <div className="flex justify-center py-20">
-        <Loader2 className="w-10 h-10 animate-spin text-primary-blue" />
-      </div>
-    ) : blogs.length > 0 ? (
-        <motion.div 
-          initial="initial"
-          whileInView="animate"
-          viewport={{ once: true, margin: "-100px" }}
-          variants={{
-            initial: {},
-            animate: {
-              transition: {
-                staggerChildren: 0.15
+        {loading ? (
+          <div className="flex justify-center py-20">
+            <Loader2 className="w-10 h-10 animate-spin text-primary-blue" />
+          </div>
+        ) : blogs.length > 0 ? (
+          <motion.div
+            initial="initial"
+            whileInView="animate"
+            viewport={{ once: true, margin: "-100px" }}
+            variants={{
+              initial: {},
+              animate: {
+                transition: {
+                  staggerChildren: 0.15
+                }
               }
-            }
-          }}
-          className="grid md:grid-cols-2 lg:grid-cols-3 gap-8"
-        >
-          {blogs.map((blog, index) => (
-            <Link href={`/blogs/${blog.slug}`} key={index} className="block group">
-            <motion.div
-              variants={{
-                initial: { opacity: 0, scale: 0.95 },
-                animate: { opacity: 1, scale: 1 }
-              }}
-              transition={{ duration: 0.5, ease: "easeOut" }}
-              className="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-300 h-full flex flex-col"
-            >
-              {/* Image */}
-              <div className="relative h-56 overflow-hidden shrink-0">
-                <Image
-                  src={blog.image}
-                  alt={blog.title}
-                  fill
-                  className="object-cover group-hover:scale-105 transition duration-500"
-                />
-              </div>
-
-              {/* Content */}
-              <div className="p-6 space-y-4 flex flex-col flex-1">
-
-                {/* Meta */}
-                <div className="flex justify-between text-sm text-[#64748B]">
-                  <div className="flex items-center gap-1">
-                    <Clock size={16} />
-                    {blog.readTime}
+            }}
+            className="grid md:grid-cols-2 lg:grid-cols-3 gap-8"
+          >
+            {blogs.map((blog, index) => (
+              <Link href={`/blogs/${blog.slug}`} key={index} className="block group">
+                <motion.div
+                  variants={{
+                    initial: { opacity: 0, scale: 0.95 },
+                    animate: { opacity: 1, scale: 1 }
+                  }}
+                  transition={{ duration: 0.5, ease: "easeOut" }}
+                  className="group bg-white rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-300 h-full flex flex-col"
+                >
+                  {/* Image */}
+                  <div className="relative h-56 overflow-hidden shrink-0">
+                    <Image
+                      src={blog.image}
+                      alt={blog.title}
+                      fill
+                      className="object-cover group-hover:scale-105 transition duration-500"
+                    />
                   </div>
-                  <span>
-                    {new Date(blog.dateOfPosting).toLocaleDateString("en-US", {
-                      month: "short",
-                      day: "numeric",
-                      year: "numeric",
-                    })}
-                  </span>
-                </div>
 
-                {/* Title */}
-                <h3 className="text-lg font-semibold text-[#0F172A] leading-snug group-hover:text-blue-600 transition">
-                  {blog.title}
-                </h3>
+                  {/* Content */}
+                  <div className="p-6 space-y-4 flex flex-col flex-1">
 
-                {/* CTA */}
-              <div className="mt-auto pt-4">
-                <button className="flex items-center gap-2 text-sm font-semibold text-[#12284C] hover:text-[#00A1E4] transition-all group-hover:text-[#00A1E4]">
-                  Read Now 
-                  <div className="w-7 h-7 rounded-full bg-[#00A1E4] flex items-center justify-center group-hover:translate-x-1 transition-all">
-                    <ArrowRight className="w-3.5 h-3.5 text-white" strokeWidth={2.5} />
+                    {/* Meta */}
+                    <div className="flex justify-between text-sm text-[#64748B]">
+                      <div className="flex items-center gap-1">
+                        <Clock size={16} />
+                        {blog.readTime}
+                      </div>
+                      <span>
+                        {new Date(blog.dateOfPosting).toLocaleDateString("en-US", {
+                          month: "short",
+                          day: "numeric",
+                          year: "numeric",
+                        })}
+                      </span>
+                    </div>
+
+                    {/* Title */}
+                    <h3 className="font-plus-jakarta font-medium text-[16px] leading-[24px] md:text-[18px] md:leading-[28px] lg:text-[20px] lg:leading-[32px] text-black group-hover:text-primary-blue transition">
+                      {blog.title}
+                    </h3>
+
+                    {/* CTA */}
+                    <div className="mt-auto pt-4">
+                      <button className="flex items-center gap-2 text-sm font-semibold text-[#12284C] hover:text-[#00A1E4] transition-all group-hover:text-[#00A1E4]">
+                        Read Now
+                        <div className="w-7 h-7 rounded-full bg-[#00A1E4] flex items-center justify-center group-hover:translate-x-1 transition-all">
+                          <ArrowRight className="w-3.5 h-3.5 text-white" strokeWidth={2.5} />
+                        </div>
+                      </button>
+                    </div>
                   </div>
-                </button>
-              </div>
-              </div>
-            </motion.div>
-          </Link>
-        ))}
-      </motion.div>
-    ) : (
-      <div className="text-center py-20 text-[#64748B]">
-        No blogs available at the moment.
-      </div>
-    )}
+                </motion.div>
+              </Link>
+            ))}
+          </motion.div>
+        ) : (
+          <div className="text-center py-20 text-[#64748B]">
+            No blogs available at the moment.
+          </div>
+        )}
       </div>
     </section>
   );

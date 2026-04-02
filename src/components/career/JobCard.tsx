@@ -34,10 +34,10 @@ const JobCard: React.FC<{ job: Job }> = ({ job }) => {
       <div className="space-y-4">
         <div className="flex flex-col sm:flex-row justify-between items-start gap-4 sm:gap-0">
           <div className="space-y-1">
-            <h3 className="text-lg md:text-xl font-bold text-primary-navy font-plus-jakarta leading-snug">
+            <h3 className="text-black font-plus-jakarta font-medium text-[16px] leading-[24px] sm:text-[18px] sm:leading-[26px] md:text-[20px] md:leading-[28px] tracking-normal">
               {job.title}
             </h3>
-            <p className="text-primary-blue text-sm md:text-base font-medium font-satoshi">
+            <p className="text-black font-satoshi font-normal text-[14px] leading-[20px] sm:text-[15px] sm:leading-[24px] md:text-[16px] md:leading-[28px] tracking-normal">
               {job.type}
             </p>
           </div>
@@ -46,24 +46,24 @@ const JobCard: React.FC<{ job: Job }> = ({ job }) => {
           </div>
         </div>
         
-        <p className="text-text-secondary font-satoshi text-xs md:text-sm leading-relaxed border-t border-gray-100 pt-4">
+        <p className="text-black font-satoshi font-normal text-[14px] leading-[20px] sm:text-[15px] sm:leading-[22px] md:text-[16px] md:leading-[24px] tracking-normal border-t border-gray-100 pt-4">
           {job.description}
         </p>
       </div>
 
       <div className="space-y-3 pt-4">
+        <div className="flex flex-wrap gap-x-4 gap-y-2">
         <div className="flex items-center gap-2 text-text-secondary font-satoshi text-[10px] md:text-xs">
           <MapPin className="w-4 h-4 text-primary-blue shrink-0" />
-          <span>{job.location}</span>
+          <span className=" text-black">{job.location}</span>
         </div>
-        <div className="flex flex-wrap gap-x-4 gap-y-2">
           <div className="flex items-center gap-2 text-text-secondary font-satoshi text-[10px] md:text-xs">
             <Phone className="w-4 h-4 text-primary-blue shrink-0" />
-            <span>{job.phone}</span>
+            <span className=" text-black">{job.phone}</span>
           </div>
           <div className="flex items-center gap-2 text-text-secondary font-satoshi text-[10px] md:text-xs">
             <PhoneCall className="w-4 h-4 text-primary-blue shrink-0" />
-            <span>{job.fax}</span>
+            <span className=" text-black">{job.fax}</span>
           </div>
         </div>
       </div>

@@ -1,5 +1,5 @@
 import React from "react";
-import { Search, Phone, Clock, Navigation2, MessageSquare } from "lucide-react";
+import { Search, Phone, Clock, Navigation2, MessageSquare, ArrowRight } from "lucide-react";
 
 interface BranchFilterProps {
   onSearch: (query: string) => void;
@@ -15,10 +15,10 @@ const BranchFilter = ({ onSearch, onFilter, selectedEmirate }: BranchFilterProps
       <div className="max-w-7xl mx-auto px-6">
         {/* Title/Subtext */}
         <div className="text-center mb-10">
-          <h2 className="text-3xl md:text-4xl font-semibold text-[#12284C] mb-4">
+          <h2 className="text-black font-plus-jakarta font-semibold text-[32px] leading-[38px] sm:text-[36px] sm:leading-[44px] md:text-[38px] md:leading-[46px] lg:text-[40px] lg:leading-[48px] tracking-normal text-center mb-4">
             Find Your Nearest Pharmacy
           </h2>
-          <p className="text-text-secondary font-medium">
+          <p className="font-satoshi font-normal text-[16px] leading-[24px] sm:text-[18px] sm:leading-[26px] md:text-[20px] md:leading-[28px] tracking-normal text-center text-black">
             60+ outlets in 6 Emirates, bringing healthcare closer
           </p>
         </div>
@@ -36,7 +36,9 @@ const BranchFilter = ({ onSearch, onFilter, selectedEmirate }: BranchFilterProps
           </div>
           <button className="bg-[#12284C] text-white px-8 py-4 rounded-xl flex items-center justify-center gap-2 font-bold hover:bg-[#0a1b3a] transition-colors w-full md:w-auto">
             Search
-            <Navigation2 className="w-4 h-4 rotate-90" />
+            <div className="w-7 h-7 rounded-full bg-[#489DE2] flex items-center justify-center group-hover:translate-x-1 transition-transform">
+              <ArrowRight className="w-3.5 h-3.5 text-white" strokeWidth={3} />
+            </div>
           </button>
         </div>
 

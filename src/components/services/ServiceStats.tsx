@@ -41,13 +41,13 @@ const ServiceStats = () => {
               </div>
               
               {/* Value */}
-              <div className="text-3xl md:text-5xl font-bold font-plus-jakarta mb-1 md:mb-2 text-[#00A1E4]">
+              <div className="font-plus-jakarta font-medium text-[28px] leading-[30px] sm:text-[32px] sm:leading-[34px] md:text-[36px] md:leading-[38px] lg:text-[40px] lg:leading-[43px] tracking-normal text-center mb-1 md:mb-2 text-[#FFFFFF]">
                 <Counter end={stat.value} />
                 <span>{stat.suffix}</span>
               </div>
               
               {/* Label */}
-              <p className="text-white/70 font-satoshi text-[10px] md:text-sm uppercase tracking-wider">
+              <p className="text-white font-satoshi font-medium text-[16px] leading-[24px] sm:text-[17px] sm:leading-[25px] md:text-[18px] md:leading-[26px] tracking-normal">
                 {stat.label}
               </p>
             </motion.div>

@@ -27,11 +27,11 @@ const PeriodHero = ({ title, description, backgroundImage }: PeriodHeroProps) =>
         <div className="max-w-4xl text-left space-y-6 animate-in fade-in slide-in-from-bottom-8 duration-1000">
 
           
-          <h1 className="text-5xl md:text-7xl font-semibold text-white tracking-tight leading-[1.1] font-plus-jakarta">
+          <h1 className="font-plus-jakarta font-bold text-[32px] leading-[36px] sm:text-[40px] sm:leading-[48px] md:text-[48px] md:leading-[56px] lg:text-[60px] lg:leading-[68px] tracking-normal text-left text-white mb-6">
             {title}
           </h1>
           
-          <p className="text-lg md:text-xl text-gray-200 max-w-2xl font-medium leading-relaxed font-satoshi">
+          <p className="font-satoshi text-white font-normal text-[14px] leading-[22px] sm:text-[16px] sm:leading-[24px] md:text-[18px] md:leading-[26px] tracking-normal max-w-2xl">
             {description}
           </p>
         </div>

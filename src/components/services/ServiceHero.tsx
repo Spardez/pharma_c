@@ -28,10 +28,10 @@ const ServiceHero = () => {
           transition={{ duration: 0.8, ease: "easeOut" }}
           className="max-w-3xl text-left"
         >
-          <h1 className="text-4xl sm:text-5xl md:text-7xl font-semibold text-white font-plus-jakarta mb-6 leading-tight">
+          <h1 className="font-plus-jakarta font-bold text-[32px] leading-[36px] sm:text-[40px] sm:leading-[48px] md:text-[48px] md:leading-[56px] lg:text-[60px] lg:leading-[68px] tracking-normal text-left text-white mb-6">
             {hero.title}
           </h1>
-          <p className="text-base md:text-xl text-white/90 font-satoshi max-w-2xl leading-relaxed">
+          <p className="font-satoshi text-white font-normal text-[14px] leading-[22px] sm:text-[16px] sm:leading-[24px] md:text-[18px] md:leading-[26px] tracking-normal max-w-2xl">
             {hero.description}
           </p>
         </motion.div>

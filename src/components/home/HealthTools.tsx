@@ -13,7 +13,7 @@ const HealthTools = () => {
   return (
     <section className="py-20 bg-[#f5f7fa]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div 
+        <motion.div
           initial="initial"
           whileInView="animate"
           viewport={{ once: true, margin: "-100px" }}
@@ -49,16 +49,16 @@ const HealthTools = () => {
 
               {/* Content */}
               <div className="py-6 space-y-3">
-                <h3 className="text-xl font-semibold text-gray-900">
+                <h3 className="font-plus-jakarta font-semibold text-[18px] leading-[24px]  md:text-[20px] md:leading-[28px] lg:text-[24px] lg:leading-[32px] text-black">
                   {tool.title}
                 </h3>
 
-                <p className="text-gray-500 text-sm leading-relaxed">
+                <p className="font-satoshi font-normal text-[12px] leading-[20px] md:text-[14px] md:leading-[22px] lg:text-[16px] lg:leading-[24px] text-black">
                   {tool.description}
                 </p>
 
                 {/* Button */}
-                <Link 
+                <Link
                   href={tool.href || "#"}
                   className="mt-3 inline-flex items-center gap-4 bg-[#12284C] text-white pl-6 pr-2 py-1.5 rounded-xl hover:bg-[#0d1e3a] transition-all group cursor-pointer shadow-md"
                 >

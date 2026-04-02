@@ -13,17 +13,17 @@ const BranchLocations = () => {
       <div className="max-w-7xl mx-auto px-4 sm:p-6 lg:p-8 bg-[#FBFAFA] rounded-3xl">
         <div className="flex flex-col lg:flex-row items-center gap-16 ">
           {/* Text Content */}
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, x: -50 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8, ease: "easeOut" }}
             className="lg:w-1/2 space-y-8 order-2 lg:order-1"
           >
-            <h2 className="text-3xl lg:text-5xl font-bold text-primary-navy leading-tight font-plus-jakarta">
+            <h2 className="font-medium text-[28px] leading-[34px]  md:text-[36px] md:leading-[42px] lg:text-[40px] lg:leading-[48px] font-plus-jakarta text-black">
               {branchLocations.title}
             </h2>
-            <p className="text-lg text-text-secondary leading-relaxed font-satoshi">
+            <p className="text-black font-satoshi font-normal text-[16px] leading-[24px] md:text-[18px] md:leading-[26px] lg:text-[20px] lg:leading-[28px]">
               {branchLocations.subtext}
             </p>
             <div className="pt-4">
@@ -37,7 +37,7 @@ const BranchLocations = () => {
           </motion.div>
 
           {/* Image Container */}
-          <motion.div 
+          <motion.div
             initial={{ opacity: 0, x: 50, scale: 0.95 }}
             whileInView={{ opacity: 1, x: 0, scale: 1 }}
             viewport={{ once: true }}

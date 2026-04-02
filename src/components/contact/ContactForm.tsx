@@ -53,10 +53,10 @@ const ContactForm = () => {
             className="space-y-8 md:space-y-12 text-center lg:text-left"
           >
             <div>
-              <h2 className="text-3xl md:text-5xl font-bold text-primary-navy font-plus-jakarta mb-4 md:mb-6">
+              <h2 className="text-black font-plus-jakarta font-medium text-[32px] leading-[38px] sm:text-[36px] sm:leading-[44px] md:text-[38px] md:leading-[46px] lg:text-[40px] lg:leading-[48px] tracking-normal mb-4 md:mb-6">
                 {contactInfo.title}
               </h2>
-              <p className="text-text-secondary font-satoshi leading-relaxed max-w-md mx-auto lg:mx-0 text-base md:text-lg">
+              <p className="text-black font-satoshi font-normal text-[16px] leading-[24px] sm:text-[18px] sm:leading-[26px] md:text-[20px] md:leading-[28px] tracking-normal max-w-md mx-auto lg:mx-0">
                 {contactInfo.description}
               </p>
             </div>

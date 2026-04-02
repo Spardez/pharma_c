@@ -82,21 +82,20 @@ function StatCard({ icon, value, label, sub, className = "", noBackground = fals
       initial={{ opacity: 0, scale: 0.8 }}
       whileInView={{ opacity: 1, scale: 1 }}
       viewport={{ once: true, margin: "-50px" }}
-      transition={{ 
-        type: "spring", 
-        stiffness: 260, 
+      transition={{
+        type: "spring",
+        stiffness: 260,
         damping: 20,
-        delay: 0.1 
+        delay: 0.1
       }}
       whileHover={{ y: -5, boxShadow: "0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1)" }}
-      className={`rounded-2xl flex flex-col items-center justify-center gap-2 min-h-[180px] p-8 transition-shadow duration-300 ${
-        noBackground ? "bg-transparent" : "bg-[#F1F5F9]"
-      } ${className}`}
+      className={`rounded-2xl flex flex-col items-center justify-center gap-2 min-h-[180px] p-8 transition-shadow duration-300 ${noBackground ? "bg-transparent" : "bg-[#F1F5F9]"
+        } ${className}`}
     >
       {isRating ? (
         <>
           <StarRating value={parseFloat(String(value))} />
-          <div className="text-[14px] text-slate-600 text-center leading-relaxed mt-1 font-medium whitespace-pre-line">
+          <div className="text-black font-satoshi font-normal text-[14px] leading-[20px] text-center md:text-[16px] md:leading-[24px] lg:text-[18px] lg:leading-[26px] whitespace-pre-line">
             {sub}
           </div>
         </>
@@ -107,11 +106,11 @@ function StatCard({ icon, value, label, sub, className = "", noBackground = fals
               <Icon size={42} className="text-[#0088CC]" strokeWidth={1} />
             </div>
           )}
-          <span className="text-[42px] font-semibold text-slate-900  leading-none">
+          <span className="font-plus-jakarta font-medium text-[28px] leading-[32px] text-center md:text-[36px] md:leading-[40px] lg:text-[40px] lg:leading-[43px] text-black">
             <Counter end={parseFloat(String(value))} />{String(value).replace(/[0-9.]/g, '')}
           </span>
           {label && (
-            <span className="text-[14px] text-slate-800  font-medium mt-1">
+            <span className="font-satoshi font-medium text-[14px] leading-[20px] md:text-[16px] md:leading-[24px] lg:text-[18px] lg:leading-[26px] text-black mt-1">
               {label}
             </span>
           )}
@@ -123,7 +122,7 @@ function StatCard({ icon, value, label, sub, className = "", noBackground = fals
 
 function ImageCard({ src, alt = "pharmacy", className = "" }: ImageCardProps) {
   return (
-    <motion.div 
+    <motion.div
       initial={{ opacity: 0, scale: 0.9 }}
       whileInView={{ opacity: 1, scale: 1 }}
       viewport={{ once: true }}
@@ -149,17 +148,17 @@ const Stats = () => {
         {/* ── Row 1 ── */}
 
         {/* Title card (spans 2) */}
-        <motion.div 
+        <motion.div
           initial={{ opacity: 0, x: -30 }}
           whileInView={{ opacity: 1, x: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8, ease: "easeOut" }}
           className="bg-[#162544] rounded-[20px] p-6 md:p-8 flex flex-col justify-center col-span-1 sm:col-span-2 min-h-[180px] md:min-h-[200px]"
         >
-          <h2 className="text-white text-3xl md:text-4xl font-semibold leading-[1.1] mb-4 ">
+          <h2 className="text-white font-plus-jakarta font-medium text-[28px] leading-[36px] md:text-[32px] md:leading-[40px] lg:text-[36px] lg:leading-[44px] mb-4 ">
             Our Journey<br />in numbers
           </h2>
-          <p className="text-slate-300 text-sm md:text-[15px] leading-relaxed max-w-[90%]">
+          <p className="text-white font-satoshi font-normal text-[14px] leading-[20px] md:text-[16px] md:leading-[24px] lg:text-[18px] lg:leading-[26px] max-w-[90%]">
             Lorem ipsum dolor sit amet consectetur.
             Et ut faucibus massa tristique nam pellen
             Condimentum
@@ -174,7 +173,7 @@ const Stats = () => {
         />
 
         {/* Pharmacy image */}
-          <ImageCard src={pharmacyImg} alt="Pharmacists assisting" />
+        <ImageCard src={pharmacyImg} alt="Pharmacists assisting" />
 
         {/* Pharmacists */}
         <StatCard icon="pharmacist" value="50+" label="Pharmacists" />
@@ -205,7 +204,7 @@ const Stats = () => {
         />
 
         {/* Lab image */}
-          <ImageCard src={labImg} alt="Scientist working in lab" />
+        <ImageCard src={labImg} alt="Scientist working in lab" />
       </div>
     </section>
   );

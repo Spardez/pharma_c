@@ -57,13 +57,13 @@ const Hero = () => {
 
       {/* Content */}
       <div className="relative z-10 h-full max-w-7xl mx-auto px-6 flex flex-col justify-end pb-12 md:pb-[80px]">
-        <motion.div 
+        <motion.div
           key={currentSlide}
           initial="initial"
           animate="animate"
           variants={{
             initial: { opacity: 0 },
-            animate: { 
+            animate: {
               opacity: 1,
               transition: { staggerChildren: 0.1 }
             }
@@ -73,13 +73,13 @@ const Hero = () => {
 
           {/* LEFT — Badge + Title */}
           <div className="max-w-[500px] w-full">
-            <motion.span 
+            <motion.span
               variants={{
                 initial: { opacity: 0, y: 20 },
                 animate: { opacity: 1, y: 0 }
               }}
               transition={{ duration: 0.5, ease: "easeOut" }}
-              className="block text-[11px] md:text-[13px] font-bold text-white/85 tracking-[0.13em] uppercase mb-2.5"
+              className="block font-satoshi font-normal text-[20px] leading-[28px] uppercase md:text-[24px] md:leading-[32px] lg:text-[28px] lg:leading-[36px] text-white mb-2.5"
             >
               {slide.badge}
             </motion.span>
@@ -89,7 +89,7 @@ const Hero = () => {
                 animate: { opacity: 1, y: 0 }
               }}
               transition={{ duration: 0.8, ease: "easeOut", delay: 0.1 }}
-              className="text-4xl sm:text-5xl md:text-5xl lg:text-6xl font-black text-white leading-[1.05] tracking-tight m-0"
+              className=" font-bold text-[36px] leading-[44px] md:text-[48px] md:leading-[56px] lg:text-[60px] lg:leading-[68px] text-white font-plus-jakarta"
               style={{ textShadow: "0 2px 16px rgba(0,0,0,0.18)" }}
             >
               {slide.title}
@@ -114,18 +114,18 @@ const Hero = () => {
                 <div className="w-9 h-9 rounded-[9px] bg-[#1a6bbf] flex items-center justify-center text-white flex-shrink-0">
                   <MapPinned className="w-4 h-4" />
                 </div>
-                <span className="text-[13px] font-bold text-[#1a2e5a]">View our Branches</span>
+                <span className="font-semibold text-[14px] leading-[150%] md:text-[13px] md:leading-[140%] sm:text-[12px] sm:leading-[130%] font-plus-jakarta text-black">View our Branches</span>
               </Link>
             </motion.div>
 
             {/* Description */}
-            <motion.p 
+            <motion.p
               variants={{
                 initial: { opacity: 0, y: 20 },
                 animate: { opacity: 1, y: 0 }
               }}
               transition={{ duration: 0.6, delay: 0.4 }}
-              className="text-[14px] md:text-[15px] text-white/85 font-medium leading-[1.55] md:text-right max-w-[320px] m-0"
+              className="text-white font-satoshi font-medium text-[18px] leading-[24px] md:text-[20px] md:leading-[28px] lg:text-[24px] lg:leading-[30px] max-w-[320px] m-0"
             >
               {slide.description}
             </motion.p>
@@ -154,10 +154,10 @@ const Hero = () => {
                   </svg>
                 </div>
                 <div>
-                  <p className="text-[9px] md:text-[10.5px] font-bold text-white/65 uppercase tracking-[0.1em] m-0 mb-0.5">
+                  <p className="font-satoshi font-bold text-[14px] leading-[20px] md:text-[16px] md:leading-[24px] lg:text-[18px] lg:leading-[26px] text-white mb-0.5">
                     {slide.subCard.title}
                   </p>
-                  <span className="text-[13px] md:text-[14px] font-bold text-white leading-tight">
+                  <span className="font-satoshi font-bold text-[18px] leading-[26px] text-[#12284C] md:text-[16px] md:leading-[24px] sm:text-[14px] sm:leading-[22px]">
                     {slide.subCard.linkText}
                   </span>
                 </div>

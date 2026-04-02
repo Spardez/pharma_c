@@ -87,12 +87,12 @@ const PeriodCalculator = () => {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="text-center mb-16 space-y-4"
+          className="max-w-2xl mx-auto text-center mb-12"
         >
-          <h2 className="text-4xl md:text-5xl font-bold text-primary-navy font-heading">
-            Free Period Calculator – Accurate, <br className="hidden md:block" /> Private & Mobile-Friendly
+          <h2 className="font-plus-jakarta font-medium text-[32px] leading-[38px] sm:text-[36px] sm:leading-[44px] md:text-[38px] md:leading-[46px] lg:text-[40px] lg:leading-[48px] tracking-normal text-center text-black mb-4">
+            Free Period Calculator – Accurate, Private & Mobile-Friendly
           </h2>
-          <p className="text-text-secondary max-w-2xl mx-auto text-lg font-medium leading-relaxed">
+          <p className="text-black font-satoshi font-normal text-[16px] leading-[24px] sm:text-[18px] sm:leading-[26px] md:text-[20px] md:leading-[28px] tracking-normal text-center">
             Our advanced period calculator provides instant, accurate predictions for your menstrual cycle.
           </p>
         </motion.div>
@@ -169,10 +169,10 @@ const PeriodCalculator = () => {
                   ))}
                 </select>
               </div>
-
+              <div className="pt-4 flex justify-center">
               <button
                 onClick={() => setShowResults(true)}
-                className="w-full bg-primary-navy text-white py-4 rounded-xl font-bold flex items-center justify-center gap-2 hover:bg-[#1a2b4d] active:scale-[0.98] transition-all group shadow-xl shadow-primary-navy/20"
+                className="bg-primary-navy text-white py-4 px-8 rounded-xl font-bold flex items-center justify-center gap-2 hover:bg-[#1a2b4d] active:scale-[0.98] transition-all disabled:opacity-50 disabled:cursor-not-allowed group shadow-xl shadow-primary-navy/20"
               >
                 <Droplet className="w-5 h-5 fill-current" />
                 See Next Cycle
@@ -180,6 +180,7 @@ const PeriodCalculator = () => {
                   <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
                 </div>
               </button>
+              </div>
             </div>
 
             <AnimatePresence mode="wait">
@@ -243,19 +244,19 @@ const PeriodCalculator = () => {
                     <div className="flex flex-wrap items-center justify-center gap-6 pt-6 border-t border-gray-50 mt-8">
                       <div className="flex items-center gap-2">
                         <div className="w-3 h-3 rounded-full bg-pink-100" />
-                        <span className="text-xs font-bold text-gray-500 uppercase">Period Day</span>
+                        <span className="text-xs font-bold text-black uppercase">Period Day</span>
                       </div>
                       <div className="flex items-center gap-2">
                         <div className="w-3 h-3 rounded-full bg-green-100" />
-                        <span className="text-xs font-bold text-gray-500 uppercase">Ovulation Day</span>
+                        <span className="text-xs font-bold text-black uppercase">Ovulation Day</span>
                       </div>
                       <div className="flex items-center gap-2">
                         <div className="w-3 h-3 rounded-full bg-blue-100" />
-                        <span className="text-xs font-bold text-gray-500 uppercase">Fertile Days</span>
+                        <span className="text-xs font-bold text-black uppercase">Fertile Days</span>
                       </div>
                       <div className="flex items-center gap-2">
                         <div className="w-3 h-3 rounded-full border-2 border-pink-400" />
-                        <span className="text-xs font-bold text-gray-500 uppercase">Today</span>
+                        <span className="text-xs font-bold text-black uppercase">Today</span>
                       </div>
                     </div>
                   </div>
@@ -265,11 +266,11 @@ const PeriodCalculator = () => {
                     <div className="bg-pink-50/50 rounded-3xl p-8 border border-pink-100/50 space-y-4">
                       <h4 className="text-lg font-bold text-pink-600">Next Period</h4>
                       <div className="space-y-1">
-                        <p className="text-sm font-bold text-gray-500 uppercase">Start</p>
+                        <p className="text-sm font-bold text-black uppercase">Start</p>
                         <p className="text-xl font-bold text-primary-navy">{format(predictions.nextPeriodStart, "EEEE, MMMM d, yyyy")}</p>
                       </div>
                       <div className="space-y-1">
-                        <p className="text-sm font-bold text-gray-500 uppercase">Duration</p>
+                        <p className="text-sm font-bold text-black uppercase">Duration</p>
                         <p className="text-xl font-bold text-primary-navy">{periodLength} days</p>
                       </div>
                     </div>
@@ -277,11 +278,11 @@ const PeriodCalculator = () => {
                     <div className="bg-blue-50/50 rounded-3xl p-8 border border-blue-100/50 space-y-4">
                       <h4 className="text-lg font-bold text-blue-600">Next Ovulation & Fertility</h4>
                       <div className="space-y-1">
-                        <p className="text-sm font-bold text-gray-500 uppercase">Ovulation</p>
+                        <p className="text-sm font-bold text-black uppercase">Ovulation</p>
                         <p className="text-xl font-bold text-primary-navy">{format(predictions.ovulationDay, "EEEE, MMMM d, yyyy")}</p>
                       </div>
                       <div className="space-y-1">
-                        <p className="text-sm font-bold text-gray-500 uppercase">Fertile Window</p>
+                        <p className="text-sm font-bold text-black uppercase">Fertile Window</p>
                         <p className="text-xl font-bold text-primary-navy">
                           {format(predictions.fertileStart, "MMMM d")} - {format(predictions.fertileEnd, "MMMM d, yyyy")}
                         </p>
@@ -289,7 +290,7 @@ const PeriodCalculator = () => {
                     </div>
                   </div>
 
-                  <p className="text-gray-400 text-sm italic text-left leading-relaxed">
+                  <p className="text-black text-sm italic text-left leading-relaxed">
                     If your cycle changes a lot (comes very early, very late, or sometimes skips), this prediction might not line up perfectly. 
                     That's extremely common and not your fault. If it keeps happening, checking in with a clinician can help rule out things like hormone imbalances or stress.
                   </p>

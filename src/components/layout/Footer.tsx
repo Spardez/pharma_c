@@ -36,7 +36,7 @@ const Footer = () => {
                 priority
               />
             </Link>
-            <p className="text-gray-400 text-sm leading-relaxed max-w-xs">
+            <p className="text-white text-sm leading-relaxed max-w-xs">
               {footer.description}
             </p>
             <div className="flex space-x-4">
@@ -64,7 +64,7 @@ const Footer = () => {
                   <li key={itemIndex}>
                     <Link
                       href={item.href}
-                      className="text-sm text-gray-400 hover:text-white transition-colors"
+                      className="text-sm text-white hover:text-white transition-colors"
                     >
                       {item.label}
                     </Link>
@@ -82,15 +82,15 @@ const Footer = () => {
             <ul className="space-y-4">
               <li className="flex items-start">
                 <Phone className="w-5 h-5 text-white mr-3 shrink-0" />
-                <span className="text-sm text-gray-400">{footer.contact.phone}</span>
+                <span className="text-sm text-white">{footer.contact.phone}</span>
               </li>
               <li className="flex items-start">
                 <Mail className="w-5 h-5 text-white mr-3 shrink-0" />
-                <span className="text-sm text-gray-400">{footer.contact.email}</span>
+                <span className="text-sm text-white">{footer.contact.email}</span>
               </li>
               <li className="flex items-start">
                 <MapPin className="w-5 h-5 text-white mr-3 shrink-0" />
-                <span className="text-sm text-gray-400">{footer.contact.address}</span>
+                <span className="text-sm text-white">{footer.contact.address}</span>
               </li>
             </ul>
           </div>
@@ -98,7 +98,7 @@ const Footer = () => {
 
         {/* Bottom Bar */}
         <div className="pt-8 flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
-          <p className="text-xs text-gray-400">
+          <p className="text-xs text-white">
             © {new Date().getFullYear()} Pharma-C. All rights reserved.
           </p>
         </div>

@@ -54,10 +54,10 @@ const BranchMapSection = ({
       <div className="max-w-7xl mx-auto px-6">
         {/* Header */}
         <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-5xl font-semibold text-[#12284C] mb-4">
+          <h2 className="font-plus-jakarta font-semibold text-[32px] leading-[38px] sm:text-[36px] sm:leading-[44px] md:text-[38px] md:leading-[46px] lg:text-[40px] lg:leading-[48px] tracking-normal text-center text-black mb-4">
             UAE's fastest-growing pharmacy chain
           </h2>
-          <p className="text-text-secondary font-medium">
+          <p className="font-satoshi font-normal text-[16px] leading-[24px] sm:text-[18px] sm:leading-[26px] md:text-[20px] md:leading-[28px] tracking-normal text-center text-black">
             60+ outlets in 6 Emirates, bringing healthcare closer
           </p>
         </div>

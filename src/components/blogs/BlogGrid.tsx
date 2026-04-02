@@ -50,7 +50,7 @@ const BlogGrid = () => {
   };
 
   return (
-    <section className="py-20 bg-white">
+    <section className="py-20 bg-[#F7F6F6]">
       <div className="max-w-7xl mx-auto px-4 lg:px-8">
         {/* Header */}
         <motion.div 
@@ -60,10 +60,10 @@ const BlogGrid = () => {
           transition={{ duration: 0.6 }}
           className="text-center mb-16 space-y-4"
         >
-          <h2 className="text-3xl md:text-5xl font-semibold text-[#0F172A] font-plus-jakarta">
+          <h2 className="font-plus-jakarta font-medium text-[32px] leading-[38px] sm:text-[36px] sm:leading-[44px] md:text-[38px] md:leading-[46px] lg:text-[40px] lg:leading-[48px] tracking-normal text-center text-black">
             {blogList.title}
           </h2>
-          <p className="text-[#64748B] font-satoshi max-w-2xl mx-auto text-sm md:text-base">
+          <p className="text-black font-satoshi font-normal text-[16px] leading-[24px] sm:text-[18px] sm:leading-[26px] md:text-[20px] md:leading-[28px] tracking-normal text-center max-w-2xl mx-auto">
             {blogList.description}
           </p>
         </motion.div>
@@ -90,7 +90,7 @@ const BlogGrid = () => {
               >
                 <Link
                   href={`/blogs/${blog.slug}`}
-                  className="group bg-white overflow-hidden transition-all duration-300 block cursor-pointer"
+                  className="group  overflow-hidden transition-all duration-300 block cursor-pointer"
                 >
                   {/* Image */}
                   <div className="relative h-64 overflow-hidden rounded-xl mb-6 shadow-sm">
@@ -126,9 +126,9 @@ const BlogGrid = () => {
                     {/* CTA */}
                     <div className="flex items-center gap-2 text-sm font-bold text-primary-navy hover:text-primary-blue transition-all group/btn">
                       Read Now
-                      <div className="w-5 h-5 rounded-full bg-primary-blue/10 flex items-center justify-center group-hover/btn:bg-primary-blue group-hover/btn:text-white transition-colors">
-                        <ArrowRight size={12} strokeWidth={3} className="text-primary-blue group-hover/btn:text-white" />
-                      </div>
+                      <div className="bg-primary-blue rounded-full p-1 ml-1">
+                  <ArrowRight className="w-3 h-3 text-white group-hover:translate-x-0.5 transition-transform" />
+                </div>
                     </div>
                   </div>
                 </Link>

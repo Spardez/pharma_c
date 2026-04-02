@@ -19,10 +19,10 @@ const WhyChoosePharmC = () => {
           transition={{ duration: 0.8 }}
           className="flex flex-col"
         >
-          <h2 className="text-white text-4xl md:text-5xl font-semibold mb-8">
+          <h2 className="text-white font-plus-jakarta font-medium text-[32px] leading-[40px] sm:text-[36px] sm:leading-[44px] md:text-[38px] md:leading-[46px] lg:text-[40px] lg:leading-[48px] tracking-normal mb-8">
             {whyChoose.title}
           </h2>
-          <p className="text-slate-300 text-lg leading-relaxed mb-10 max-w-xl">
+          <p className="text-white font-satoshi font-normal text-[16px] leading-[16px] sm:text-[16px] sm:leading-[20px] md:text-[18px] md:leading-[24px] tracking-normal mb-10 max-w-xl">
             {whyChoose.description}
           </p>
 
@@ -90,7 +90,7 @@ const WhyChoosePharmC = () => {
                 <p className="text-white text-sm font-medium mb-4">
                   Trusted experts, here when you need them most.
                 </p>
-                <div className="flex -space-x-3">
+                <div className="flex -space-x-3 justify-end">
                   {[1, 2, 3].map((i) => (
                     <div key={i} className="w-10 h-10 rounded-full border-2 border-[#162544] overflow-hidden hover:scale-110 transition-transform duration-300">
                       <img src={`https://i.pravatar.cc/100?u=${i}`} alt="Expert" />

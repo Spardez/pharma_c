@@ -5,13 +5,13 @@ import Link from "next/link";
 
 export default function WhyChooseUs() {
   const data = homeData.whyChooseUs;
-  
+
 
   return (
     <section className="w-full py-12 md:py-20 bg-white">
       <div className="max-w-7xl mx-auto px-4 md:px-10">
         <div className="relative w-full rounded-[40px] overflow-hidden min-h-[400px] md:h-[550px] shadow-lg bg-gray-50">
-          
+
           {/* Background Image */}
           <div className="absolute inset-0 z-0">
             <Image
@@ -29,16 +29,16 @@ export default function WhyChooseUs() {
           {/* Content Card Overlay */}
           <div className="relative z-10 w-full h-full flex items-center justify-center md:justify-end p-6 md:p-20">
             <div className="bg-white rounded-[32px] p-8 md:p-14 w-full max-w-[480px] shadow-2xl">
-              
-              <h2 className="text-3xl md:text-5xl font-bold mb-4 text-[#12284C] leading-tight">
+
+              <h2 className="font-plus-jakarta text-black font-medium text-[28px] leading-[34px] md:text-[36px] md:leading-[42px] lg:text-[40px] lg:leading-[48px] mb-4">
                 {data.title}
               </h2>
 
-              <p className="text-gray-600 text-sm md:text-lg mb-8 leading-relaxed font-satoshi">
+              <p className="text-black tfont-satoshi font-normal text-[16px] leading-[24px] md:text-[18px] md:leading-[26px] lg:text-[20px] lg:leading-[28px] mb-8">
                 {data.description}
               </p>
 
-              <Link 
+              <Link
                 href={{ pathname: '/about', hash: 'why-choose-us' }}
                 className="inline-flex items-center gap-4 bg-[#12284C] text-white pl-7 pr-2 py-2 rounded-2xl hover:bg-[#0d1e3a] transition-all group cursor-pointer shadow-lg w-fit"
               >

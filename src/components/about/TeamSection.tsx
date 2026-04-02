@@ -15,10 +15,10 @@ const TeamSection = () => {
         transition={{ duration: 0.8 }}
         className="max-w-4xl mx-auto text-center mb-12 md:mb-16"
       >
-        <h2 className="text-slate-900 text-3xl md:text-5xl font-semibold mb-4 md:mb-6">
+        <h2 className="text-black font-plus-jakarta font-medium text-[28px] leading-[28px] sm:text-[32px] sm:leading-[28px] md:text-[36px] md:leading-[28px] lg:text-[40px] lg:leading-[28px] tracking-normal text-center mb-4 md:mb-6">
           {team.title}
         </h2>
-        <p className="text-slate-600 text-base md:text-[17px] leading-relaxed max-w-2xl mx-auto">
+        <p className="text-black font-satoshi font-normal text-[16px] leading-[24px] sm:text-[18px] sm:leading-[26px] md:text-[20px] md:leading-[28px] tracking-normal text-center max-w-2xl mx-auto">
           {team.description}
         </p>
       </motion.div>

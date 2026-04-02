@@ -88,10 +88,10 @@ const FAQSection: React.FC<FAQSectionProps> = ({ faqData, page: pageCategory = "
             transition={{ duration: 0.8, ease: "easeOut" }}
             className="space-y-6 md:space-y-8 text-center lg:text-left"
           >
-            <h2 className="text-3xl md:text-5xl font-semibold text-primary-navy font-plus-jakarta leading-tight ">
+            <h2 className="font-plus-jakart font-medium text-[34px] leading-[42px] text-black  max-w-md mx-auto lg:mx-0">
               {data.title}
             </h2>
-            <p className="text-text-secondary font-satoshi leading-relaxed max-w-sm mx-auto lg:mx-0 text-sm md:text-base">
+            <p className="text-black font-satoshi font-normal text-[18px] leading-[150%] text-black max-w-md mx-auto lg:mx-0">
               {data.description}
             </p>
             <div className="pt-2 md:pt-4">
@@ -148,7 +148,7 @@ const FAQSection: React.FC<FAQSectionProps> = ({ faqData, page: pageCategory = "
                         className="overflow-hidden"
                       >
                         <div className="px-4 pb-6">
-                          <p className="text-text-secondary font-satoshi text-sm md:text-base leading-relaxed">
+                          <p className="font-satoshi font-normal text-[18px] leading-[26px] tracking-[0] text-[#272727] md:text-[16px] md:leading-[24px] sm:text-[14px] sm:leading-[22px]">
                             {item.answer}
                           </p>
                         </div>

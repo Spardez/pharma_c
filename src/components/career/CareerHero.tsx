@@ -10,7 +10,7 @@ const CareerHero = () => {
   return (
     <section className="relative h-[65vh] md:h-[80vh] flex flex-col justify-end overflow-hidden pb-12 md:pb-24">
       {/* Background Image with Overlay */}
-      <div 
+      <div
         className="absolute inset-0 z-0"
         style={{
           backgroundImage: `url('${hero.backgroundImage}')`,
@@ -22,16 +22,16 @@ const CareerHero = () => {
       </div>
 
       <div className="relative z-20 container max-w-7xl mx-auto px-6 w-full">
-        <motion.div 
+        <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, ease: "easeOut" }}
           className="max-w-3xl text-left"
         >
-          <h1 className="text-4xl sm:text-5xl md:text-7xl font-semibold text-white font-plus-jakarta mb-6 leading-tight">
+          <h1 className="font-plus-jakarta font-bold text-[32px] leading-[36px] sm:text-[40px] sm:leading-[48px] md:text-[48px] md:leading-[56px] lg:text-[60px] lg:leading-[68px] tracking-normal text-left text-white mb-6">
             {hero.title}
           </h1>
-          <p className="text-base md:text-xl text-white/90 font-satoshi max-w-2xl leading-relaxed">
+          <p className="font-satoshi text-white font-normal text-[14px] leading-[22px] sm:text-[16px] sm:leading-[24px] md:text-[18px] md:leading-[26px] tracking-normal max-w-2xl">
             {hero.description}
           </p>
         </motion.div>

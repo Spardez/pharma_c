@@ -30,12 +30,12 @@ const MissionVision = () => {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8, ease: "easeOut" }}
-            className="md:col-span-3 bg-[#F1F5F9] rounded-[24px] p-8 md:p-16 flex flex-col justify-center"
+            className="md:col-span-3 bg-[#F1F5F9] rounded-[24px] p-8 md:p-10 flex flex-col justify-center"
           >
-            <h3 className="text-slate-900 text-2xl md:text-3xl font-bold mb-4 md:mb-6">
+            <h3 className="font-plus-jakarta font-medium text-[20px] leading-[28px] sm:text-[24px] sm:leading-[32px] md:text-[28px] md:leading-[36px] lg:text-[30px] lg:leading-[38px] tracking-normal mb-4 md:mb-6">
               {mission.title}
             </h3>
-            <p className="text-slate-600 text-base md:text-xl leading-relaxed">
+            <p className="font-satoshi font-normal text-[16px] leading-[24px] sm:text-[18px] sm:leading-[26px] md:text-[20px] md:leading-[28px] tracking-normal">
               {mission.description}
             </p>
           </motion.div>
@@ -48,12 +48,12 @@ const MissionVision = () => {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8, ease: "easeOut" }}
-            className="md:col-span-3 bg-[#F1F5F9] rounded-[24px] p-8 md:p-16 flex flex-col justify-center order-2 md:order-1"
+            className="md:col-span-3 bg-[#F1F5F9] rounded-[24px] p-8 md:p-10 flex flex-col justify-center order-2 md:order-1"
           >
-            <h3 className="text-slate-900 text-2xl md:text-3xl font-bold mb-4 md:mb-6">
+            <h3 className="font-plus-jakarta font-medium text-[20px] leading-[28px] sm:text-[24px] sm:leading-[32px] md:text-[28px] md:leading-[36px] lg:text-[30px] lg:leading-[38px] tracking-normal mb-4 md:mb-6">
               {vision.title}
             </h3>
-            <p className="text-slate-600 text-base md:text-xl leading-relaxed">
+            <p className="font-satoshi font-normal text-[16px] leading-[24px] sm:text-[18px] sm:leading-[26px] md:text-[20px] md:leading-[28px] tracking-normal">
               {vision.description}
             </p>
           </motion.div>

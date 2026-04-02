@@ -22,7 +22,7 @@ const BmiInfo = () => {
             </div>
             <h3 className="text-2xl font-bold text-primary-blue">What is BMI?</h3>
           </div>
-          <div className="space-y-6 text-text-secondary leading-relaxed font-medium">
+          <div className="space-y-6 text-black leading-relaxed font-medium">
             <p>
               BMI (Body Mass Index) is a numerical value derived from an individual's height and weight. It is widely used as a screening tool to categorize individuals into different weight categories, which can indicate potential health risks.
             </p>
@@ -41,7 +41,7 @@ const BmiInfo = () => {
             <h3 className="text-2xl font-bold text-primary-blue">How to Calculate BMI?</h3>
           </div>
           <div className="space-y-8">
-            <p className="text-text-secondary font-medium">Calculating BMI is straightforward. The formula is:</p>
+            <p className="text-black font-medium">Calculating BMI is straightforward. The formula is:</p>
             
             <div className="bg-[#f8f9fa] rounded-2xl p-6 text-start">
               <div className="text-xl md:text-2xl font-bold text-primary-navy">
@@ -49,7 +49,7 @@ const BmiInfo = () => {
               </div>
             </div>
 
-            <p className="text-text-secondary font-medium">For example, if you weigh 70 kg and your height is 170 cm (1.7 m), your BMI would be:</p>
+            <p className="text-black font-medium">For example, if you weigh 70 kg and your height is 170 cm (1.7 m), your BMI would be:</p>
             
             <div className="bg-[#f8f9fa] rounded-2xl p-6 text-start space-y-4">
               <div className="text-xl font-bold text-primary-navy">
@@ -57,7 +57,7 @@ const BmiInfo = () => {
               </div>
             </div>
 
-            <p className="text-text-secondary font-medium">
+            <p className="text-black font-medium">
               Our calculator does this automatically for you - just enter your height in centimeters and weight in kilograms, and we'll provide your BMI along with its category and health insights.
             </p>
           </div>
@@ -84,16 +84,16 @@ const BmiInfo = () => {
               <tbody className="divide-y divide-gray-100">
                 {bmiRanges.map((item, index) => (
                   <tr key={index} className="hover:bg-gray-50/50 transition-colors">
-                    <td className="px-3 py-5 font-semibold text-primary-navy">{item.range}</td>
+                    <td className="px-3 py-5 font-semibold text-black">{item.range}</td>
                     <td className={`px-3 py-5 font-bold ${item.color}`}>{item.category}</td>
-                    <td className="px-3 py-5 font-medium text-text-secondary">{item.risk}</td>
+                    <td className="px-3 py-5 font-medium text-black">{item.risk}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
 
-          <p className="mt-8 text-sm text-text-secondary italic font-medium leading-relaxed">
+          <p className="mt-8 text-sm text-black italic font-medium leading-relaxed">
             Note: BMI categories may vary slightly based on age, gender, and ethnicity. Always consult with a healthcare professional for personalized health advice.
           </p>
         </div>
