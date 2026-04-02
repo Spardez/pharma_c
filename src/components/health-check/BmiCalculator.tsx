@@ -45,6 +45,37 @@ const BmiCalculator = () => {
     setResult({ bmi: bmiValue, category, color });
   };
 
+  const bmiRecommendations = {
+    "Underweight": [
+      "Focus on nutrient-dense, calorie-rich foods to reach a healthy weight.",
+      "Eat smaller, more frequent meals throughout the day.",
+      "Include healthy fats like avocados, nuts, and olive oil in your diet.",
+      "Incorporate strength training to build muscle mass.",
+      "Consult a nutritionist to create a healthy weight-gain plan."
+    ],
+    "Normal Weight": [
+      "Maintain your current healthy eating habits with balanced meals.",
+      "Continue regular physical activity - aim for at least 150 minutes of moderate exercise per week.",
+      "Stay hydrated by drinking 8-10 glasses of water daily.",
+      "Get 7-9 hours of quality sleep each night.",
+      "Focus on stress management and mental well-being."
+    ],
+    "Overweight": [
+      "Focus on portion control and reducing intake of processed sugars.",
+      "Increase daily physical activity, including both cardio and strength training.",
+      "Choose whole grains and high-fiber foods to stay full longer.",
+      "Keep a food diary to track eating habits and identify patterns.",
+      "Consult a healthcare professional to set realistic weight management goals."
+    ],
+    "Obese": [
+      "Prioritize low-calorie, nutrient-dense foods like leafy greens and lean proteins.",
+      "Start with low-impact exercises like walking or swimming to protect joints.",
+      "Limit sugary drinks and high-calorie snacks significantly.",
+      "Seek support from a healthcare professional or a registered dietitian.",
+      "Monitor blood pressure and cholesterol levels regularly."
+    ]
+  };
+
   const resetCalculator = () => {
     setName("");
     setHeight("");
@@ -200,7 +231,11 @@ const BmiCalculator = () => {
                   <p className="max-w-md mx-auto text-text-secondary leading-relaxed pt-2 font-medium">
                     {result.category === "Normal Weight" 
                       ? "Great job! You are in a healthy weight range. Keep maintaining your healthy lifestyle."
-                      : "Based on your BMI, you are in the " + result.category.toLowerCase() + " category. Consider consulting a healthcare professional for personalized advice."}
+                      : result.category === "Underweight"
+                      ? "Your BMI suggests you are underweight. It's important to reach a healthy weight for your overall well-being."
+                      : result.category === "Overweight"
+                      ? "Your BMI is in the overweight range. Adopting healthy lifestyle changes can help manage your weight."
+                      : "Your BMI is in the obese range. We recommend consulting a healthcare professional for personalized weight management advice."}
                   </p>
                   
                   <button
@@ -218,32 +253,19 @@ const BmiCalculator = () => {
                     <div className="w-8 h-8 bg-primary-blue/20 rounded-lg flex items-center justify-center">
                       <Info className="w-5 h-5 text-primary-blue" />
                     </div>
-                    <h4 className="text-xl font-bold text-primary-navy">Health Insights & Tips</h4>
+                    <h4 className="text-xl font-bold text-primary-navy">Health Insights & Recommendations for {result.category}</h4>
                   </div>
                   
                   <ul className="space-y-5">
-                    <li className="flex items-start gap-4">
-                      <div className="w-1.5 h-1.5 bg-primary-blue rounded-full mt-2.5 flex-shrink-0" />
-                      <p className="text-text-secondary font-medium leading-relaxed">Maintain your current healthy eating habits with balanced meals</p>
-                    </li>
-                    <li className="flex items-start gap-4">
-                      <div className="w-1.5 h-1.5 bg-primary-blue rounded-full mt-2.5 flex-shrink-0" />
-                      <p className="text-text-secondary font-medium leading-relaxed">Continue regular physical activity - aim for at least 150 minutes of moderate exercise per week</p>
-                    </li>
-                    <li className="flex items-start gap-4">
-                      <div className="w-1.5 h-1.5 bg-primary-blue rounded-full mt-2.5 flex-shrink-0" />
-                      <p className="text-text-secondary font-medium leading-relaxed">Stay hydrated by drinking 8-10 glasses of water daily</p>
-                    </li>
-                    <li className="flex items-start gap-4">
-                      <div className="w-1.5 h-1.5 bg-primary-blue rounded-full mt-2.5 flex-shrink-0" />
-                      <p className="text-text-secondary font-medium leading-relaxed">Get 7-9 hours of quality sleep each night</p>
-                    </li>
-                    <li className="flex items-start gap-4">
-                      <div className="w-1.5 h-1.5 bg-primary-blue rounded-full mt-2.5 flex-shrink-0" />
-                      <p className="text-text-secondary font-medium leading-relaxed">Practice stress management through meditation, yoga, or other relaxation techniques</p>
-                    </li>
+                    {bmiRecommendations[result.category as keyof typeof bmiRecommendations].map((tip, index) => (
+                      <li key={index} className="flex items-start gap-4">
+                        <div className="w-1.5 h-1.5 bg-primary-blue rounded-full mt-2.5 flex-shrink-0" />
+                        <p className="text-text-secondary font-medium leading-relaxed">{tip}</p>
+                      </li>
+                    ))}
                   </ul>
                 </div>
+
               </motion.div>
             )}
           </AnimatePresence>

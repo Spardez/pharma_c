@@ -6,7 +6,20 @@ import { ChevronDown } from "lucide-react";
 
 const Timeline = () => {
   const { timeline } = aboutData;
-  const [expandedIndex, setExpandedIndex] = useState<number | null>(0);
+  const [expandedIndex, setExpandedIndex] = useState<number | null>(null);
+  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+
+  const handleMouseEnter = (idx: number) => {
+    if (typeof window !== "undefined" && window.innerWidth >= 1024) {
+      setHoveredIndex(idx);
+    }
+  };
+
+  const handleMouseLeave = () => {
+    if (typeof window !== "undefined" && window.innerWidth >= 1024) {
+      setHoveredIndex(null);
+    }
+  };
 
   const toggleItem = (idx: number) => {
     setExpandedIndex(expandedIndex === idx ? null : idx);
@@ -33,7 +46,7 @@ const Timeline = () => {
 
           <div className="space-y-12 md:space-y-16">
             {timeline.items.map((item: any, idx: number) => {
-              const isExpanded = expandedIndex === idx;
+              const isExpanded = expandedIndex === idx || hoveredIndex === idx;
               
               return (
                 <div key={idx} className="relative">
@@ -43,6 +56,8 @@ const Timeline = () => {
                   <div 
                     className="flex flex-col cursor-pointer group"
                     onClick={() => toggleItem(idx)}
+                    onMouseEnter={() => handleMouseEnter(idx)}
+                    onMouseLeave={handleMouseLeave}
                   >
                     <div className="flex items-center justify-between gap-4 mb-1 md:mb-2 text-[#00A1E4]">
                       <span className="text-base md:text-lg font-bold">

@@ -31,7 +31,7 @@ const BranchGrid = ({
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedEmirate, setSelectedEmirate] = useState("All");
   const [currentPage, setCurrentPage] = useState(1);
-  const itemsPerPage = 6;
+  const itemsPerPage = 10;
 
   const filteredBranches = useMemo(() => {
     setCurrentPage(1); // Reset page on filter change

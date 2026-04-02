@@ -7,6 +7,8 @@ import autoTable from "jspdf-autotable";
 import { postData } from "../../lib/api";
 import { toast } from "sonner";
 
+const COMPANY_LOGO_URL = "/logo/logowhite.png";
+
 interface BmiReportModalProps {
   isOpen: boolean;
   onClose: () => void;
@@ -26,7 +28,7 @@ const BmiReportModal = ({ isOpen, onClose, bmiData }: BmiReportModalProps) => {
 
   if (!isOpen) return null;
 
-  const generatePDF = () => {
+  const generatePDF = async () => {
     const doc = new jsPDF();
     const primaryColor = "#0A2540";
     const accentColor = "#208ee3";
@@ -39,6 +41,22 @@ const BmiReportModal = ({ isOpen, onClose, bmiData }: BmiReportModalProps) => {
     doc.setFontSize(24);
     doc.setFont("helvetica", "bold");
     doc.text("Pharma-C Health Report", 20, 25);
+
+    // Company Logo
+    const logoImg = new Image();
+    logoImg.src = COMPANY_LOGO_URL;
+    await new Promise((resolve) => {
+      logoImg.onload = resolve;
+      logoImg.onerror = resolve; // Continue even if logo fails
+    });
+
+    if (logoImg.complete && logoImg.naturalWidth > 0) {
+      try {
+        doc.addImage(logoImg, "PNG", 160, 18, 35, 12);
+      } catch (error) {
+        console.error("Failed to add logo to PDF:", error);
+      }
+    }
 
     doc.setFontSize(10);
     doc.setFont("helvetica", "normal");
@@ -97,18 +115,46 @@ const BmiReportModal = ({ isOpen, onClose, bmiData }: BmiReportModalProps) => {
     doc.text("Health Recommendations", 20, tipsY);
     doc.line(20, tipsY + 2, 200, tipsY + 2);
 
-    const recommendations = [
-      "Maintain a balanced diet rich in fruits, vegetables, and lean proteins.",
-      "Incorporate at least 30 minutes of physical activity into your daily routine.",
-      "Stay hydrated by drinking plenty of water throughout the day.",
-      "Ensure you get 7-9 hours of quality sleep each night.",
-      "Consult with a healthcare professional for a detailed health assessment."
-    ];
+    const bmiRecommendations: Record<string, string[]> = {
+      "Underweight": [
+        "Focus on nutrient-dense, calorie-rich foods to reach a healthy weight.",
+        "Eat smaller, more frequent meals throughout the day.",
+        "Include healthy fats like avocados, nuts, and olive oil in your diet.",
+        "Incorporate strength training to build muscle mass.",
+        "Consult a nutritionist to create a healthy weight-gain plan."
+      ],
+      "Normal Weight": [
+        "Maintain your current healthy eating habits with balanced meals.",
+        "Continue regular physical activity - aim for at least 45 minutes of moderate exercise per week.",
+        "Stay hydrated by drinking 8-10 glasses of water daily.",
+        "Get 7-9 hours of quality sleep each night.",
+        "Focus on stress management and mental well-being."
+      ],
+      "Overweight": [
+        "Focus on portion control and reducing intake of processed sugars.",
+        "Increase daily physical activity, including both cardio and strength training.",
+        "Choose whole grains and high-fiber foods to stay full longer.",
+        "Keep a food diary to track eating habits and identify patterns.",
+        "Consult a healthcare professional to set realistic weight management goals."
+      ],
+      "Obese": [
+        "Prioritize low-calorie, nutrient-dense foods like leafy greens and lean proteins.",
+        "Start with low-impact exercises like walking or swimming to protect joints.",
+        "Limit sugary drinks and high-calorie snacks significantly.",
+        "Seek support from a healthcare professional or a registered dietitian.",
+        "Monitor blood pressure and cholesterol levels regularly."
+      ]
+    };
+
+    const recommendations = bmiRecommendations[bmiData.category] || bmiRecommendations["Normal Weight"];
 
     doc.setFontSize(11);
     doc.setFont("helvetica", "normal");
     recommendations.forEach((tip, index) => {
-      doc.text(`• ${tip}`, 25, tipsY + 12 + (index * 8));
+      // Split long lines if necessary, though these seem fine
+      const splitTip = doc.splitTextToSize(tip, 170);
+      doc.text("•", 25, tipsY + 12 + (index * 10));
+      doc.text(splitTip, 30, tipsY + 12 + (index * 10));
     });
 
     // Footer
@@ -131,7 +177,7 @@ const BmiReportModal = ({ isOpen, onClose, bmiData }: BmiReportModalProps) => {
         email,
       });
 
-      generatePDF();
+      await generatePDF();
       setSubmitted(true);
       toast.success("Report downloaded and saved successfully!");
       

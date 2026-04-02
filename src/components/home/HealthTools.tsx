@@ -4,6 +4,7 @@ import data from "@/data/home.json";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
+import Link from "next/link";
 
 const HealthTools = () => {
   const { healthTools } = data;
@@ -57,12 +58,15 @@ const HealthTools = () => {
                 </p>
 
                 {/* Button */}
-                <button className="mt-3 inline-flex items-center gap-4 bg-[#12284C] text-white pl-6 pr-2 py-1.5 rounded-xl hover:bg-[#0d1e3a] transition-all group cursor-pointer shadow-md">
+                <Link 
+                  href={tool.href || "#"}
+                  className="mt-3 inline-flex items-center gap-4 bg-[#12284C] text-white pl-6 pr-2 py-1.5 rounded-xl hover:bg-[#0d1e3a] transition-all group cursor-pointer shadow-md"
+                >
                   <span className="text-sm font-semibold">{tool.cta}</span>
                   <div className="w-8 h-8 rounded-full bg-[#00A1E4] flex items-center justify-center group-hover:translate-x-1 transition-all">
                     <ArrowRight className="w-4 h-4 text-white" strokeWidth={2.5} />
                   </div>
-                </button>
+                </Link>
               </div>
             </motion.div>
           ))}

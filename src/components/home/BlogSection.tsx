@@ -36,7 +36,7 @@ const BlogSection = () => {
             <h2 className="text-3xl lg:text-4xl font-semibold text-[#0F172A]">
               Our Blogs
             </h2>
-            <p className="text-[#64748B] mt-2 max-w-md">
+            <p className="text-[#64748B] mt-2 max-w-md font-normal">
               As the UAE's fastest-growing pharmacy chain, we offer more than just medicines.
             </p>
           </div>

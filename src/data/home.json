@@ -122,14 +122,16 @@
       "id": "bmi",
       "title": "Check Your Body Mass Index",
       "description": "As the UAE's fastest-growing pharmacy chain, we offer more than just medicines.",
-      "cta": "Check BMI",
+      "cta": "Check Now",
+      "href": "/health-check/bmi-calculator",
       "image": "/home/bmi.png"
     },
     {
       "id": "period",
       "title": "Check Your Next period",
       "description": "As the UAE's fastest-growing pharmacy chain, we offer more than just medicines.",
-      "cta": "Check BMI",
+      "cta": "Check Now",
+      "href": "/health-check/period-tracker",
       "image": "/home/period.png"
     }
   ],

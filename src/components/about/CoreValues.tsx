@@ -7,7 +7,7 @@ const CoreValues = () => {
   const { coreValues } = aboutData;
 
   return (
-    <section className="bg-[#162544] py-16 md:py-24 px-4 md:px-12 overflow-hidden">
+    <section id="core-values" className="bg-[#162544] py-16 md:py-24 px-4 md:px-12 overflow-hidden">
       <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
         
         {/* Left Side: Title and Intro */}

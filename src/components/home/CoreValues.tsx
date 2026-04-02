@@ -3,6 +3,7 @@ import React from "react";
 import Image from "next/image";
 import { motion } from "framer-motion";
 import data from "@/data/home.json";
+import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
 const CoreValues = () => {
@@ -29,7 +30,6 @@ const CoreValues = () => {
               className="object-cover"
             />
           </motion.div>
-
           {/* Right Content */}
           <motion.div 
             initial={{ opacity: 0, x: 50 }}
@@ -46,12 +46,15 @@ const CoreValues = () => {
               {coreValues.description}
             </p>
 
-            <button className="inline-flex items-center gap-4 bg-[#12284C] text-white pl-8 pr-2 py-2 rounded-2xl hover:bg-[#0d1e3a] transition-all group cursor-pointer shadow-md">
+            <Link 
+              href={{ pathname: '/about', hash: 'core-values' }}
+              className="inline-flex items-center gap-4 bg-[#12284C] text-white pl-8 pr-2 py-2 rounded-2xl hover:bg-[#0d1e3a] transition-all group cursor-pointer shadow-md w-fit mx-auto lg:mx-0"
+            >
               <span className="text-base font-semibold">About us</span>
               <div className="w-10 h-10 rounded-full bg-[#00A1E4] flex items-center justify-center group-hover:translate-x-1 transition-all">
                 <ArrowRight className="w-5 h-5 text-white" strokeWidth={2.5} />
               </div>
-            </button>
+            </Link>
           </motion.div>
 
         </div>

@@ -137,7 +137,7 @@ export default function JobDetail({ params }: { params: Promise<{ slug: string }
                        <PhoneCall className="w-5 h-5 text-primary-blue" />
                      </div>
                      <div>
-                       <p className="text-sm font-bold text-primary-navy font-plus-jakarta">Fax</p>
+                       <p className="text-sm font-bold text-primary-navy font-plus-jakarta">LandLine</p>
                        <p className="text-sm text-text-secondary font-satoshi mt-1">{job.fax}</p>
                      </div>
                    </div>

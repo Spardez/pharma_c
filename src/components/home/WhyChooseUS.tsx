@@ -1,6 +1,7 @@
 import Image from "next/image";
 import homeData from "@/data/home.json";
 import { ArrowRight } from "lucide-react";
+import Link from "next/link";
 
 export default function WhyChooseUs() {
   const data = homeData.whyChooseUs;
@@ -37,12 +38,15 @@ export default function WhyChooseUs() {
                 {data.description}
               </p>
 
-              <button className="inline-flex items-center gap-4 bg-[#12284C] text-white pl-7 pr-2 py-2 rounded-2xl hover:bg-[#0d1e3a] transition-all group cursor-pointer shadow-lg">
+              <Link 
+                href={{ pathname: '/about', hash: 'why-choose-us' }}
+                className="inline-flex items-center gap-4 bg-[#12284C] text-white pl-7 pr-2 py-2 rounded-2xl hover:bg-[#0d1e3a] transition-all group cursor-pointer shadow-lg w-fit"
+              >
                 <span className="text-base font-semibold">{data.cta}</span>
                 <div className="w-10 h-10 rounded-full bg-[#00A1E4] flex items-center justify-center group-hover:translate-x-1 transition-all">
                   <ArrowRight className="w-5 h-5 text-white" strokeWidth={2.5} />
                 </div>
-              </button>
+              </Link>
             </div>
           </div>
         </div>

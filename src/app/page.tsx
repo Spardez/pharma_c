@@ -9,10 +9,12 @@ import About from "@/components/home/About";
 import CoreValues from "@/components/home/CoreValues";
 import WhyChooseUS from "@/components/home/WhyChooseUS";
 import Testimonials from "@/components/home/Testimonials";
+import StickyBranchButton from "@/components/home/StickyBranchButton";
 
 export default function Home() {
   return (
     <>
+      <StickyBranchButton />
       <Hero />
       <About />
       <Stats />
