@@ -4,7 +4,7 @@ import React from "react";
 import BlogHero from "@/components/blogs/BlogHero";
 import BlogGrid from "@/components/blogs/BlogGrid";
 import FAQSection from "@/components/contact/FAQSection";
-import CTASection from "@/components/home/CTASection";
+import CTASection from "@/components/common/CTASection";
 import blogsData from "@/data/blogs.json";
 
 export default function BlogsPage() {
@@ -26,6 +26,7 @@ export default function BlogsPage() {
         title={cta.title}
         description={cta.description}
         buttonText={cta.buttonText}
+        buttonLink="/contact"
       />
     </main>
   );

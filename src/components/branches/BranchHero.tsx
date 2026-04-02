@@ -6,7 +6,7 @@ import { motion } from "framer-motion";
 
 const BranchHero = () => {
   return (
-    <section className="relative h-[65vh] md:h-[90vh] w-full flex flex-col justify-end text-left px-6 overflow-hidden pb-12 md:pb-24">
+    <section className="relative h-[65vh] md:h-[80vh] w-full flex flex-col justify-end text-left px-6 overflow-hidden pb-12 md:pb-24">
       {/* Background Image with Overlay */}
       <div className="absolute inset-0 z-0">
         <Image

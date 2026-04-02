@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { ChevronDown, Menu, X, ArrowRight } from "lucide-react";
 import data from "@/data/home.json";
 import Image from "next/image";
@@ -9,6 +10,7 @@ import Image from "next/image";
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
+  const pathname = usePathname();
   const { header } = data;
 
   const toggleDropdown = (label: string) => {
@@ -29,7 +31,7 @@ const Navbar = () => {
 
   return (
     <div className="fixed top-4 md:top-6 left-0 w-full z-50 px-4 md:px-6 lg:px-8 pointer-events-none">
-      <header className="max-w-7xl mx-auto bg-white/90 md:bg-white/90 backdrop-blur-md rounded-2xl md:rounded-xl shadow-2xl shadow-black/5 pointer-events-auto border border-gray-100/50">
+      <header className="max-w-7xl mx-auto bg-white/50 backdrop-blur-md rounded-2xl shadow-2xl shadow-black/5 pointer-events-auto border border-white/20">
         <div className="px-4 md:px-6 sm:px-8">
           <div className="flex justify-between items-center h-16 md:h-18">
             {/* Logo */}
@@ -44,7 +46,11 @@ const Navbar = () => {
               {header.nav.map((item: any, index: number) => (
                 <div key={index} className="relative group">
                   {item.dropdown ? (
-                    <div className="flex items-center text-[13px] font-semibold text-primary-navy hover:text-primary-blue transition-colors py-8 cursor-pointer">
+                    <div className={`flex items-center text-normal transition-colors py-8 cursor-pointer ${
+                      item.dropdown?.some((sub: any) => sub.href === pathname) 
+                        ? "font-bold text-primary-navy" 
+                        : "font-normal text-primary-navy hover:text-black"
+                    }`}>
                       {item.label}
                       <ChevronDown className="ml-1 w-3.5 h-3.5 opacity-50 transition-transform group-hover:rotate-180" />
                       {/* Dropdown Menu */}
@@ -54,7 +60,11 @@ const Navbar = () => {
                             <Link
                               key={subIndex}
                               href={subItem.href}
-                              className="block px-4 py-3 text-[13px] font-semibold text-text-secondary hover:bg-primary-blue/5 hover:text-primary-blue rounded-xl transition-colors"
+                              className={`block px-4 py-3 text-[13px] transition-colors rounded-xl ${
+                                pathname === subItem.href 
+                                  ? "font-bold text-primary-navy bg-primary-blue/5" 
+                                  : "font-normal text-text-secondary hover:bg-primary-blue/5 hover:text-black"
+                              }`}
                             >
                               {subItem.label}
                             </Link>
@@ -65,7 +75,9 @@ const Navbar = () => {
                   ) : (
                     <Link
                       href={item.href}
-                      className="text-[13px] font-semibold text-primary-navy hover:text-primary-blue transition-colors py-2"
+                      className={`text-normal transition-colors py-2 ${
+                        pathname === item.href ? "font-bold text-primary-navy" : "font-normal text-primary-navy hover:text-black"
+                      }`}
                     >
                       {item.label}
                     </Link>
@@ -76,9 +88,9 @@ const Navbar = () => {
  
             {/* CTA Button */}
             <div className="hidden lg:block">
-              <Link href="/branches" className="bg-primary-navy text-white px-5 py-2.5 rounded-xl text-[12px] font-bold hover:bg-primary-blue transition-all flex items-center gap-2 shadow-lg shadow-primary-navy/20 active:scale-95 group">
+              <Link href="/branches" className="bg-primary-navy text-white px-6 py-2.5 rounded-xl text-base font-bold hover:bg-primary-blue transition-all flex items-center gap-2 shadow-lg shadow-primary-navy/20 active:scale-95 group">
                 {header.cta}
-                <div className="w-5 h-5 rounded-full bg-primary-blue flex items-center justify-center group-hover:bg-white group-hover:text-primary-blue transition-colors">
+                <div className="w-5 h-5 rounded-full bg-primary-blue flex items-center justify-center group-hover:bg-white group-hover:text-black transition-colors">
                   <ArrowRight className="w-3 h-3" strokeWidth={3} />
                 </div>
               </Link>
@@ -105,7 +117,11 @@ const Navbar = () => {
                   <div className="space-y-1">
                     <button 
                       onClick={() => toggleDropdown(item.label)}
-                      className="flex items-center justify-between w-full text-[18px] font-bold text-primary-navy hover:text-primary-blue transition-colors group"
+                      className={`flex items-center justify-between w-full text-[18px] transition-colors group ${
+                        (item.dropdown?.some((sub: any) => sub.href === pathname) || activeDropdown === item.label)
+                          ? "font-bold text-primary-navy" 
+                          : "font-normal text-primary-navy hover:text-black"
+                      }`}
                     >
                       <span>{item.label}</span>
                       <ChevronDown className={`w-5 h-5 opacity-40 transition-transform ${activeDropdown === item.label ? 'rotate-180 opacity-100 text-primary-blue' : ''}`} />
@@ -116,7 +132,9 @@ const Navbar = () => {
                           <Link
                             key={subIndex}
                             href={subItem.href}
-                          className="block text-[16px] font-semibold text-text-secondary hover:text-primary-blue"
+                            className={`block text-[16px] transition-colors ${
+                              pathname === subItem.href ? "font-bold text-primary-navy" : "font-normal text-text-secondary hover:text-black"
+                            }`}
                             onClick={() => setIsOpen(false)}
                           >
                             {subItem.label}
@@ -128,7 +146,9 @@ const Navbar = () => {
                 ) : (
                   <Link
                     href={item.href}
-                    className="block text-[18px] font-bold text-primary-navy hover:text-primary-blue transition-colors"
+                    className={`block text-[18px] transition-colors ${
+                      pathname === item.href ? "font-bold text-primary-navy" : "font-normal text-primary-navy hover:text-black"
+                    }`}
                     onClick={() => setIsOpen(false)}
                   >
                     {item.label}

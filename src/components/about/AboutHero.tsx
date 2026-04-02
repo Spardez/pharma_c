@@ -7,21 +7,18 @@ const AboutHero = () => {
   const { hero } = aboutData;
 
   return (
-    <section className="relative h-[65vh] md:h-[90vh] flex flex-col justify-end overflow-hidden pb-12 md:pb-24">
+    <section className="relative h-[65vh] md:h-[80vh] flex flex-col justify-end overflow-hidden pb-12 md:pb-24">
       {/* Background Image with Overlay */}
-      <motion.div 
-        initial={{ scale: 1.1 }}
-        animate={{ scale: 1 }}
-        transition={{ duration: 1.5, ease: "easeOut" }}
+      <div 
         className="absolute inset-0 z-0"
         style={{
-          backgroundImage: `url('${hero.image}')`,
-          backgroundSize: "cover",
-          backgroundPosition: "center",
+          backgroundImage: `url('${hero.backgroundImage}')`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'top',
         }}
       >
         <div className="absolute inset-0 bg-black/60 md:bg-black/50" />
-      </motion.div>
+      </div>
  
       {/* Content */}
       <div className="relative z-10 max-w-7xl mx-auto px-6 w-full">

@@ -4,7 +4,7 @@ import React, { useEffect, useState } from "react";
 import BranchHero from "@/components/branches/BranchHero";
 import BranchGrid from "@/components/branches/BranchGrid";
 import BranchMapSection from "@/components/branches/BranchMapSection";
-import BranchCTA from "@/components/branches/BranchCTA";
+import CTASection from "@/components/common/CTASection";
 import { getData } from "@/lib/api";
 import { Loader2 } from "lucide-react";
 
@@ -19,9 +19,6 @@ const BranchesPage = () => {
         const response = await getData("/branch/weblist");
         if (response.status) {
           setBranches(response.data);
-          if (response.data.length > 0) {
-            setSelectedBranchId(response.data[0].id);
-          }
         }
       } catch (error) {
         console.error("Failed to fetch branches:", error);
@@ -73,7 +70,12 @@ const BranchesPage = () => {
       />
 
       {/* 4. CTA Section */}
-      <BranchCTA />
+      <CTASection 
+        title="Ready for a Healthier Tomorrow?"
+        description="Join thousands of satisfied customers who trust Pharm-C Pharmacy for their healthcare needs."
+        buttonText="Contact Us"
+        buttonLink="/contact"
+      />
     </main>
   );
 };

@@ -6,6 +6,8 @@ import contactData from "@/data/contact.json";
 import { postData } from "@/lib/api";
 import { toast } from "sonner";
 import { motion } from "framer-motion";
+import { PhoneInput } from 'react-international-phone';
+import 'react-international-phone/style.css';
 
 const ContactForm = () => {
   const { contactInfo, form } = contactData;
@@ -142,12 +144,15 @@ const ContactForm = () => {
                   <label className="text-xs md:text-sm font-semibold text-primary-navy font-plus-jakarta">
                     {form.fields.phone}
                   </label>
-                  <input 
-                    type="tel" 
+                  <PhoneInput 
+                    defaultCountry="ae"
                     value={formData.phone}
-                    onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-                    className="w-full px-4 md:px-5 py-3 md:py-4 bg-gray-50 rounded-xl border border-transparent focus:border-primary-blue focus:bg-white outline-none transition text-sm md:text-base"
-                    placeholder={form.fields.phone}
+                    onChange={(phone) => setFormData({ ...formData, phone })}
+                    className="w-full"
+                    inputClassName="!w-full !px-4 md:!px-5 !py-3 md:!py-4 !bg-gray-50 !rounded-r-xl !border-transparent focus:!border-primary-blue focus:!bg-white !outline-none !transition !text-sm md:!text-base !font-satoshi !h-auto"
+                    countrySelectorStyleProps={{
+                      buttonClassName: "!bg-gray-50 !rounded-l-xl !border-transparent !h-full !px-3 hover:!bg-gray-100",
+                    }}
                   />
                 </div>
               </div>

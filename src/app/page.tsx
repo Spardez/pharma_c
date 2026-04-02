@@ -4,7 +4,7 @@ import BranchLocations from "@/components/home/BranchLocations";
 import HealthTools from "@/components/home/HealthTools";
 import CommunityCommitment from "@/components/home/CommunityCommitment";
 import BlogSection from "@/components/home/BlogSection";
-import CTASection from "@/components/home/CTASection";
+import CTASection from "@/components/common/CTASection";
 import About from "@/components/home/About";
 import CoreValues from "@/components/home/CoreValues";
 import WhyChooseUS from "@/components/home/WhyChooseUS";
@@ -25,7 +25,12 @@ export default function Home() {
       <WhyChooseUS/>
       <BlogSection />
       <Testimonials />
-      <CTASection />
+      <CTASection 
+        title="Ready for a Healthier Tomorrow?"
+        description="Join thousands of satisfied customers who trust Pharm-C Pharmacy for their healthcare needs."
+        buttonText="Find Branch"
+        buttonLink="/branches"
+      />
     </>
   );
 }

@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import Image from "next/image";
 import blogsData from "@/data/blogs.json";
 import { motion } from "framer-motion";
 
@@ -9,17 +8,16 @@ const BlogHero = () => {
   const { hero } = blogsData;
 
   return (
-    <section className="relative h-[60vh] md:h-[90vh] min-h-[500px] w-full overflow-hidden">
+    <section className="relative h-[60vh] md:h-[80vh] min-h-[500px] w-full overflow-hidden">
       {/* Background image */}
-      <div className="absolute inset-0">
-        <Image
-          src={hero.backgroundImage}
-          alt="Blog Hero"
-          fill
-          className="object-cover object-center"
-          priority
-        />
-      </div>
+      <div 
+        className="absolute inset-0 z-0"
+        style={{
+          backgroundImage: `url('${hero.backgroundImage}')`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'top',
+        }}
+      />
 
       {/* Dark gradient overlay */}
       <div

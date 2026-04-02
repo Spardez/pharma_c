@@ -4,7 +4,7 @@ import React from "react";
 import BmiHero from "@/components/health-check/BmiHero";
 import BmiCalculator from "@/components/health-check/BmiCalculator";
 import BmiInfo from "@/components/health-check/BmiInfo";
-import BmiCta from "@/components/health-check/BmiCta";
+import CTASection from "@/components/common/CTASection";
 
 const BmiCalculatorPage = () => {
   return (
@@ -19,11 +19,11 @@ const BmiCalculatorPage = () => {
       
       <BmiInfo />
       
-      <BmiCta 
+      <CTASection 
         title="Ready for a Healthier Tomorrow?"
-        subtext="Join thousands of satisfied customers who trust Medon Pharmacy for their healthcare needs."
+        description="Join thousands of satisfied customers who trust Madon Pharmacy for their healthcare needs."
         buttonText="Find Branch"
-        buttonHref="/contact"
+        buttonLink="/branches"
       />
     </main>
   );

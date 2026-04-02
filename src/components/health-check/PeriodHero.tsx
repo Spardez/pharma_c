@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import React from "react";
 
 interface PeriodHeroProps {
   title: string;
@@ -10,16 +10,16 @@ interface PeriodHeroProps {
 
 const PeriodHero = ({ title, description, backgroundImage }: PeriodHeroProps) => {
   return (
-    <section className="relative h-[65vh] md:h-[90vh] flex flex-col justify-end overflow-hidden pb-12 md:pb-24">
+    <section className="relative h-[65vh] md:h-[80vh] flex flex-col justify-end overflow-hidden pb-12 md:pb-24">
       {/* Background Image with Overlay */}
-      <div className="absolute inset-0 z-0">
-        <Image
-          src={backgroundImage || "/images/period-hero-bg.jpg"} 
-          alt="Period Tracker"
-          fill
-          className="object-cover"
-          priority
-        />
+      <div 
+        className="absolute inset-0 z-0"
+        style={{
+          backgroundImage: `url('${backgroundImage || "/images/period-hero-bg.jpg"}')`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'top',
+        }}
+      >
         <div className="absolute inset-0 bg-gradient-to-b from-[#0a1e3d]/80 via-[#0a1e3d]/60 to-[#0a1e3d]/80" />
       </div>
 

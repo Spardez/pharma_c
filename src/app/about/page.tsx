@@ -2,7 +2,7 @@ import AboutHero from "@/components/about/AboutHero";
 import OurStory from "@/components/about/OurStory";
 import CoreValues from "@/components/about/CoreValues";
 import MissionVision from "@/components/about/MissionVision";
-import CTASection from "@/components/home/CTASection";
+import CTASection from "@/components/common/CTASection";
 import Timeline from "@/components/about/Timeline";
 import FounderBio from "@/components/about/FounderBio";
 import WhyChoosePharmC from "@/components/about/WhyChoosePharmC";
@@ -22,7 +22,12 @@ export default function AboutPage() {
       <WhyChoosePharmC/>
       <TeamSection/>
       <FAQSection page="about" />
-      <CTASection />
+      <CTASection 
+        title="Ready for a Healthier Tomorrow?"
+        description="Join thousands of satisfied customers who trust Pharm-C Pharmacy for their healthcare needs."
+        buttonText="Find Branch"
+        buttonLink="/branches"
+      />
     </>
   );
 }

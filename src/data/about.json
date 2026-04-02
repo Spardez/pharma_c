@@ -2,7 +2,7 @@
   "hero": {
     "title": "Welcome to Pharma C",
     "description": "We are currently building a new digital experience to better serve our community across the UAE and the GCC",
-    "image": "/about/abouthero.png"
+    "backgroundImage": "/about/abouthero.png"
   },
   "story": {
     "title": "More Than a Pharmacy. A Promise of Care.",

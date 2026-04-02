@@ -8,7 +8,7 @@ const ServiceHero = () => {
   const { hero } = servicesData;
 
   return (
-    <section className="relative h-[65vh] md:h-[90vh] flex flex-col justify-end overflow-hidden pb-12 md:pb-24">
+    <section className="relative h-[65vh] md:h-[80vh] flex flex-col justify-end overflow-hidden pb-12 md:pb-24">
       {/* Background Image with Overlay */}
       <div 
         className="absolute inset-0 z-0"

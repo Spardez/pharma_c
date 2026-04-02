@@ -4,7 +4,7 @@ import React from "react";
 import CareerHero from "@/components/career/CareerHero";
 import JobGrid from "@/components/career/JobGrid";
 import FAQSection from "@/components/contact/FAQSection";
-import CTASection from "@/components/home/CTASection";
+import CTASection from "@/components/common/CTASection";
 import careerData from "@/data/career.json";
 
 export default function CareerPage() {
@@ -19,7 +19,7 @@ export default function CareerPage() {
         title={footerCTA.title}
         description={footerCTA.description}
         buttonText={footerCTA.button}
-        bgColor="bg-primary-blue"
+        buttonLink="/contact"
       />
     </>
   );

@@ -17,12 +17,12 @@ interface Branch {
   mapUrl: string;
 }
 
-const BranchMapSection = ({ 
-  branches, 
-  selectedBranchId, 
-  onBranchSelect 
-}: { 
-  branches: Branch[]; 
+const BranchMapSection = ({
+  branches,
+  selectedBranchId,
+  onBranchSelect
+}: {
+  branches: Branch[];
   selectedBranchId: string | null;
   onBranchSelect: (id: string) => void;
 }) => {
@@ -45,7 +45,9 @@ const BranchMapSection = ({
     );
   });
 
-  const selectedBranch = filteredBranches.find((b) => b.id === selectedBranchId) || filteredBranches[0];
+  const selectedBranch = filteredBranches.find((b) => b.id === selectedBranchId);
+
+  const DEFAULT_MAP_URL = "https://www.google.com/maps/d/embed?mid=1w-4XHH9HKeu22uG-JKd-nQxchU1Cq80";
 
   return (
     <section className="py-20 bg-white overflow-hidden">
@@ -67,10 +69,10 @@ const BranchMapSection = ({
             {/* Search Top */}
             <div className="block p-6 border-b border-gray-200 bg-white">
               <div className="relative">
-                 <div className="flex items-center gap-2 mb-3">
-                    <MapPin className="w-4 h-4 text-primary-blue" />
-                    <span className="text-[13px] font-semibold text-[#12284C]">Find a location near you</span>
-                 </div>
+                <div className="flex items-center gap-2 mb-3">
+                  <MapPin className="w-4 h-4 text-primary-blue" />
+                  <span className="text-[13px] font-semibold text-[#12284C]">Find a location near you</span>
+                </div>
                 <div className="relative">
                   <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
                   <input
@@ -88,7 +90,7 @@ const BranchMapSection = ({
             <div className="flex-1 overflow-y-auto p-4 custom-scrollbar space-y-2 bg-[#f8fafc]">
               {filteredBranches.length > 0 ? (
                 filteredBranches.map((branch) => (
-                <div key={branch.id} className="scale-[0.98] lg:scale-95 origin-top transition-transform active:scale-[0.93]">
+                  <div key={branch.id} className="scale-[0.98] lg:scale-95 origin-top transition-transform active:scale-[0.93]">
                     <BranchCard
                       branch={branch}
                       isActive={selectedBranchId === branch.id}
@@ -107,33 +109,32 @@ const BranchMapSection = ({
 
           {/* Right: Map Area (2/3) */}
           <div ref={mapRef} className="w-full lg:w-2/3 relative h-[350px] sm:h-[450px] lg:h-full bg-gray-100">
-            {selectedBranch && (
-              <iframe
-                src={selectedBranch.mapIframe}
-                width="100%"
-                height="100%"
-                style={{ border: 0 }}
-                allowFullScreen={false}
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-                title={selectedBranch.Name}
-                className="w-full h-full"
-              ></iframe>
-            )}
+            <iframe
+              src={selectedBranch ? selectedBranch.mapIframe : DEFAULT_MAP_URL}
+              width="100%"
+              height="100%"
+              style={{ border: 0 }}
+              allowFullScreen={false}
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              title={selectedBranch?.Name || "All Pharma-C Branches"}
+              className="w-full h-full"
+            ></iframe>
 
-            {/* Overlay button to open full map */}
-          {selectedBranch && (
             <div className="absolute bottom-6 right-6 flex flex-col gap-2">
-               <a 
-                 href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(selectedBranch.Name + " " + selectedBranch.address)}`}
-                 target="_blank"
-                 rel="noopener noreferrer"
-                 className="bg-white p-3 rounded-xl shadow-lg border border-gray-100 text-[#12284C] hover:bg-gray-50 transition-colors"
-               >
-                  <Maximize2 className="w-5 h-5" />
-               </a>
+              <a
+                href={selectedBranch 
+                  ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(selectedBranch.Name + " " + selectedBranch.address)}`
+                  : "https://www.google.com/maps/d/u/0/viewer?mid=1w-4XHH9HKeu22uG-JKd-nQxchU1Cq80"
+                }
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bg-white p-3 rounded-xl shadow-lg border border-gray-100 text-[#12284C] hover:bg-gray-50 transition-colors"
+                title={selectedBranch ? "Open in Google Maps" : "Show all in Google Maps"}
+              >
+                <Maximize2 className="w-5 h-5" />
+              </a>
             </div>
-            )}
           </div>
         </div>
       </div>
