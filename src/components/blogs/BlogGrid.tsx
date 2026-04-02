@@ -87,10 +87,11 @@ const BlogGrid = () => {
                 variants={itemVariants}
                 whileHover={{ y: -5 }}
                 transition={{ duration: 0.3 }}
+                className="h-full"   
               >
                 <Link
                   href={`/blogs/${blog.slug}`}
-                  className="group  overflow-hidden transition-all duration-300 block cursor-pointer"
+                  className="group flex flex-col h-full overflow-hidden transition-all duration-300 cursor-pointer"
                 >
                   {/* Image */}
                   <div className="relative h-64 overflow-hidden rounded-xl mb-6 shadow-sm">
@@ -103,7 +104,7 @@ const BlogGrid = () => {
                   </div>
 
                   {/* Content */}
-                  <div className="space-y-4">
+                  <div className="flex flex-col flex-1 gap-4">
                     {/* Meta */}
                     <div className="flex justify-between items-center text-xs md:text-sm text-[#64748B] font-satoshi">
                       <div className="flex items-center gap-1.5 font-medium">
@@ -119,12 +120,12 @@ const BlogGrid = () => {
                     </div>
 
                     {/* Title */}
-                    <h3 className="text-lg md:text-xl font-bold text-[#0F172A] leading-tight group-hover:text-primary-blue transition-colors font-plus-jakarta">
+                    <h3 className="flex-1 text-lg md:text-xl font-bold text-[#0F172A] leading-tight group-hover:text-primary-blue transition-colors font-plus-jakarta">
                       {blog.title}
                     </h3>
 
                     {/* CTA */}
-                    <div className="flex items-center gap-2 text-sm font-bold text-primary-navy hover:text-primary-blue transition-all group/btn">
+                    <div className="mt-auto flex items-center gap-2 text-sm font-bold text-primary-navy hover:text-primary-blue transition-all group/btn">
                       Read Now
                       <div className="bg-primary-blue rounded-full p-1 ml-1">
                   <ArrowRight className="w-3 h-3 text-white group-hover:translate-x-0.5 transition-transform" />

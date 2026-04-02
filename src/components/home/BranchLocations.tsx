@@ -4,6 +4,7 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import data from "@/data/home.json";
 import { ArrowRight } from "lucide-react";
+import Link from "next/link";
 
 const BranchLocations = () => {
   const { branchLocations } = data;
@@ -27,12 +28,12 @@ const BranchLocations = () => {
               {branchLocations.subtext}
             </p>
             <div className="pt-4">
-              <button className="inline-flex items-center gap-5 bg-[#12284C] text-white pl-8 pr-2.5 py-2.5 rounded-2xl hover:bg-[#0d1e3a] transition-all group cursor-pointer shadow-lg outline-none border-none">
+              <Link href={"/branches"} className="inline-flex items-center gap-5 bg-[#12284C] text-white pl-8 pr-2.5 py-2.5 rounded-2xl hover:bg-[#0d1e3a] transition-all group cursor-pointer shadow-lg outline-none border-none">
                 <span className="text-base font-bold font-plus-jakarta">{branchLocations.cta}</span>
                 <div className="w-11 h-11 rounded-full bg-[#00A1E4] flex items-center justify-center group-hover:translate-x-1 transition-all">
                   <ArrowRight className="w-5 h-5 text-white" strokeWidth={2.5} />
                 </div>
-              </button>
+              </Link >
             </div>
           </motion.div>
 

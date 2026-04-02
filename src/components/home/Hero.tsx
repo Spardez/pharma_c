@@ -17,7 +17,7 @@ const Hero = () => {
   useEffect(() => {
     const timer = setInterval(() => {
       setCurrentSlide((prev) => (prev + 1) % heroSlides.length);
-    }, 5000);
+    }, 6000);
     return () => clearInterval(timer);
   }, [heroSlides.length]);
 
@@ -26,24 +26,20 @@ const Hero = () => {
 
       {/* Background image */}
       <div className="absolute inset-0">
-        <AnimatePresence mode="wait">
-          <motion.div
-            key={currentSlide}
-            initial={{ opacity: 0, scale: 1.1 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 1.2, ease: "easeOut" }}
-            className="absolute inset-0"
-          >
-            <Image
-              src={slide.image}
-              alt="Hero"
-              fill
-              className="object-cover object-center"
-              priority
-            />
-          </motion.div>
-        </AnimatePresence>
+        <motion.div
+          key={currentSlide}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 1.2, ease: "easeOut" }}
+          className="absolute inset-0"
+          style={{
+            backgroundImage: `url('${slide.image}')`,
+            backgroundSize: "cover",
+            backgroundPosition: "top",
+            backgroundRepeat: "no-repeat",
+          }}
+        />
       </div>
 
       {/* Dark gradient overlay */}
@@ -72,7 +68,7 @@ const Hero = () => {
         >
 
           {/* LEFT — Badge + Title */}
-          <div className="max-w-[500px] w-full">
+          <div className="max-w-[500px] w-full self-end">
             <motion.span
               variants={{
                 initial: { opacity: 0, y: 20 },
@@ -97,7 +93,7 @@ const Hero = () => {
           </div>
 
           {/* RIGHT — Controls */}
-          <div className="flex flex-col items-center md:items-end gap-6 md:gap-4 w-full">
+          <div className="flex flex-col items-start gap-5 w-full self-end max-w-sm ml-auto">
 
             {/* View our Branches pill */}
             <motion.div
@@ -106,10 +102,11 @@ const Hero = () => {
                 animate: { opacity: 1, x: 0 }
               }}
               transition={{ duration: 0.5, delay: 0.3 }}
+              className="md:self-end"
             >
               <Link
                 href="/contact"
-                className="flex items-center gap-3 bg-white/90 backdrop-blur-xl border-none rounded-[14px] pl-2 pr-5 py-2 cursor-pointer transition-all duration-300 hover:scale-[1.04] hover:bg-white shadow-[0_6px_28px_rgba(0,0,0,0.12)]"
+                className="flex items-center gap-3 bg-white border-none rounded-[14px] pl-2 pr-5 py-2 cursor-pointer transition-all duration-300 hover:scale-[1.04] shadow-[0_6px_28px_rgba(0,0,0,0.12)]"
               >
                 <div className="w-9 h-9 rounded-[9px] bg-[#1a6bbf] flex items-center justify-center text-white flex-shrink-0">
                   <MapPinned className="w-4 h-4" />
@@ -118,14 +115,14 @@ const Hero = () => {
               </Link>
             </motion.div>
 
-            {/* Description */}
+            {/* Description — large white text, left-aligned */}
             <motion.p
               variants={{
                 initial: { opacity: 0, y: 20 },
                 animate: { opacity: 1, y: 0 }
               }}
               transition={{ duration: 0.6, delay: 0.4 }}
-              className="text-white font-satoshi font-medium text-[18px] leading-[24px] md:text-[20px] md:leading-[28px] lg:text-[24px] lg:leading-[30px] max-w-[320px] m-0"
+              className="text-white font-satoshi font-medium text-[18px] leading-[18px] md:text-[18px] md:leading-[22px] lg:text-[23px] lg:leading-[28px] m-0 text-left"
             >
               {slide.description}
             </motion.p>
@@ -138,33 +135,33 @@ const Hero = () => {
               }}
               transition={{ duration: 0.6, delay: 0.5 }}
               onClick={() => setCurrentSlide(nextIndex)}
-              className="rounded-xl w-full max-w-[320px] md:w-[300px] overflow-hidden cursor-pointer group flex h-24 md:h-[100px] border border-white/25 transition-all duration-300 hover:scale-[1.02] hover:border-white/50"
+              className="rounded-2xl w-full overflow-hidden cursor-pointer group flex h-[110px] border border-white/30 transition-all duration-300 hover:scale-[1.02] hover:border-white/50"
               style={{
-                background: "rgba(255,255,255,0.13)",
-                backdropFilter: "blur(18px)",
-                WebkitBackdropFilter: "blur(18px)",
-                boxShadow: "0 8px 32px rgba(0,0,0,0.15)",
+                background: "rgba(255,255,255,0.18)",
+                backdropFilter: "blur(20px)",
+                WebkitBackdropFilter: "blur(20px)",
+                boxShadow: "0 8px 32px rgba(0,0,0,0.12)",
               }}
             >
               {/* LEFT side — icon + text */}
-              <div className="flex flex-col justify-between p-3 md:p-4 flex-1 text-left">
-                <div className="w-8 h-8 rounded-[8px] bg-[#1a6bbf]/35 flex items-center justify-center flex-shrink-0">
-                  <svg width="17" height="17" viewBox="0 0 24 24" fill="white">
-                    <path d="M12 2L2 7v1h20v-1L12 2zm0 8c-1.1 0-2 .9-2 2v7c0 1.1.9 2 2 2s2-.9 2-2v-7c0-1.1-.9-2-2-2zm-6 2c-1.1 0-2 .9-2 2v5c0 1.1.9 2 2 2s2-.9 2-2v-5c0-1.1-.9-2-2-2zm12 0c-1.1 0-2 .9-2 2v5c0 1.1.9 2 2 2s2-.9 2-2v-5c0-1.1-.9-2-2-2z" />
+              <div className="flex flex-col justify-between p-4 flex-1 text-left">
+                <div className="w-8 h-8 flex items-center justify-center flex-shrink-0">
+                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2v20M8 6c0 0 2-2 4-2s4 2 4 2M7 9l2 2M17 9l-2 2M6 13c1.5 1 3 1.5 6 1.5s4.5-.5 6-1.5" stroke="white" strokeWidth="1.5" strokeLinecap="round"/>
                   </svg>
                 </div>
                 <div>
-                  <p className="font-satoshi font-bold text-[14px] leading-[20px] md:text-[16px] md:leading-[24px] lg:text-[18px] lg:leading-[26px] text-white mb-0.5">
+                  <p className="font-satoshi font-bold text-[14px] leading-[20px] md:text-[18px] text-white mb-0.5">
                     {slide.subCard.title}
                   </p>
-                  <span className="font-satoshi font-bold text-[18px] leading-[26px] text-[#12284C] md:text-[16px] md:leading-[24px] sm:text-[14px] sm:leading-[22px]">
+                  <span className="font-satoshi font-bold text-[16px] leading-[22px] md:text-[17px] text-[#0f2a5e]">
                     {slide.subCard.linkText}
                   </span>
                 </div>
               </div>
 
               {/* RIGHT side — next slide image */}
-              <div className="relative w-[90px] md:w-[110px] flex-shrink-0 overflow-hidden rounded-r-[11px]">
+              <div className="relative w-[120px] flex-shrink-0 overflow-hidden rounded-r-[15px]">
                 <Image
                   src={nextSlide.image}
                   alt="Next slide"

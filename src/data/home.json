@@ -55,15 +55,39 @@
       }
     },
     {
-      "badge": "WE CARE BEYOND",
-      "title": "Personalized Care for Every Patient.",
-      "description": "Our pharmacists are here to provide expert guidance and support for your health journey.",
+      "badge": "THE TIME IS RIGHT TO",
+      "title": "Where Pharmacy Meets True Care.",
+      "description": "Experience personalized treatments & advanced healthcare solutions.",
       "image": "/banner2.png",
+      "thumbnail": "banner3.png",
+      "action": "Our Services",
+      "subCard": {
+        "title": "The care you deserve",
+        "linkText": "Who we are"
+      }
+    },
+    {
+      "badge": "THE TIME IS RIGHT TO",
+      "title": "Where Pharmacy Meets True Care.",
+      "description": "Experience personalized treatments & advanced healthcare solutions.",
+      "image": "/banner3.png",
       "thumbnail": "banner1.png",
       "action": "Our Services",
       "subCard": {
         "title": "The care you deserve",
-        "linkText": "Learn more"
+        "linkText": "Who we are"
+      }
+    },
+    {
+      "badge": "THE TIME IS RIGHT TO",
+      "title": "Where Pharmacy Meets True Care.",
+      "description": "Experience personalized treatments & advanced healthcare solutions.",
+      "image": "/banner4.png",
+      "thumbnail": "banner1.png",
+      "action": "Our Services",
+      "subCard": {
+        "title": "The care you deserve",
+        "linkText": "Who we are"
       }
     }
   ],

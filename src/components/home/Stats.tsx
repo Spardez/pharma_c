@@ -46,9 +46,9 @@ const iconMap: Record<IconKey, LucideIcon> = {
 
 // Placeholder images
 const pharmacyImg =
-  "https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=600&q=80";
+  "/home/stat1.png";
 const labImg =
-  "https://images.unsplash.com/photo-1559757175-5700dde675bc?w=600&q=80";
+  "/home/stat2.jpg";
 
 // ─── Sub-components ──────────────────────────────────────────────────────────
 

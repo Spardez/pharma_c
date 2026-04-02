@@ -94,14 +94,14 @@ const FAQSection: React.FC<FAQSectionProps> = ({ faqData, page: pageCategory = "
             <p className="text-black font-satoshi font-normal text-[18px] leading-[150%] text-black max-w-md mx-auto lg:mx-0">
               {data.description}
             </p>
-            <div className="pt-2 md:pt-4">
+            {/* <div className="pt-2 md:pt-4">
               <button className="inline-flex items-center gap-3 bg-primary-navy text-white px-8 py-4 rounded-xl font-bold font-plus-jakarta hover:bg-opacity-90 transition group shadow-lg">
                 {data.button}
                 <div className="w-6 h-6 bg-primary-blue rounded-full flex items-center justify-center transition-transform group-hover:translate-x-1">
                   <Send className="w-3 h-3 text-white" />
                 </div>
               </button>
-            </div>
+            </div> */}
           </motion.div>
   
           {/* Right Side: Accordion */}

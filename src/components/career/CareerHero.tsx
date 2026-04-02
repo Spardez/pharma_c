@@ -15,7 +15,7 @@ const CareerHero = () => {
         style={{
           backgroundImage: `url('${hero.backgroundImage}')`,
           backgroundSize: 'cover',
-          backgroundPosition: 'top',
+          backgroundPosition: 'center',
         }}
       >
         <div className="absolute inset-0 bg-black/60 md:bg-black/50 z-10" />
