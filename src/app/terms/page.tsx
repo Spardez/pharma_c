@@ -10,8 +10,8 @@ const TermsOfService = () => {
       {/* Official Header Section - Responsive Layout */}
       <section className="bg-primary-navy h-[40vh] sm:h-[40vh] px-6 sm:px-12 pb-8 sm:pb-12 flex items-end">
         <div className="max-w-7xl mx-auto w-full flex flex-col sm:flex-row items-start sm:items-end justify-between gap-6 sm:gap-8">
-          <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white tracking-tight max-w-5xl font-plus-jakarta">
-            Terms and <br className="sm:hidden" /> Conditions
+          <h1 className="text-4xl sm:text-5xl md:text-5xl  font-semibold text-white tracking-tight max-w-5xl font-plus-jakarta">
+            Terms and Conditions
           </h1>
           <div className="shrink-0">
             <Image
