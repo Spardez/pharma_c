@@ -159,9 +159,7 @@ const Stats = () => {
             Our Journey<br />in numbers
           </h2>
           <p className="text-white font-satoshi font-normal text-[14px] leading-[20px] md:text-[16px] md:leading-[24px] lg:text-[18px] lg:leading-[26px] max-w-[90%]">
-            Lorem ipsum dolor sit amet consectetur.
-            Et ut faucibus massa tristique nam pellen
-            Condimentum
+            From a single neighborhood pharmacy to a trusted health network across the Emirates. Our growth is fueled by a commitment to excellence and the well-being of the communities we serve.
           </p>
         </motion.div>
 
@@ -183,7 +181,7 @@ const Stats = () => {
         {/* Authentic medicines */}
         <StatCard
           icon="pill"
-          value="60+"
+          value="10k"
           label="Authentic medicines"
         />
 

@@ -11,7 +11,7 @@ const BmiCalculatorPage = () => {
     <main className="min-h-screen">
       <BmiHero
         title="Check Your Body Mass Index"
-        description="Lorem ipsum dolor sit amet consectetur. Et ut faucibus massa tristique nam pellentesque. Condi."
+        description="Understand your healthy weight range instantly. Use our simple tool for an immediate analysis based on your height and weight."
         backgroundImage="/banner1.png"
       />
       
@@ -21,7 +21,7 @@ const BmiCalculatorPage = () => {
       
       <CTASection 
         title="Ready for a Healthier Tomorrow?"
-        description="Join thousands of satisfied customers who trust Madon Pharmacy for their healthcare needs."
+        description="Join thousands of satisfied customers who trust Pharm C Pharmacy for their healthcare needs."
         buttonText="Find Branch"
         buttonLink="/branches"
       />

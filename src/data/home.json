@@ -191,7 +191,7 @@
   },
   "coreValues": {
     "title": "Our Core Values",
-    "description": "Lorem ipsum dolor sit amet consectetur. Et ut faucibus massa tristique nam pellentesque. Condi.Lorem ipsum dolor sit amet conse",
+    "description": "At Pharm C, our foundation is built on trust, integrity, and clinical excellence. We believe that every patient deserves high-quality healthcare delivered with transparency, respect, and a personal touch that larger chains often overlook.",
     "image": "/home/corevalues.jpg"
   },
   "whyChooseUs": {
@@ -251,9 +251,9 @@
     "logo": "/logo/logowhite.png",
     "description": "PharmC combines global pharmacy standards with neighborhood care –where certified pharmacists know you by name, not just your prescription.",
     "socials": [
-      "instagram",
-      "facebook"
-    ],
+  { "name": "instagram", "url": "https://www.instagram.com/pharmcpharmacy?igsh=MWl4a2lsNzQ0NG4xNA==" },
+  { "name": "linkedin", "url": "https://www.linkedin.com/company/pharmcae/" }
+],
     "links": [
       {
         "title": "Explore",

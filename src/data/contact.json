@@ -1,17 +1,16 @@
 {
   "hero": {
     "title": "Contact us",
-    "description": "Lorem ipsum dolor sit amet consectetur. Et ut faucibus massa tristique nam pellentesque. Condi",
+    "description": "Our dedicated pharmacists are ready to answer your questions and manage your healthcare needs. Connect with us for personalized support and reliable service.",
     "backgroundImage": "/contact/contacthero.png"
   },
   "contactInfo": {
     "title": "Contact us",
-    "description": "Lorem ipsum dolor sit amet consectetur. Et ut faucibus massa tristique nam pellentesque.",
+    "description": "Whether you have a question about your medication or just want to say hello, we look forward to hearing from you.",
     "phone": {
       "label": "Call us",
       "numbers": [
-        "+971 800722335",
-        "+971 800722335"
+        "+971 6 123 4567"
       ]
     },
     "website": {
@@ -20,7 +19,7 @@
     },
     "visit": {
       "label": "Visit Us",
-      "address": "123 Health Street, Wellness City, USA"
+      "address": "Sharjah, United Arab Emirates"
     }
   },
   "form": {
@@ -42,12 +41,12 @@
   },
   "faq": {
     "title": "Frequently Asked Questions",
-    "description": "Lorem ipsum dolor sit amet consectetur adipiscing elit. Suspendisse varius enim in eros elementum tristique.",
+    "description": "We believe in transparency and clear communication. Below, we have compiled answers to the most common inquiries regarding our services, timelines, and security protocols.",
     "button": "Submit"
   },
   "footerCTA": {
     "title": "Ready for a Healthier Tomorrow?",
-    "description": "Join thousands of satisfied customers who trust Medon Pharmacy for their healthcare needs.",
+    "description": "Join thousands of satisfied customers who trust Pharm C Pharmacy for their healthcare needs.",
     "button": "Find Branch"
   }
 }

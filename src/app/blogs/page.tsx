@@ -5,6 +5,7 @@ import BlogHero from "@/components/blogs/BlogHero";
 import BlogGrid from "@/components/blogs/BlogGrid";
 import FAQSection from "@/components/contact/FAQSection";
 import CTASection from "@/components/common/CTASection";
+import NewsletterSection from "@/components/blogs/NewsletterSection";
 import blogsData from "@/data/blogs.json";
 
 export default function BlogsPage() {
@@ -21,13 +22,16 @@ export default function BlogsPage() {
       {/* FAQ Section */}
       <FAQSection page="blog" />
 
+      {/* Newsletter Section */}
+      <NewsletterSection />
+
       {/* CTA Section */}
-      <CTASection 
+      {/* <CTASection 
         title={cta.title}
         description={cta.description}
         buttonText={cta.buttonText}
         buttonLink="/contact"
-      />
+      /> */}
     </main>
   );
 }

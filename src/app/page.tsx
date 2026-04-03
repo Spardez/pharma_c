@@ -14,7 +14,7 @@ import StickyBranchButton from "@/components/home/StickyBranchButton";
 export default function Home() {
   return (
     <>
-      <StickyBranchButton />
+      {/* <StickyBranchButton /> */}
       <Hero />
       <About />
       <Stats />

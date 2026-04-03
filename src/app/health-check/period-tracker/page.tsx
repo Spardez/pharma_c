@@ -10,7 +10,7 @@ const PeriodTrackerPage = () => {
     <main className="min-h-screen">
       <PeriodHero
         title="Check Your Next period"
-        description="Lorem ipsum dolor sit amet consectetur. Et ut faucibus massa tristique nam pellentesque. Condi."
+        description="Our easy-to-use tool helps you estimate your next cycle and fertile window, enabling you to plan with confidence."
         backgroundImage="/health/periodhero.png"
       />
       

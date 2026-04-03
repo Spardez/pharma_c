@@ -1,16 +1,16 @@
 {
   "hero": {
     "title": "Careers",
-    "description": "Lorem ipsum dolor sit amet consectetur. Et ut faucibus massa tristique nam pellentesque. Condi",
+    "description": "Build a rewarding career at the heart of community health. Join a team dedicated to providing expert care and making a meaningful difference in every life we touch.",
     "backgroundImage": "/career/careerhero.png"
   },
   "joinOurTeam": {
     "title": "Join our Team",
-    "description": "Lorem ipsum dolor sit amet consectetur. Et ut faucibus massa tristique nam pellentesque."
+    "description": "We are looking for passionate, driven individuals to help us redefine local healthcare. Explore our open roles and find your perfect fit today."
   },
   "footerCTA": {
     "title": "Ready for a Healthier Tomorrow?",
-    "description": "Join thousands of satisfied customers who trust Pharm Pharmacy for their healthcare needs.",
+    "description": "Join thousands of satisfied customers who trust Pharm C Pharmacy for their healthcare needs.",
     "button": "Find Branch"
   }
 }

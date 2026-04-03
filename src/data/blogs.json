@@ -1,17 +1,24 @@
 {
   "hero": {
     "title": "Blogs",
-    "description": "Lorem ipsum dolor sit amet consectetur. Et ut faucibus massa tristique nam pellentesque. Condi",
+    "description": "Welcome to our resource hub. Explore our collection of informative health and wellness articles to stay ahead.",
     "backgroundImage": "/home/corevalues.jpg"
   },
   "blogList": {
     "title": "Our Blogs",
-    "description": "Lorem ipsum dolor sit amet consectetur. Et ut faucibus massa tristique nam pellentesque."
+    "description": "Welcome to our resource hub. Explore our collection of informative health and wellness articles to stay ahead."
     
   },
   "cta": {
     "title": "Ready for a Healthier Tomorrow?",
-    "description": "Join thousands of satisfied customers who trust Medan Pharmacy for their healthcare needs.",
+    "description": "Join thousands of satisfied customers who trust Pharm C Pharmacy for their healthcare needs.",
     "buttonText": "Find Branch"
+  },
+  "newsletter": {
+    "title": "Subscribe to our Newsletter",
+    "description": "Stay updated with the latest health tips, healthcare news, and exclusive offers from Pharm C Pharmacy.",
+    "buttonText": "Subscribe",
+    "placeholder": "Enter your email address",
+    "newsletterImage": "/homebranch.png"
   }
 }

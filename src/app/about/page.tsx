@@ -9,6 +9,7 @@ import WhyChoosePharmC from "@/components/about/WhyChoosePharmC";
 import TeamSection from "@/components/about/TeamSection";
 
 import FAQSection from "@/components/contact/FAQSection";
+import NewsletterSection from "@/components/blogs/NewsletterSection";
 
 export default function AboutPage() {
   return (
@@ -22,12 +23,13 @@ export default function AboutPage() {
       <WhyChoosePharmC/>
       <TeamSection/>
       <FAQSection page="about" />
-      <CTASection 
+      <NewsletterSection/>
+      {/* <CTASection 
         title="Ready for a Healthier Tomorrow?"
         description="Join thousands of satisfied customers who trust Pharm-C Pharmacy for their healthcare needs."
         buttonText="Find Branch"
         buttonLink="/branches"
-      />
+      /> */}
     </>
   );
 }
