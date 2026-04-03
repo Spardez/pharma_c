@@ -75,10 +75,10 @@ const Testimonials = () => {
         transition={{ duration: 0.8 }}
         className="max-w-[1240px] mx-auto text-center mb-16"
       >
-        <h2 className="text-black font-medium text-[28px] leading-[34px] md:text-[36px] md:leading-[42px] lg:text-[40px] lg:leading-[48px] mb-6 font-plus-jakarta">
+        <h2 className="text-black font-medium text-[32px] leading-[1.2] md:text-[36px] md:leading-[42px] lg:text-[40px] lg:leading-[48px] mb-6 font-plus-jakarta">
           Testimonials
         </h2>
-        <p className=" max-w-[600px] mx-auto font-satoshi font-normal text-[16px] leading-[24px] md:text-[18px] md:leading-[26px] lg:text-[20px] lg:leading-[28px]">
+        <p className=" max-w-[600px] mx-auto font-satoshi font-normal text-[18px] leading-[1.6] md:text-[18px] md:leading-[26px] lg:text-[20px] lg:leading-[28px]">
           As the UAE&apos;s fastest-growing pharmacy chain, we offer more than just medicines.
         </p>
       </motion.div>
@@ -121,17 +121,17 @@ const Testimonials = () => {
                   </div>
 
                   {/* Name */}
-                  <div className="text-black font-satoshi font-normal text-[16px] leading-[24px] md:text-[18px] md:leading-[26px] lg:text-[20px] lg:leading-[28px] mb-2">
+                  <div className="text-black font-satoshi font-normal text-[18px] leading-[1.4] md:text-[18px] md:leading-[26px] lg:text-[20px] lg:leading-[28px] mb-2">
                     {testimonial.name}
                   </div>
 
                   {/* Quote */}
-                  <div className="text-black font-satoshi font-bold text-[16px] leading-[24px] md:text-[18px] md:leading-[26px] lg:text-[20px] lg:leading-[28px] mb-6 text-center ">
+                  <div className="text-black font-satoshi font-bold text-[18px] leading-[1.4] md:text-[18px] md:leading-[26px] lg:text-[20px] lg:leading-[28px] mb-6 text-center ">
                     &quot;{testimonial.quote}&quot;
                   </div>
 
                   {/* Body Text */}
-                  <p className="text-black text-center font-satoshi font-normal text-[16px] leading-[24px] text-center md:text-[18px] md:leading-[26px] lg:text-[20px] lg:leading-[28px] max-w-[680px]">
+                  <p className="text-black text-center font-satoshi font-normal text-[18px] leading-[1.6] text-center md:text-[18px] md:leading-[26px] lg:text-[20px] lg:leading-[28px] max-w-[680px]">
                     {testimonial.text}
                   </p>
                 </motion.div>
