@@ -34,7 +34,7 @@ const Timeline = () => {
           <h2 className="text-black font-plus-jakarta font-medium text-[28px] leading-[28px] sm:text-[32px] sm:leading-[28px] md:text-[36px] md:leading-[28px] lg:text-[40px] lg:leading-[28px] tracking-normal mb-6 md:mb-8">
             {timeline.title}
           </h2>
-          <p className="text-black font-satoshi font-normal text-[16px] leading-[24px] sm:text-[18px] sm:leading-[26px] md:text-[20px] md:leading-[28px] tracking-normal max-w-md mx-auto lg:mx-0">
+          <p className="text-black font-satoshi font-normal text-[16px] leading-[26px] sm:text-[18px] sm:leading-[26px] md:text-[20px] md:leading-[28px] tracking-normal max-w-md mx-auto lg:mx-0">
             {timeline.description}
           </p>
         </div>
@@ -75,7 +75,7 @@ const Timeline = () => {
                     <h3 className={`text-black font-plus-jakarta font-medium text-[20px] leading-[28px] sm:text-[22px] sm:leading-[30px] md:text-[24px] md:leading-[32px] tracking-normal mb-2 md:mb-3 transition-colors duration-300 ${isExpanded ? 'text-[#00A1E4]' : 'text-slate-900'}`}>
                       {item.title}:
                     </h3>
-                    <p className="text-black font-satoshi font-normal text-[16px] leading-[16px] sm:text-[18px] sm:leading-[18px] md:text-[18px] md:leading-[22px] tracking-normal mb-1 md:mb-2">
+                    <p className="text-black font-satoshi font-normal text-[16px] leading-[24px] sm:text-[18px] sm:leading-[18px] md:text-[18px] md:leading-[22px] tracking-normal mb-1 md:mb-2">
                       {item.description}
                     </p>
                     

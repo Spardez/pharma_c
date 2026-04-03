@@ -26,7 +26,7 @@ const About = () => {
         </h2>
 
         {/* Description */}
-        <p className="text-[#3C3C3C] max-w-5xl mx-auto font-satoshi font-normal text-[24px] leading-[32px] text-center md:text-[28px] md:leading-[36px] lg:text-[32px] lg:leading-[40px] mb-12">
+        <p className="text-[#3C3C3C] max-w-5xl mx-auto font-satoshi font-normal text-[24px] leading-[1.5] text-center md:text-[28px] md:leading-[1.4] lg:text-[32px] lg:leading-[1.3] mb-12">
           Unlike large chains, PharmC combines global pharmacy standards with neighborhood care — where certified pharmacists know you by name, not just your prescription.
         </p>
 
@@ -68,12 +68,12 @@ const About = () => {
                 </div>
 
                 {/* Title */}
-                <h3 className="font-plus-jakarta font-semibold text-[16px] leading-[22px] md:text-[18px] md:leading-[24px] lg:text-[20px] lg:leading-[28px] mb-2">
+                <h3 className="font-plus-jakarta font-semibold text-[18px] leading-[1.3] md:text-[18px] md:leading-[24px] lg:text-[20px] lg:leading-[28px] mb-2">
                   {service.title}
                 </h3>
 
                 {/* Description */}
-                <p className="font-satoshi font-normal text-[12px] leading-[20px] md:text-[14px] md:leading-[22px] lg:text-[16px] lg:leading-[24px">
+                <p className="font-satoshi font-normal text-[15px] leading-[1.6] md:text-[14px] md:leading-[22px] lg:text-[16px] lg:leading-[24px]">
                   {service.description}
                 </p>
               </motion.div>

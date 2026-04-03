@@ -19,10 +19,10 @@ const CommunityCommitment = () => {
           transition={{ duration: 0.6 }}
           className="text-center mb-16 max-w-2xl mx-auto"
         >
-          <h2 className="font-plus-jakarta font-medium text-[28px] leading-[34px] text-center md:text-[36px] md:leading-[42px] lg:text-[40px] lg:leading-[48px] text-white mb-4">
+          <h2 className="font-plus-jakarta font-medium text-[32px] leading-[1.2] text-center md:text-[36px] md:leading-[42px] lg:text-[40px] lg:leading-[48px] text-white mb-4">
             {communityCommitment.title}
           </h2>
-          <p className="text-white font-satoshi font-normal text-[16px] leading-[24px] md:text-[18px] md:leading-[26px] lg:text-[18px] lg:leading-[26px]">
+          <p className="text-white font-satoshi font-normal text-[18px] leading-[1.6] md:text-[18px] md:leading-[26px] lg:text-[18px] lg:leading-[26px]">
             {communityCommitment.description}
           </p>
         </motion.div>
@@ -63,7 +63,7 @@ const CommunityCommitment = () => {
               </div>
 
               {/* Title BELOW image */}
-              <h3 className="mt-4 text-white font-plus-jakarta font-medium text-[16px] leading-[28px] md:text-[18px] md:leading-[32px] lg:text-[18px] lg:leading-[30px]">
+              <h3 className="mt-4 text-white font-plus-jakarta font-medium text-[18px] leading-[1.4] md:text-[18px] md:leading-[32px] lg:text-[18px] lg:leading-[30px]">
                 {item.title}
               </h3>
             </motion.div>

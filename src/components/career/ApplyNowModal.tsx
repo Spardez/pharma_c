@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useRef } from "react";
+import { createPortal } from "react-dom";
 import { X, Loader2 } from "lucide-react";
 import { getData, postData, uploadFile } from "@/lib/api";
 import { toast } from "sonner";
@@ -32,7 +33,24 @@ export default function ApplyNowModal({ isOpen, onClose, selectedJobId }: ApplyN
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [resumeData, setResumeData] = useState<any>(null);
   const [status, setStatus] = useState<{ type: 'success' | 'error' | null, message: string }>({ type: null, message: "" });
+  const [mounted, setMounted] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    setMounted(true);
+    return () => setMounted(false);
+  }, []);
+
+  useEffect(() => {
+    if (isOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "unset";
+    }
+    return () => {
+      document.body.style.overflow = "unset";
+    };
+  }, [isOpen]);
 
   useEffect(() => {
     const initModal = async () => {
@@ -145,11 +163,11 @@ export default function ApplyNowModal({ isOpen, onClose, selectedJobId }: ApplyN
     setStatus({ type: null, message: "" });
   };
 
-  if (!isOpen) return null;
+  if (!isOpen || !mounted) return null;
 
-  return (
+  return createPortal(
     <div 
-      className="fixed inset-0 z-[100] flex items-center justify-center bg-black/60 backdrop-blur-sm p-2 sm:p-4 animate-in fade-in duration-300"
+      className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/60 backdrop-blur-sm p-2 sm:p-4 animate-in fade-in duration-300"
       onClick={onClose}
     >
       <div 
@@ -308,6 +326,7 @@ export default function ApplyNowModal({ isOpen, onClose, selectedJobId }: ApplyN
           </button>
         </div>
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }

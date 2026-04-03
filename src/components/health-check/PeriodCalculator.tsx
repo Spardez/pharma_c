@@ -42,9 +42,9 @@ const PeriodCalculator = () => {
     // Ovulation (usually cycleLength - 14 days)
     const ovulationDay = addDays(start, cycleLength - 14);
     
-    // Fertile window (ovulation +/- 2-3 days)
+    // Fertile window (6-day span including Ovulation Day and 5 days leading up to it)
     const fertileStart = subDays(ovulationDay, 5);
-    const fertileEnd = addDays(ovulationDay, 1);
+    const fertileEnd = ovulationDay;
 
     return {
       nextPeriodStart,
@@ -62,19 +62,24 @@ const PeriodCalculator = () => {
   }, [viewDate]);
 
   const getDayType = (day: Date) => {
-    // Current period (if visible)
-    const start = new Date(lastDate);
-    const currentPeriodEnd = addDays(start, periodLength - 1);
-    if (isWithinInterval(day, { start, end: currentPeriodEnd })) return "period";
+    const startDate = new Date(lastDate);
+    
+    // Check several cycles forward to provide a continuous calendar view
+    for (let i = 0; i < 12; i++) {
+      const cycleStart = addDays(startDate, i * cycleLength);
+      const cycleEnd = addDays(cycleStart, periodLength - 1);
+      
+      const ovulation = addDays(cycleStart, cycleLength - 14);
+      const fertileStart = subDays(ovulation, 5);
+      const fertileEnd = ovulation;
 
-    // Next period
-    if (isWithinInterval(day, { start: predictions.nextPeriodStart, end: predictions.nextPeriodEnd })) return "period";
-
-    // Ovulation
-    if (isSameDay(day, predictions.ovulationDay)) return "ovulation";
-
-    // Fertile window
-    if (isWithinInterval(day, { start: predictions.fertileStart, end: predictions.fertileEnd })) return "fertile";
+      if (isWithinInterval(day, { start: cycleStart, end: cycleEnd })) return "period";
+      if (isSameDay(day, ovulation)) return "ovulation";
+      if (isWithinInterval(day, { start: fertileStart, end: fertileEnd })) return "fertile";
+      
+      // If we've passed the day in our cycle calculation, no need to check further
+      if (day < cycleStart) break;
+    }
 
     return null;
   };

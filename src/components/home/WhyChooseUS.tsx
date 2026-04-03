@@ -30,11 +30,11 @@ export default function WhyChooseUs() {
           <div className="relative z-10 w-full h-full flex items-center justify-center md:justify-end p-6 md:p-20">
             <div className="bg-white rounded-[32px] p-8 md:p-14 w-full max-w-[480px] shadow-2xl">
 
-              <h2 className="font-plus-jakarta text-black font-medium text-[28px] leading-[34px] md:text-[36px] md:leading-[42px] lg:text-[40px] lg:leading-[48px] mb-4">
+              <h2 className="font-plus-jakarta text-black font-medium text-[32px] leading-[1.2] md:text-[36px] md:leading-[42px] lg:text-[40px] lg:leading-[48px] mb-4">
                 {data.title}
               </h2>
 
-              <p className="text-black tfont-satoshi font-normal text-[16px] leading-[24px] md:text-[18px] md:leading-[26px] lg:text-[20px] lg:leading-[28px] mb-8">
+              <p className="text-black font-satoshi font-normal text-[18px] leading-[1.6] md:text-[18px] md:leading-[26px] lg:text-[20px] lg:leading-[28px] mb-8">
                 {data.description}
               </p>
 

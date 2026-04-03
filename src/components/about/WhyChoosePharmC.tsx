@@ -22,7 +22,7 @@ const WhyChoosePharmC = () => {
           <h2 className="text-white font-plus-jakarta font-medium text-[32px] leading-[40px] sm:text-[36px] sm:leading-[44px] md:text-[38px] md:leading-[46px] lg:text-[40px] lg:leading-[48px] tracking-normal mb-8">
             {whyChoose.title}
           </h2>
-          <p className="text-white font-satoshi font-normal text-[16px] leading-[16px] sm:text-[16px] sm:leading-[20px] md:text-[18px] md:leading-[24px] tracking-normal mb-10 max-w-xl">
+          <p className="text-white font-satoshi font-normal text-[18px] leading-[26px] sm:text-[18px] sm:leading-[26px] md:text-[18px] md:leading-[24px] tracking-normal mb-10 max-w-xl">
             {whyChoose.description}
           </p>
 
@@ -87,7 +87,7 @@ const WhyChoosePharmC = () => {
           >
             <div className="flex flex-col md:flex-row items-center justify-between gap-6">
               <div className="flex flex-col">
-                <p className="text-white text-sm font-medium mb-4">
+                <p className="text-white text-sm leading-snug font-medium mb-4">
                   Trusted experts, here when you need them most.
                 </p>
                 <div className="flex -space-x-3 justify-end">

@@ -21,7 +21,7 @@ const CoreValues = () => {
           <h2 className="text-white font-plus-jakarta font-medium text-[28px] leading-[28px] sm:text-[32px] sm:leading-[32px] md:text-[36px] md:leading-[36px] lg:text-[40px] lg:leading-[28px] tracking-normal mb-6 md:mb-8 text-center lg:text-left">
             {coreValues.title}
           </h2>
-          <p className="text-white font-satoshi font-normal text-[16px] leading-[24px] sm:text-[18px] sm:leading-[26px] md:text-[20px] md:leading-[28px] tracking-normal max-w-md mx-auto lg:mx-0">
+          <p className="text-white font-satoshi font-normal text-[16px] leading-[26px] sm:text-[18px] sm:leading-[26px] md:text-[20px] md:leading-[28px] tracking-normal max-w-md mx-auto lg:mx-0">
             {coreValues.description}
           </p>
         </motion.div>
@@ -59,7 +59,7 @@ const CoreValues = () => {
                 <h3 className="text-white font-plus-jakarta font-medium text-[20px] leading-[28px] sm:text-[22px] sm:leading-[30px] md:text-[24px] md:leading-[32px] tracking-normal mb-2 md:mb-3">
                   {item.title}
                 </h3>
-                <p className="text-white font-satoshi font-normal text-[16px] leading-[24px] sm:text-[18px] sm:leading-[26px] md:text-[20px] md:leading-[28px] tracking-normal">
+                <p className="text-white font-satoshi font-normal text-[16px] leading-[26px] sm:text-[18px] sm:leading-[26px] md:text-[20px] md:leading-[28px] tracking-normal">
                   {item.description}
                 </p>
               </motion.div>

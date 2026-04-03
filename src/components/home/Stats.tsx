@@ -95,7 +95,7 @@ function StatCard({ icon, value, label, sub, className = "", noBackground = fals
       {isRating ? (
         <>
           <StarRating value={parseFloat(String(value))} />
-          <div className="text-black font-satoshi font-normal text-[14px] leading-[20px] text-center md:text-[16px] md:leading-[24px] lg:text-[18px] lg:leading-[26px] whitespace-pre-line">
+          <div className="text-black font-satoshi font-normal text-[16px] leading-[1.5] text-center md:text-[16px] md:leading-[24px] lg:text-[18px] lg:leading-[26px] whitespace-pre-line">
             {sub}
           </div>
         </>
@@ -106,11 +106,11 @@ function StatCard({ icon, value, label, sub, className = "", noBackground = fals
               <Icon size={42} className="text-[#0088CC]" strokeWidth={1} />
             </div>
           )}
-          <span className="font-plus-jakarta font-medium text-[28px] leading-[32px] text-center md:text-[36px] md:leading-[40px] lg:text-[40px] lg:leading-[43px] text-black">
+          <span className="font-plus-jakarta font-medium text-[32px] leading-[1.2] text-center md:text-[36px] md:leading-[40px] lg:text-[40px] lg:leading-[43px] text-black">
             <Counter end={parseFloat(String(value))} />{String(value).replace(/[0-9.]/g, '')}
           </span>
           {label && (
-            <span className="font-satoshi font-medium text-[14px] leading-[20px] md:text-[16px] md:leading-[24px] lg:text-[18px] lg:leading-[26px] text-black mt-1">
+            <span className="font-satoshi font-medium text-[16px] leading-[1.4] md:text-[16px] md:leading-[24px] lg:text-[18px] lg:leading-[26px] text-black mt-1">
               {label}
             </span>
           )}
@@ -143,7 +143,7 @@ function ImageCard({ src, alt = "pharmacy", className = "" }: ImageCardProps) {
 
 const Stats = () => {
   return (
-    <section className="bg-white py-16 md:py-24 px-4 md:px-6">
+    <section className="bg-white py-16 md:py-24 px-4 md:px-6 overflow-x-hidden">
       <div className="max-w-[1240px] mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-4 md:gap-5">
         {/* ── Row 1 ── */}
 
@@ -155,10 +155,10 @@ const Stats = () => {
           transition={{ duration: 0.8, ease: "easeOut" }}
           className="bg-[#162544] rounded-[20px] p-6 md:p-8 flex flex-col justify-center col-span-1 sm:col-span-2 min-h-[180px] md:min-h-[200px]"
         >
-          <h2 className="text-white font-plus-jakarta font-medium text-[28px] leading-[36px] md:text-[32px] md:leading-[40px] lg:text-[36px] lg:leading-[44px] mb-4 ">
-            Our Journey<br />in numbers
+          <h2 className="text-white font-plus-jakarta font-medium text-[32px] leading-[1.2] md:text-[32px] md:leading-[40px] lg:text-[36px] lg:leading-[44px] mb-4 ">
+            Our Journey in numbers
           </h2>
-          <p className="text-white font-satoshi font-normal text-[14px] leading-[20px] md:text-[16px] md:leading-[24px] lg:text-[18px] lg:leading-[26px] max-w-[90%]">
+          <p className="text-white font-satoshi font-normal text-[16px] leading-[1.6] md:text-[16px] md:leading-[24px] lg:text-[18px] lg:leading-[26px] max-w-[100%]">
             From a single neighborhood pharmacy to a trusted health network across the Emirates. Our growth is fueled by a commitment to excellence and the well-being of the communities we serve.
           </p>
         </motion.div>

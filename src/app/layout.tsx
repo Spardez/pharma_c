@@ -34,7 +34,7 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col font-satoshi bg-bg-base">
         <Toaster position="top-right" richColors />
         <Navbar />
-        <main className="">
+        <main className="overflow-x-hidden">
           <PageTransition>
             <StickyBranchButton />
             {children}

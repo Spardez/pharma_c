@@ -77,7 +77,7 @@ const FAQSection: React.FC<FAQSectionProps> = ({ faqData, page: pageCategory = "
   }
 
   return (
-    <section className="py-16 md:py-24 bg-white px-4 sm:px-6 lg:px-8 overflow-hidden">
+    <section className="py-16 md:py-24 bg-white px-4 sm:px-6 lg:px-8 overflow-x-hidden">
       <div className="max-w-7xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20">
           {/* Left Side: Content */}
@@ -88,10 +88,10 @@ const FAQSection: React.FC<FAQSectionProps> = ({ faqData, page: pageCategory = "
             transition={{ duration: 0.8, ease: "easeOut" }}
             className="space-y-6 md:space-y-8 text-center lg:text-left"
           >
-            <h2 className="font-plus-jakart font-medium text-[34px] leading-[42px] text-black  max-w-md mx-auto lg:mx-0">
+            <h2 className="font-plus-jakarta font-medium text-[36px] leading-[44px] text-black  max-w-md mx-auto lg:mx-0">
               {data.title}
             </h2>
-            <p className="text-black font-satoshi font-normal text-[18px] leading-[150%] text-black max-w-md mx-auto lg:mx-0">
+            <p className="text-black font-satoshi font-normal text-[18px] leading-[1.6] text-black max-w-md mx-auto lg:mx-0">
               {data.description}
             </p>
             {/* <div className="pt-2 md:pt-4">
@@ -126,7 +126,7 @@ const FAQSection: React.FC<FAQSectionProps> = ({ faqData, page: pageCategory = "
                 >
                   <button 
                     onClick={() => toggle(item.id)}
-                    className="w-full py-5 md:py-6 flex items-center justify-between text-left hover:bg-gray-50 transition px-4 rounded-lg gap-4"
+                    className="w-full py-5 md:py-6 flex items-center justify-between text-left hover:bg-gray-50 transition px-4 rounded-lg gap-4 relative z-10"
                   >
                     <span className="text-base md:text-lg font-bold text-primary-navy font-plus-jakarta leading-snug">
                       {item.question}
@@ -141,6 +141,7 @@ const FAQSection: React.FC<FAQSectionProps> = ({ faqData, page: pageCategory = "
                   <AnimatePresence>
                     {openId === item.id && (
                       <motion.div 
+                        key={`content-${item.id}`}
                         initial={{ opacity: 0, height: 0 }}
                         animate={{ opacity: 1, height: "auto" }}
                         exit={{ opacity: 0, height: 0 }}
@@ -148,7 +149,7 @@ const FAQSection: React.FC<FAQSectionProps> = ({ faqData, page: pageCategory = "
                         className="overflow-hidden"
                       >
                         <div className="px-4 pb-6">
-                          <p className="font-satoshi font-normal text-[18px] leading-[26px] tracking-[0] text-[#272727] md:text-[16px] md:leading-[24px] sm:text-[14px] sm:leading-[22px]">
+                          <p className="font-satoshi font-normal text-[16px] leading-[24px] md:text-[18px] md:leading-[28px] text-[#272727]">
                             {item.answer}
                           </p>
                         </div>

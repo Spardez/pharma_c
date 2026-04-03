@@ -75,7 +75,7 @@ const Hero = () => {
                 animate: { opacity: 1, y: 0 }
               }}
               transition={{ duration: 0.5, ease: "easeOut" }}
-              className="block font-satoshi font-normal text-[20px] leading-[28px] uppercase md:text-[24px] md:leading-[32px] lg:text-[28px] lg:leading-[36px] text-white mb-2.5"
+              className="block font-satoshi font-normal text-[22px] leading-[1.3] uppercase md:text-[24px] md:leading-[32px] lg:text-[28px] lg:leading-[36px] text-white mb-2.5"
             >
               {slide.badge}
             </motion.span>
@@ -85,7 +85,7 @@ const Hero = () => {
                 animate: { opacity: 1, y: 0 }
               }}
               transition={{ duration: 0.8, ease: "easeOut", delay: 0.1 }}
-              className=" font-bold text-[36px] leading-[44px] md:text-[48px] md:leading-[56px] lg:text-[60px] lg:leading-[68px] text-white font-plus-jakarta"
+              className="font-bold text-[40px] leading-[1.2] md:text-[48px] md:leading-[56px] lg:text-[60px] lg:leading-[68px] text-white font-plus-jakarta"
               style={{ textShadow: "0 2px 16px rgba(0,0,0,0.18)" }}
             >
               {slide.title}
@@ -111,7 +111,7 @@ const Hero = () => {
                 <div className="w-9 h-9 rounded-[9px] bg-[#1a6bbf] flex items-center justify-center text-white flex-shrink-0">
                   <MapPinned className="w-4 h-4" />
                 </div>
-                <span className="font-semibold text-[14px] leading-[150%] md:text-[13px] md:leading-[140%] sm:text-[12px] sm:leading-[130%] font-plus-jakarta text-black">View our Branches</span>
+                <span className="font-semibold text-[14px] leading-[150%] md:text-[13px] md:leading-[140%] font-plus-jakarta text-black">View our Branches</span>
               </Link>
             </motion.div>
 
@@ -122,7 +122,7 @@ const Hero = () => {
                 animate: { opacity: 1, y: 0 }
               }}
               transition={{ duration: 0.6, delay: 0.4 }}
-              className="text-white font-satoshi font-medium text-[18px] leading-[18px] md:text-[18px] md:leading-[22px] lg:text-[23px] lg:leading-[28px] m-0 text-left"
+              className="text-white font-satoshi font-medium text-[20px] leading-[1.6] md:text-[22px] md:leading-[28px] lg:text-[23px] lg:leading-[30px] m-0 text-left"
             >
               {slide.description}
             </motion.p>

@@ -53,7 +53,7 @@ const HealthTools = () => {
                   {tool.title}
                 </h3>
 
-                <p className="font-satoshi font-normal text-[12px] leading-[20px] md:text-[14px] md:leading-[22px] lg:text-[16px] lg:leading-[24px] text-black">
+                <p className="font-satoshi font-normal text-[16px] leading-[1.5] md:text-[14px] md:leading-[22px] lg:text-[16px] lg:leading-[24px] text-black">
                   {tool.description}
                 </p>
 

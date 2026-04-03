@@ -8,7 +8,19 @@ import { toast } from "sonner";
 import { postData } from "@/lib/api";
 import blogsData from "@/data/blogs.json";
 
-const NewsletterSection = () => {
+interface NewsletterSectionProps {
+  title?: string;
+  description?: string;
+  bgColor?: string;
+  buttonText?: string;
+}
+
+const NewsletterSection = ({ 
+  title, 
+  description,
+  bgColor = "bg-primary-blue",
+  buttonText
+}: NewsletterSectionProps) => {
   const { newsletter } = blogsData;
   const [email, setEmail] = useState("");
   const [isLoading, setIsLoading] = useState(false);
@@ -42,7 +54,7 @@ const NewsletterSection = () => {
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8, ease: "easeOut" }}
-          className="relative bg-primary-blue rounded-3xl md:rounded-[40px] overflow-hidden flex flex-col lg:flex-row min-h-fit md:min-h-[450px] shadow-2xl shadow-primary-navy/20"
+          className={`relative ${bgColor} rounded-3xl md:rounded-[40px] overflow-hidden flex flex-col lg:flex-row min-h-fit md:min-h-[450px] shadow-2xl shadow-primary-navy/20`}
         >
           {/* Left Side: Image */}
           <div className="lg:w-1/2 relative min-h-[250px] sm:min-h-[300px] lg:min-h-[450px]">
@@ -58,10 +70,10 @@ const NewsletterSection = () => {
           <div className="lg:w-1/2 p-8 md:p-12 lg:p-16 flex flex-col justify-center space-y-4">
             <div className="space-y-4 text-center lg:text-left">
               <h2 className="text-white font-plus-jakarta font-bold text-[28px] leading-[34px] sm:text-[32px] sm:leading-[40px] md:text-[36px] md:leading-[44px] lg:text-[42px] lg:leading-[52px] tracking-tight">
-                {newsletter.title}
+                {title || newsletter.title}
               </h2>
               <p className="text-white/80 font-satoshi font-normal text-[16px] leading-[24px] sm:text-[18px] sm:leading-[26px] md:text-[19px] md:leading-[28px] tracking-normal max-w-xl mx-auto lg:mx-0">
-                {newsletter.description}
+                {description || newsletter.description}
               </p>
             </div>
 
@@ -88,7 +100,7 @@ const NewsletterSection = () => {
                       <Loader2 className="w-5 h-5 animate-spin" />
                     ) : (
                       <>
-                        {newsletter.buttonText}
+                        {buttonText || newsletter.buttonText}
                         <div className="w-6 h-6 md:w-8 md:h-8 bg-primary-blue rounded-full flex items-center justify-center transition-transform group-hover:translate-x-1">
                           <ArrowRight className="w-3 h-3 md:w-4 md:h-4 text-white" />
                         </div>

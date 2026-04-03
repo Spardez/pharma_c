@@ -46,7 +46,7 @@ const OurStory = () => {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: 0.3 + idx * 0.1 }}
-              className="font-satoshi text-[#3C3C3C] font-normal text-[14px] leading-[22px] sm:text-[16px] sm:leading-[24px] md:text-[18px] md:leading-[26px] tracking-normal text-center mx-auto max-w-3xl"
+              className="font-satoshi text-[#3C3C3C] font-normal text-[14px] leading-[24px] sm:text-[16px] sm:leading-[24px] md:text-[18px] md:leading-[26px] tracking-normal text-center mx-auto max-w-3xl"
             >
               {p}
             </motion.p>
