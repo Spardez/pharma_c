@@ -80,7 +80,7 @@ const JobGrid = () => {
               className="col-span-full grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-10"
             >
               {jobs.map((job) => (
-                <motion.div variants={itemVariants} key={job.id}>
+                <motion.div variants={itemVariants} key={job.id} className="h-full">
                   <JobCard job={job} />
                 </motion.div>
               ))}

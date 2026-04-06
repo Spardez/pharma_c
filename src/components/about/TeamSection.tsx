@@ -2,6 +2,7 @@
 import React from "react";
 import aboutData from "@/data/about.json";
 import { motion } from "framer-motion";
+import Image from "next/image";
 
 const TeamSection = () => {
   const { team } = aboutData;
@@ -30,9 +31,11 @@ const TeamSection = () => {
         transition={{ duration: 1, ease: "easeOut" }}
         className="max-w-6xl mx-auto rounded-2xl md:rounded-[32px] overflow-hidden shadow-sm"
       >
-        <img 
+        <Image 
           src={team.image} 
           alt="Our Team" 
+          width={1200}
+          height={600}
           className="w-full h-auto object-cover max-h-[400px] md:max-h-[600px]"
         />
       </motion.div>

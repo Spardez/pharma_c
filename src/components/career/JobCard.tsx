@@ -18,7 +18,7 @@ interface Job {
 
 const JobCard: React.FC<{ job: Job }> = ({ job }) => {
   return (
-    <Link href={`/career/${job.slug || job.id}`} className="block">
+    <Link href={`/career/${job.slug || job.id}`} className="block h-full">
       <motion.div 
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
@@ -29,7 +29,7 @@ const JobCard: React.FC<{ job: Job }> = ({ job }) => {
         boxShadow: "0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04)",
         borderColor: "rgba(29, 78, 216, 0.2)"
       }}
-      className="bg-white rounded-3xl p-6 md:p-8 border border-gray-100 shadow-sm transition-all duration-300 space-y-6 flex flex-col justify-between cursor-pointer"
+      className="bg-white rounded-3xl p-6 md:p-8 border border-gray-100 shadow-sm transition-all duration-300 space-y-6 flex flex-col justify-between cursor-pointer h-full"
     >
       <div className="space-y-4">
         <div className="flex flex-col sm:flex-row justify-between items-start gap-4 sm:gap-0">

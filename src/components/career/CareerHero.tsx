@@ -3,6 +3,7 @@
 import React from "react";
 import careerData from "@/data/career.json";
 import { motion } from "framer-motion";
+import Image from "next/image";
 
 const CareerHero = () => {
   const { hero } = careerData;
@@ -10,14 +11,15 @@ const CareerHero = () => {
   return (
     <section className="relative h-[65vh] md:h-[80vh] flex flex-col justify-end overflow-hidden pb-12 md:pb-24">
       {/* Background Image with Overlay */}
-      <div
-        className="absolute inset-0 z-0"
-        style={{
-          backgroundImage: `url('${hero.backgroundImage}')`,
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
-        }}
-      >
+      <div className="absolute inset-0 z-0">
+        <Image
+          src={hero.backgroundImage}
+          alt="Career Hero"
+          fill
+          priority
+          className="object-cover object-center"
+          quality={90}
+        />
         <div className="absolute inset-0 bg-black/60 md:bg-black/50 z-10" />
       </div>
 

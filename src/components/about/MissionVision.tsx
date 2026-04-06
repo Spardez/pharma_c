@@ -2,6 +2,7 @@
 import React from "react";
 import aboutData from "@/data/about.json";
 import { motion } from "framer-motion";
+import Image from "next/image";
 
 const MissionVision = () => {
   const { mission, vision } = aboutData;
@@ -17,12 +18,13 @@ const MissionVision = () => {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8, ease: "easeOut" }}
-            className="md:col-span-2 rounded-[24px] overflow-hidden min-h-[250px] md:min-h-[300px]"
+            className="md:col-span-2 rounded-[24px] overflow-hidden min-h-[250px] md:min-h-[300px] relative"
           >
-            <img 
+            <Image 
               src={mission.image} 
               alt="Mission" 
-              className="w-full h-full object-cover"
+              fill
+              className="object-cover"
             />
           </motion.div>
           <motion.div 
@@ -62,12 +64,13 @@ const MissionVision = () => {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8, ease: "easeOut" }}
-            className="md:col-span-2 rounded-[24px] overflow-hidden min-h-[250px] md:min-h-[300px] order-1 md:order-2"
+            className="md:col-span-2 rounded-[24px] overflow-hidden min-h-[250px] md:min-h-[300px] order-1 md:order-2 relative"
           >
-            <img 
+            <Image 
               src={vision.image} 
               alt="Vision" 
-              className="w-full h-full object-cover"
+              fill
+              className="object-cover"
             />
           </motion.div>
         </div>

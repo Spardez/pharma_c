@@ -2,6 +2,7 @@
 import React from "react";
 import aboutData from "@/data/about.json";
 import { motion } from "framer-motion";
+import Image from "next/image";
 
 const FounderBio = () => {
   const { biography } = aboutData;
@@ -37,12 +38,14 @@ const FounderBio = () => {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8, ease: "easeOut" }}
-            className="rounded-[24px] overflow-hidden aspect-[4/5] max-w-[400px] mx-auto md:max-w-none shadow-xl"
+            className="rounded-[24px] overflow-hidden aspect-[4/5] max-w-[400px] mx-auto md:max-w-none shadow-xl relative w-full min-h-[400px] md:min-h-[500px]"
           >
-            <img 
+            <Image 
               src={biography.image} 
               alt={biography.name} 
-              className="w-full h-full object-cover"
+              fill
+              className="object-cover"
+              priority
             />
           </motion.div>
 

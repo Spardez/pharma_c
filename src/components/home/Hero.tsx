@@ -26,20 +26,25 @@ const Hero = () => {
 
       {/* Background image */}
       <div className="absolute inset-0">
-        <motion.div
-          key={currentSlide}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 1.2, ease: "easeOut" }}
-          className="absolute inset-0"
-          style={{
-            backgroundImage: `url('${slide.image}')`,
-            backgroundSize: "cover",
-            backgroundPosition: "top",
-            backgroundRepeat: "no-repeat",
-          }}
-        />
+        <AnimatePresence initial={false}>
+          <motion.div
+            key={currentSlide}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 1.2, ease: "easeOut" }}
+            className="absolute inset-0"
+          >
+            <Image
+              src={slide.image}
+              alt={slide.title}
+              fill
+              priority={currentSlide === 0}
+              className="object-cover object-top"
+              quality={90}
+            />
+          </motion.div>
+        </AnimatePresence>
       </div>
 
       {/* Dark gradient overlay */}

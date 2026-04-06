@@ -1,17 +1,68 @@
-import Navbar from "@/components/layout/Navbar";
-import Footer from "@/components/layout/Footer";
 import PeriodHero from "@/components/health-check/PeriodHero";
 import PeriodCalculator from "@/components/health-check/PeriodCalculator";
 import PeriodInfo from "@/components/health-check/PeriodInfo";
+import { BASE_URL } from "../../../../environment";
+import { Metadata } from "next";
 import CTASection from "@/components/common/CTASection";
 
-const PeriodTrackerPage = () => {
+export async function generateMetadata(): Promise<Metadata> {
+  try {
+    const res = await fetch(`${BASE_URL}seo/get/period`, { cache: "no-store" });
+
+    if (!res.ok) return {};
+
+    const seoResponse = await res.json();
+    const seo = seoResponse?.data;
+
+    if (!seo) return {};
+
+    return {
+      title: seo.metaTitle,
+      description: seo.metaDescription,
+      keywords: seo.metaKeywords,
+      robots: seo.robots,
+      openGraph: {
+        title: seo.ogTitle || seo.metaTitle,
+        description: seo.ogDescription || seo.metaDescription,
+        images: seo.ogImage ? [{ url: seo.ogImage }] : [],
+      },
+      alternates: {
+        canonical: seo.canonicalUrl,
+      },
+    };
+  } catch (err) {
+    console.error("Error fetching SEO metadata:", err);
+    return {};
+  }
+}
+
+const PeriodTrackerPage = async () => {
+  let seoData = null;
+
+  try {
+    const res = await fetch(`${BASE_URL}seo/get/period`, {
+      next: { revalidate: 60 },
+    });
+    const seoitem = await res.json();
+    seoData = seoitem.data;
+  } catch (err) {
+    console.error("Error loading SEO data:", err);
+  }
+
   return (
     <main className="min-h-screen">
+      {seoData?.structuredData && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+             __html: JSON.stringify(seoData.structuredData)
+          }}
+        />
+      )}
       <PeriodHero
         title="Check Your Next period"
         description="Our easy-to-use tool helps you estimate your next cycle and fertile window, enabling you to plan with confidence."
-        backgroundImage="/health/periodhero.png"
+        backgroundImage="/health/periodhero.webp"
       />
       
       <div className="">

@@ -1,6 +1,7 @@
 "use client";
 import { Users, Pill, Star, MapPin, UserRound, LucideIcon } from "lucide-react";
 import { motion } from "framer-motion";
+import Image from "next/image";
 import data from "@/data/home.json";
 import Counter from "../services/Counter";
 
@@ -46,9 +47,9 @@ const iconMap: Record<IconKey, LucideIcon> = {
 
 // Placeholder images
 const pharmacyImg =
-  "/home/stat1.png";
+  "/home/stat1.webp";
 const labImg =
-  "/home/stat2.jpg";
+  "/home/stat2.webp";
 
 // ─── Sub-components ──────────────────────────────────────────────────────────
 
@@ -128,12 +129,13 @@ function ImageCard({ src, alt = "pharmacy", className = "" }: ImageCardProps) {
       viewport={{ once: true }}
       transition={{ duration: 0.6, ease: "easeOut" }}
       whileHover={{ scale: 1.02 }}
-      className={`rounded-2xl overflow-hidden min-h-[180px] cursor-pointer transition-transform duration-300 ${className}`}
+      className={`rounded-2xl overflow-hidden min-h-[180px] cursor-pointer transition-transform duration-300 relative ${className}`}
     >
-      <img
+      <Image
         src={src}
         alt={alt}
-        className="w-full h-full object-cover block"
+        fill
+        className="object-cover block"
       />
     </motion.div>
   );

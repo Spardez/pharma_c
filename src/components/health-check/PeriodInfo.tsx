@@ -126,7 +126,7 @@ const PeriodInfo = () => {
             <h4 className="font-plus-jakarta font-semibold text-[20px] leading-[28px] sm:text-[24px] sm:leading-[32px] md:text-[28px] md:leading-[36px] tracking-normal text-center text-[#00A1E4] mb-12">Understanding Your Monthly Cycle Phases</h4>
             <div className="relative w-full  flex items-center justify-center rounded-3xl">
                <Image 
-                src="/health/periodimg2.png" 
+                src="/health/periodimg2.webp" 
                 alt="Menstrual Cycle Diagram"
                 width={600}
                 height={600}

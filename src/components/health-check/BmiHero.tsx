@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import Image from "next/image";
 
 interface BmiHeroProps {
   title: string;
@@ -12,14 +13,15 @@ const BmiHero = ({ title, description, backgroundImage }: BmiHeroProps) => {
   return (
     <section className="relative h-[65vh] md:h-[80vh] flex flex-col justify-end overflow-hidden pb-12 md:pb-24">
       {/* Background Image with Overlay */}
-      <div
-        className="absolute inset-0 z-0"
-        style={{
-          backgroundImage: `url('${backgroundImage}')`,
-          backgroundSize: 'cover',
-          backgroundPosition: 'top',
-        }}
-      >
+      <div className="absolute inset-0 z-0">
+        <Image
+          src={backgroundImage}
+          alt={title}
+          fill
+          priority
+          className="object-cover object-top"
+          quality={90}
+        />
         <div className="absolute inset-0 bg-primary-navy/40 backdrop-blur-[2px]"></div>
       </div>
 

@@ -2,7 +2,7 @@
   "hero": {
     "title": "Welcome to Pharma C",
     "description": "We are currently building a new digital experience to better serve our community across the UAE and the GCC",
-    "backgroundImage": "/about/abouthero.png"
+    "backgroundImage": "/about/abouthero.webp"
   },
   "story": {
     "title": "More Than a Pharmacy. A Promise of Care.",
@@ -55,17 +55,17 @@
         "description": "We help you understand your health so you can make confident decisions."
       }
     ],
-    "image": "/home/corevalues.jpg"
+    "image": "/home/corevalues.webp"
   },
   "mission": {
     "title": "Mission",
     "description": "Your health is our purpose. We care for you like family—offering honest advice, clear guidance, and only what you truly need.",
-    "image": "/about/aboutmission.png"
+    "image": "/about/aboutmission.webp"
   },
   "vision": {
     "title": "Vision",
     "description": "To be the most trusted pharmacy across the GCC and beyond—where every person feels like family, and healthcare is done the right way.",
-    "image": "/about/aboutvision.jpg"
+    "image": "/about/aboutvision.webp"
   },
   "timeline": {
     "title": "Our Milestones",
@@ -75,25 +75,25 @@
         "year": "2021",
         "title": "First Product Launch",
         "description": "Lorem ipsum dolor sit amet conse Lorem ipsum dolor sit amet cectetur. Lorem",
-        "image": "/about/timeline.jpg"
+        "image": "/about/timeline.webp"
       },
       {
         "year": "2022",
         "title": "Expansion to Sharjah",
         "description": "Lorem ipsum dolor sit amet conse Lorem ipsum dolor sit amet cectetur. Lorem",
-        "image": "/about/timeline.jpg"
+        "image": "/about/timeline.webp"
       },
       {
         "year": "2023",
         "title": "Award for Excellence",
         "description": "Lorem ipsum dolor sit amet conse Lorem ipsum dolor sit amet cectetur. Lorem",
-        "image": "/about/timeline.jpg"
+        "image": "/about/timeline.webp"
       },
       {
         "year": "2024",
         "title": "Digital Transformation",
         "description": "Lorem ipsum dolor sit amet conse Lorem ipsum dolor sit amet cectetur. Lorem",
-        "image": "/about/timeline.jpg"
+        "image": "/about/timeline.webp"
       }
     ]
   },
@@ -106,7 +106,7 @@
       "Abdul Rasheed, Founder of PharmC Group, grew up in a small village in central Kerala where strong community values shaped his outlook on life. When he moved to the UAE to begin his career as a pharmacist, he carried those values with him — serving patients with empathy, listening to their concerns, and understanding that reassurance can be as important as medicine. These early experiences shaped his belief that healthcare is not just a service, but a responsibility toward people and communities.",
       "In 2012, driven by this vision, he stepped into entrepreneurship and helped build a retail pharmacy venture that grew into a 25-branch network. Known for his people-first leadership, Abdul Rasheed focuses on creating teams that feel valued and supported, believing that empowered caregivers provide better patient care. Today, he leads PharmC's expansion across the UAE and GCC while pursuing a broader vision of clinics, hospitals, and healthcare education platforms that bring compassionate, high-quality care to more communities."
     ],
-    "image": "/about/abdulrasheed.png"
+    "image": "/about/abdulrasheed.webp"
   },
   "whyChoose": {
     "title": "Why Choose PharmC",
@@ -120,13 +120,13 @@
       "Community care, in-store and online"
     ],
     "images": [
-      "https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=800&q=80",
-      "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?w=400&q=80"
+      "/about/why1.webp",
+      "/about/why2.webp"
     ]
   },
   "team": {
     "title": "Meet our Team",
     "description": "Our dedicated professionals are here to provide the highest standard of care and expertise.",
-    "image": "/about/team.png"
+    "image": "/about/team.webp"
   }
 }

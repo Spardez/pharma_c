@@ -2,7 +2,7 @@
   "hero": {
     "title": "Blogs",
     "description": "Welcome to our resource hub. Explore our collection of informative health and wellness articles to stay ahead.",
-    "backgroundImage": "/home/corevalues.jpg"
+    "backgroundImage": "/blog/bloghero.webp"
   },
   "blogList": {
     "title": "Our Blogs",
@@ -19,6 +19,6 @@
     "description": "Stay updated with the latest health tips, healthcare news, and exclusive offers from Pharm C Pharmacy.",
     "buttonText": "Subscribe",
     "placeholder": "Enter your email address",
-    "newsletterImage": "/homebranch.png"
+    "newsletterImage": "/homebranch.webp"
   }
 }

@@ -1,6 +1,7 @@
 "use client";
 import React, { useEffect, useState } from "react";
 import { ChevronLeft, ChevronRight, Star, Loader2 } from "lucide-react";
+import Image from "next/image";
 import { motion, AnimatePresence } from "framer-motion";
 import { getData } from "@/lib/api";
 import data from "@/data/home.json";
@@ -104,8 +105,13 @@ const Testimonials = () => {
                 >
 
                   {/* Avatar */}
-                  <div className="w-24 h-24 rounded-full overflow-hidden border-4 border-slate-50 mb-8 shadow-sm">
-                    <img src={testimonial.image} alt={testimonial.name} className="w-full h-full object-cover" />
+                  <div className="w-24 h-24 rounded-full overflow-hidden border-4 border-slate-50 mb-8 shadow-sm relative">
+                    <Image 
+                      src={testimonial.image} 
+                      alt={testimonial.name} 
+                      fill
+                      className="object-cover" 
+                    />
                   </div>
 
                   {/* Stars */}

@@ -10,7 +10,7 @@ const BranchHero = () => {
       {/* Background Image with Overlay */}
       <div className="absolute inset-0 z-0">
         <Image
-          src="/branch/branchhero.png"
+          src="/branch/branchhero.webp"
           alt="Pharmacy Hero"
           fill
           className="object-cover"

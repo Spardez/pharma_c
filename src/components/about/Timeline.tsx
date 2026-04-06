@@ -3,6 +3,7 @@ import React, { useState } from "react";
 import aboutData from "@/data/about.json";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronDown } from "lucide-react";
+import Image from "next/image";
 
 const Timeline = () => {
   const { timeline } = aboutData;
@@ -88,9 +89,11 @@ const Timeline = () => {
                           transition={{ duration: 0.4, ease: "easeInOut" }}
                           className="w-full max-w-[500px] rounded-[24px] overflow-hidden shadow-lg"
                         >
-                          <img 
+                          <Image 
                             src={item.image} 
                             alt={item.title} 
+                            width={800}
+                            height={450}
                             className="w-full h-auto object-cover"
                           />
                         </motion.div>

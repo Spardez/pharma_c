@@ -1,8 +1,9 @@
 "use client";
 import React from "react";
-import { Check, ChevronRight } from "lucide-react";
+import { Check, ChevronRight, UserRound } from "lucide-react";
 import aboutData from "@/data/about.json";
 import { motion } from "framer-motion";
+import Image from "next/image";
 
 const WhyChoosePharmC = () => {
   const { whyChoose } = aboutData;
@@ -69,11 +70,21 @@ const WhyChoosePharmC = () => {
           className="relative"
         >
           <div className="grid grid-cols-3 gap-4">
-            <div className="col-span-2 aspect-[4/5] rounded-2xl overflow-hidden shadow-2xl">
-              <img src={whyChoose.images[0]} alt="Pharmacy" className="w-full h-full object-cover" />
+            <div className="col-span-2 aspect-[4/5] rounded-2xl overflow-hidden shadow-2xl relative min-h-[300px] md:min-h-[400px]">
+              <Image 
+                src={whyChoose.images[0]} 
+                alt="Pharmacy" 
+                fill
+                className="object-cover" 
+              />
             </div>
-            <div className="col-span-1 aspect-[2/5] rounded-2xl overflow-hidden shadow-2xl">
-              <img src={whyChoose.images[1]} alt="Pill detail" className="w-full h-full object-cover" />
+            <div className="col-span-1 aspect-[2/5] rounded-2xl overflow-hidden shadow-2xl relative min-h-[300px] md:min-h-[400px]">
+              <Image 
+                src={whyChoose.images[1]} 
+                alt="Pill detail" 
+                fill
+                className="object-cover" 
+              />
             </div>
           </div>
 

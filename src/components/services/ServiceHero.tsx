@@ -3,6 +3,7 @@
 import React from "react";
 import servicesData from "@/data/services.json";
 import { motion } from "framer-motion";
+import Image from "next/image";
 
 const ServiceHero = () => {
   const { hero } = servicesData;
@@ -10,14 +11,15 @@ const ServiceHero = () => {
   return (
     <section className="relative h-[65vh] md:h-[80vh] flex flex-col justify-end overflow-hidden pb-12 md:pb-24">
       {/* Background Image with Overlay */}
-      <div 
-        className="absolute inset-0 z-0"
-        style={{
-          backgroundImage: `url('${hero.backgroundImage}')`,
-          backgroundSize: 'cover',
-          backgroundPosition: 'center',
-        }}
-      >
+      <div className="absolute inset-0 z-0">
+        <Image
+          src={hero.backgroundImage}
+          alt="Service Hero"
+          fill
+          priority
+          className="object-cover object-center"
+          quality={90}
+        />
         <div className="absolute inset-0 bg-black/60 md:bg-black/40 z-10" />
       </div>
 

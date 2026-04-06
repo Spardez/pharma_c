@@ -2,7 +2,7 @@
   "hero": {
     "title": "Our Services",
     "description": "PharmC is evolving. We are currently building a new digital experience to better serve our community across the UAE and the GCC",
-    "backgroundImage": "/service/hero.png"
+    "backgroundImage": "/service/hero.webp"
   },
   "servicesSection": {
     "title": "Pharm C Services",
@@ -17,7 +17,7 @@
         "description": "We pride ourselves on offering one of the fastest delivery services across our coverage areas."
       }
     ],
-    "middleImage": "/service/services.png",
+    "middleImage": "/service/services.webp",
     "rightColumn": [
       {
         "title": "Payment Methods Accepted",

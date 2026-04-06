@@ -1,18 +1,68 @@
-"use client";
-
-import React from "react";
 import BmiHero from "@/components/health-check/BmiHero";
 import BmiCalculator from "@/components/health-check/BmiCalculator";
 import BmiInfo from "@/components/health-check/BmiInfo";
 import CTASection from "@/components/common/CTASection";
+import { Metadata } from "next";
+import { BASE_URL } from "../../../../environment";
 
-const BmiCalculatorPage = () => {
+export async function generateMetadata(): Promise<Metadata> {
+  try {
+    const res = await fetch(`${BASE_URL}seo/get/bmi`, { cache: "no-store" });
+
+    if (!res.ok) return {};
+
+    const seoResponse = await res.json();
+    const seo = seoResponse?.data;
+
+    if (!seo) return {};
+
+    return {
+      title: seo.metaTitle,
+      description: seo.metaDescription,
+      keywords: seo.metaKeywords,
+      robots: seo.robots,
+      openGraph: {
+        title: seo.ogTitle || seo.metaTitle,
+        description: seo.ogDescription || seo.metaDescription,
+        images: seo.ogImage ? [{ url: seo.ogImage }] : [],
+      },
+      alternates: {
+        canonical: seo.canonicalUrl,
+      },
+    };
+  } catch (err) {
+    console.error("Error fetching SEO metadata:", err);
+    return {};
+  }
+}
+
+const BmiCalculatorPage = async () => {
+  let seoData = null;
+
+  try {
+    const res = await fetch(`${BASE_URL}seo/get/bmi`, {
+      next: { revalidate: 60 },
+    });
+    const seoitem = await res.json();
+    seoData = seoitem.data;
+  } catch (err) {
+    console.error("Error loading SEO data:", err);
+  }
+
   return (
     <main className="min-h-screen">
+      {seoData?.structuredData && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+             __html: JSON.stringify(seoData.structuredData)
+          }}
+        />
+      )}
       <BmiHero
         title="Check Your Body Mass Index"
         description="Understand your healthy weight range instantly. Use our simple tool for an immediate analysis based on your height and weight."
-        backgroundImage="/banner1.png"
+        backgroundImage="/bmihero.webp"
       />
       
       <BmiCalculator />

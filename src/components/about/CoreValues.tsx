@@ -2,6 +2,7 @@
 import React from "react";
 import aboutData from "@/data/about.json";
 import { motion } from "framer-motion";
+import Image from "next/image";
 
 const CoreValues = () => {
   const { coreValues } = aboutData;
@@ -72,12 +73,13 @@ const CoreValues = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8, delay: 0.4 }}
-            className="w-full rounded-[24px] overflow-hidden shadow-2xl md:mt-4"
+            className="w-full rounded-[24px] overflow-hidden shadow-2xl md:mt-4 relative min-h-[300px] md:min-h-[400px]"
           >
-            <img 
+            <Image 
               src={coreValues.image} 
               alt="Pharmacists at work" 
-              className="w-full h-auto object-cover"
+              fill
+              className="object-cover"
             />
           </motion.div>
         </div>
