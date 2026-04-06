@@ -1,61 +1,12 @@
+"use client";
+
+import React from "react";
 import Image from "next/image";
-import { BASE_URL } from "../../../environment";
-import { Metadata } from "next";
+import Link from "next/link";
 
-export async function generateMetadata(): Promise<Metadata> {
-  try {
-    const res = await fetch(`${BASE_URL}seo/get/privacy`, { cache: "no-store" });
-
-    if (!res.ok) return {};
-
-    const seoResponse = await res.json();
-    const seo = seoResponse?.data;
-
-    if (!seo) return {};
-
-    return {
-      title: seo.metaTitle,
-      description: seo.metaDescription,
-      keywords: seo.metaKeywords,
-      robots: seo.robots,
-      openGraph: {
-        title: seo.ogTitle || seo.metaTitle,
-        description: seo.ogDescription || seo.metaDescription,
-        images: seo.ogImage ? [{ url: seo.ogImage }] : [],
-      },
-      alternates: {
-        canonical: seo.canonicalUrl,
-      },
-    };
-  } catch (err) {
-    console.error("Error fetching SEO metadata:", err);
-    return {};
-  }
-}
-
-const PrivacyPolicy = async () => {
-  let seoData = null;
-
-  try {
-    const res = await fetch(`${BASE_URL}seo/get/privacy`, {
-      next: { revalidate: 60 },
-    });
-    const seoitem = await res.json();
-    seoData = seoitem.data;
-  } catch (err) {
-    console.error("Error loading SEO data:", err);
-  }
-
+const PrivacyPolicy = () => {
   return (
     <main className="min-h-screen bg-white pb-20 font-satoshi">
-      {seoData?.structuredData && (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-             __html: JSON.stringify(seoData.structuredData)
-          }}
-        />
-      )}
       {/* Official Header Section - Responsive Layout */}
       <section className="bg-primary-navy h-[40vh] sm:h-[40vh] px-6 sm:px-12 pb-8 sm:pb-12 flex items-end">
         <div className="max-w-7xl mx-auto w-full flex flex-col sm:flex-row items-start sm:items-end justify-between gap-6 sm:gap-8">
