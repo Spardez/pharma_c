@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import { Phone, Mail, MapPin } from "lucide-react";
+import { Phone, MapPin, Globe, Mail } from "lucide-react";
 import data from "@/data/home.json";
 import Image from "next/image";
 
@@ -15,93 +15,147 @@ const Footer = () => {
     ),
     linkedin: (
       <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
-      <path d="M20.447 20.452H16.9v-5.569c0-1.328-.027-3.037-1.85-3.037-1.852 0-2.136 1.445-2.136 2.939v5.667H9.367V9h3.4v1.561h.049c.474-.9 1.633-1.85 3.358-1.85 3.593 0 4.256 2.365 4.256 5.438v6.303zM5.337 7.433a2.063 2.063 0 1 1 0-4.126 2.063 2.063 0 0 1 0 4.126zM6.89 20.452H3.783V9H6.89v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
-    </svg>
+        <path d="M20.447 20.452H16.9v-5.569c0-1.328-.027-3.037-1.85-3.037-1.852 0-2.136 1.445-2.136 2.939v5.667H9.367V9h3.4v1.561h.049c.474-.9 1.633-1.85 3.358-1.85 3.593 0 4.256 2.365 4.256 5.438v6.303zM5.337 7.433a2.063 2.063 0 1 1 0-4.126 2.063 2.063 0 0 1 0 4.126zM6.89 20.452H3.783V9H6.89v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" />
+      </svg>
+    ),
+    facebook: (
+      <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M22 12c0-5.523-4.477-10-10-10S2 6.477 2 12c0 4.991 3.657 9.128 8.438 9.878v-6.987h-2.54V12h2.54V9.797c0-2.506 1.492-3.89 3.777-3.89 1.094 0 2.238.195 2.238.195v2.46h-1.26c-1.243 0-1.63.771-1.63 1.562V12h2.773l-.443 2.89h-2.33v6.988C18.343 21.128 22 16.991 22 12z" />
+      </svg>
     ),
   };
 
   return (
-    <footer className="bg-primary-navy pt-16 pb-8 text-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-8 pb-12 border-b border-white/10">
-          {/* Brand Column */}
-          <div className="space-y-6 col-span-2 md:col-span-1 lg:col-span-1">
-            <Link href="/" className="inline-block">
-              <Image
-                src={footer.logo}
-                alt="Pharma-C Logo"
-                width={140}
-                height={40}
-                className="object-contain"
-                priority
-              />
-            </Link>
-            <p className="text-white text-sm leading-relaxed max-w-xs">
-              {footer.description}
-            </p>
-            <div className="flex space-x-4">
+    <footer className="bg-primary-navy pt-20 pb-10 text-white font-outfit">
+      <div className="max-w-8xl mx-auto px-6 lg:px-16">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-4">
+          
+          {/* Left Section: Logo, Description, Socials, Assets */}
+          <div className="space-y-4">
+            <div className="space-y-6">
+              <Link href="/" className="inline-block">
+                <Image
+                  src={footer.logo}
+                  alt="Pharm C Logo"
+                  width={160}
+                  height={50}
+                  className="object-contain"
+                  priority
+                />
+              </Link>
+              <p className="text-white/80 text-base leading-relaxed max-w-lg">
+                {footer.description}
+              </p>
+            </div>
+
+            {/* Social Icons */}
+            <div className="flex items-center space-x-6">
               {footer.socials.map((social, index) => (
                 <a
                   key={index}
                   href={social.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-10 h-10 flex items-center justify-center rounded-full bg-white/10 text-white hover:bg-primary-blue hover:text-white transition-all"
+                  className="text-white hover:text-primary-blue transition-all duration-300"
                   aria-label={social.name}
                 >
                   {socialIcons[social.name as keyof typeof socialIcons]}
                 </a>
               ))}
             </div>
+
+            {/* Delivery Banner and Toll Free Section */}
+            <div className="space-y-2">
+              <div className="relative w-full">
+                <Image
+                  src="/express.webp"
+                  alt="Free Express Delivery"
+                  width={100}
+                  height={80}
+                  className="object-contain"
+                />
+              </div>
+              
+              <div className="flex items-center space-x-2">
+                <Image
+                  src="/toll.png"
+                  alt="Toll Free"
+                  width={45}
+                  height={45}
+                  className="object-contain"
+                />
+                <span className="text-lg font-semibold tracking-wide">
+                  {footer.contact.phone}
+                </span>
+              </div>
+            </div>
           </div>
 
-          {/* Links Columns */}
-          {footer.links.map((linkGroup, index) => (
-            <div key={index} className="space-y-6">
-              <h3 className="text-sm font-bold text-white uppercase tracking-wider">
-                {linkGroup.title}
+          {/* Right Section: Links Grid */}
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-12 lg:gap-2">
+            {/* Links Columns */}
+            {footer.links.map((linkGroup, index) => (
+              <div key={index} className="space-y-6">
+                <h3 className="text-lg font-bold text-white tracking-wide">
+                  {linkGroup.title}
+                </h3>
+                <ul className="space-y-4">
+                  {linkGroup.items.map((item, itemIndex) => (
+                    <li key={itemIndex}>
+                      <Link
+                        href={item.href}
+                        className="text-white/70 hover:text-white transition-colors duration-200"
+                      >
+                        {item.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+
+            {/* Contact Column */}
+            <div className="space-y-6">
+              <h3 className="text-lg font-bold text-white tracking-wide">
+                Contact
               </h3>
-              <ul className="space-y-4">
-                {linkGroup.items.map((item, itemIndex) => (
-                  <li key={itemIndex}>
-                    <Link
-                      href={item.href}
-                      className="text-sm text-white hover:text-white transition-colors"
-                    >
-                      {item.label}
-                    </Link>
-                  </li>
-                ))}
+              <ul className="space-y-5">
+                <li className="flex items-start group">
+                  <div className="w-10 h-10 flex items-center justify-center rounded-full bg-white/5 group-hover:bg-primary-blue/20 transition-colors mr-4 shrink-0">
+                    <Phone className="w-5 h-5 text-white" />
+                  </div>
+                  <a href={`tel:${footer.contact.phone}`} className="text-white/70 group-hover:text-white transition-colors pt-2">
+                    {footer.contact.phone}
+                  </a>
+                </li>
+                <li className="flex items-start group">
+                  <div className="w-10 h-10 flex items-center justify-center rounded-full bg-white/5 group-hover:bg-primary-blue/20 transition-colors mr-4 shrink-0">
+                    <Mail className="w-5 h-5 text-white" />
+                  </div>
+                  <a
+                    href={`mailto:${footer.contact.email}`}
+                    className="text-white/70 group-hover:text-white transition-colors pt-2"
+                  >
+                    {footer.contact.email}
+                  </a>
+                </li>
+                <li className="flex items-start group">
+                  <div className="w-10 h-10 flex items-center justify-center rounded-full bg-white/5 group-hover:bg-primary-blue/20 transition-colors mr-4 shrink-0">
+                    <MapPin className="w-5 h-5 text-white" />
+                  </div>
+                  <span className="text-white/70 group-hover:text-white transition-colors pt-2 leading-relaxed">
+                    {footer.contact.address}
+                  </span>
+                </li>
               </ul>
             </div>
-          ))}
-
-          {/* Contact Column */}
-          <div className="space-y-6 col-span-2 md:col-span-1 lg:col-span-1">
-            <h3 className="text-sm font-bold text-white uppercase tracking-wider">
-              Contact us
-            </h3>
-            <ul className="space-y-4">
-              <li className="flex items-start">
-                <Phone className="w-5 h-5 text-white mr-3 shrink-0" />
-                <span className="text-sm text-white">{footer.contact.phone}</span>
-              </li>
-              <li className="flex items-start">
-                <Mail className="w-5 h-5 text-white mr-3 shrink-0" />
-                <span className="text-sm text-white">{footer.contact.email}</span>
-              </li>
-              <li className="flex items-start">
-                <MapPin className="w-5 h-5 text-white mr-3 shrink-0" />
-                <span className="text-sm text-white">{footer.contact.address}</span>
-              </li>
-            </ul>
           </div>
         </div>
 
-        {/* Bottom Bar */}
-        <div className="pt-8 flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
-          <p className="text-xs text-white">
-            © {new Date().getFullYear()} Pharma-C. All rights reserved.
+        {/* Bottom Bar separator */}
+        <div className="mt-1 pt-4 border-t border-white/10">
+          <p className="text-sm text-white/50">
+            {new Date().getFullYear()} Pharm C. All rights reserved
           </p>
         </div>
       </div>

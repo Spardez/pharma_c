@@ -69,11 +69,11 @@ const Hero = () => {
               transition: { staggerChildren: 0.1 }
             }
           }}
-          className="flex flex-col md:grid md:grid-cols-2 gap-8 items-start md:items-end text-left"
+          className="flex flex-col md:grid md:grid-cols-[60%_40%] gap-10 items-start md:items-end text-left"
         >
 
           {/* LEFT — Badge + Title */}
-          <div className="max-w-[700px] w-full self-end">
+          <div className="w-full self-end">
             <motion.span
               variants={{
                 initial: { opacity: 0, y: 20 },
@@ -98,7 +98,7 @@ const Hero = () => {
           </div>
 
           {/* RIGHT — Controls */}
-          <div className="flex flex-col items-start gap-5 w-full self-end max-w-sm ml-auto">
+          <div className="flex flex-col items-start gap-5 w-full self-end max-w-sm ml-auto pr-4 md:pr-6 lg:pr-0">
 
             {/* View our Branches pill */}
             <motion.div

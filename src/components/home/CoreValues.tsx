@@ -85,7 +85,7 @@ const CoreValues = () => {
                     className="object-contain brightness-0 invert"
                   />
                 </div>
-                <h3 className="text-xl md:text-2xl font-bold text-white">
+                <h3 className=" font-plus-jakarta font-medium text-[16px] leading-6 text-center sm:text-[18px] sm:leading-7 md:text-[20px] md:leading-7 text-white">
                   {item.title}
                 </h3>
               </div>

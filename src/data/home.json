@@ -274,54 +274,28 @@
     "logo": "/logo/logowhite.png",
     "description": "Redefining pharmaceutical excellence through personalized care. At Pharm C, we blend world-class healthcare standards with a human touch to support your journey to wellness.",
     "socials": [
-  { "name": "instagram", "url": "https://www.instagram.com/pharmcpharmacy?igsh=MWl4a2lsNzQ0NG4xNA==" },
-  { "name": "linkedin", "url": "https://www.linkedin.com/company/pharmcae/" }
-],
+      { "name": "linkedin", "url": "https://www.linkedin.com/company/pharmcae/" },
+      { "name": "instagram", "url": "https://www.instagram.com/pharmcpharmacy?igsh=MWl4a2lsNzQ0NG4xNA==" },
+      { "name": "facebook", "url": "https://www.facebook.com/pharmcae/" }
+    ],
     "links": [
       {
         "title": "Explore",
         "items": [
-          {
-            "label": "Home",
-            "href": "/"
-          },
-          {
-            "label": "About us",
-            "href": "/about/aboutus"
-          },
-          {
-            "label": "Branches",
-            "href": "/branches"
-          },
-          {
-            "label": "BMI Calculator",
-            "href": "/health-check/bmi-calculator"
-          },
-          {
-            "label": "Period Tracker",
-            "href": "/health-check/period-tracker"
-          }
+          { "label": "Home", "href": "/" },
+          { "label": "About us", "href": "/about/aboutus" },
+          { "label": "Branches", "href": "/branches" },
+          { "label": "BMI Calculator", "href": "/health-check/bmi-calculator" },
+          { "label": "Period Tracker", "href": "/health-check/period-tracker" }
         ]
       },
       {
         "title": "More info",
         "items": [
-          {
-            "label": "Career",
-            "href": "/career"
-          },
-          {
-            "label": "Contact Us",
-            "href": "/contact"
-          },
-          {
-            "label": "Terms of Service",
-            "href": "/terms"
-          },
-          {
-            "label": "Privacy Policy",
-            "href": "/privacy"
-          }
+          { "label": "Careers", "href": "/career" },
+          { "label": "Contact us", "href": "/contact" },
+          { "label": "Terms & Conditions", "href": "/terms" },
+          { "label": "Privacy Policy", "href": "/privacy" }
         ]
       }
     ],

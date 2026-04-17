@@ -153,7 +153,7 @@ function ImageCard({ src, alt = "pharmacy", className = "" }: ImageCardProps) {
 const Stats = () => {
   return (
     <section className="bg-white py-16 md:py-24 px-4 md:px-6 overflow-x-hidden">
-      <div className="max-w-[1240px] mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-4 md:gap-5">
+      <div className="max-w-[1240px] mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 md:gap-5">
         {/* ── Row 1 ── */}
 
         <motion.div
