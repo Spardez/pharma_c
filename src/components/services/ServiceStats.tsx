@@ -1,16 +1,16 @@
 "use client";
 
 import React from "react";
-import { FlaskConical, Users, Stethoscope, MapPinned } from "lucide-react";
 import servicesData from "@/data/services.json";
 import Counter from "./Counter";
 import { motion } from "framer-motion";
+import Image from "next/image";
 
 const iconMap = {
-  flask: <FlaskConical className="w-12 h-12 stroke-[1.5]" />,
-  users: <Users className="w-12 h-12 stroke-[1.5]" />,
-  "user-check": <Stethoscope className="w-12 h-12 stroke-[1.5]" />,
-  "map-pin": <MapPinned className="w-12 h-12 stroke-[1.5]" />,
+  flask: "/home/medicine.svg",
+  users: "/home/userstar.svg",
+  "user-check": "/home/pharmacist.svg",
+  "map-pin": "/home/map.svg",
 };
 
 const ServiceStats = () => {
@@ -36,8 +36,14 @@ const ServiceStats = () => {
               className="flex flex-col items-center"
             >
               {/* Icon Container */}
-              <div className="mb-4 md:mb-6 opacity-90 scale-75 md:scale-100">
-                {iconMap[stat.icon as keyof typeof iconMap]}
+              <div className="mb-4 md:mb-6 opacity-90 scale-75 md:scale-100 h-12 w-12 relative flex items-center justify-center">
+                <Image
+                  src={iconMap[stat.icon as keyof typeof iconMap]}
+                  alt={stat.label}
+                  width={48}
+                  height={48}
+                  className="object-contain brightness-0 invert"
+                />
               </div>
               
               {/* Value */}

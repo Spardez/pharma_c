@@ -10,27 +10,31 @@
     "leftColumn": [
       {
         "title": "24x7 Online Pharmacy Services",
-        "description": "We provide a fully operational 24x7 online pharmacy service designed for convenience, speed, and reliability."
+        "description": "We provide a fully operational 24x7 online pharmacy service designed for convenience, speed, and reliability.",
+        "image": "/service/online.svg"
       },
       {
         "title": "Free Express Delivery Service",
-        "description": "We pride ourselves on offering one of the fastest delivery services across our coverage areas."
+        "description": "We pride ourselves on offering one of the fastest delivery services across our coverage areas.",
+        "image": "/service/free.svg"
       }
     ],
     "middleImage": "/service/services.webp",
     "rightColumn": [
       {
         "title": "Payment Methods Accepted",
-        "description": "We provide flexible and secure payment options for customer convenience cash, debit card, credit card, tabby"
+        "description": "We provide flexible and secure payment options for customer convenience cash, debit card, credit card, tabby",
+        "image": "/service/money.svg"
       },
       {
         "title": "Insurance Network Coverage",
-        "description": "We are empaneled with major insurance providers across the UAE, ensuring seamless claim processing and hassle-free service for insured customers."
+        "description": "We are empaneled with major insurance providers across the UAE, ensuring seamless claim processing and hassle-free service for insured customers.",
+        "image": "/service/insurence.svg"
       }
     ],
     "stats": [
       {
-        "value": 60,
+        "value": 8000,
         "suffix": "+",
         "label": "Authentic medicines",
         "icon": "flask"

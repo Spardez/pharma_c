@@ -12,26 +12,31 @@
       "Today, that strong foundation evolves into PharmC — a renewed identity shaped by experience, strengthened systems, and a forward-looking vision. As a growing pharmacy chain in the UAE, PharmC is steadily expanding its role, moving beyond retail pharmacy toward becoming a comprehensive healthcare provider across the GCC in the years ahead."
     ]
   },
+  "branding": {
+    "image": "/about/we.svg",
+    "line1": "are not just dispensing medicines.",
+    "line2": "are delivering confidence, clarity and care."
+  },
   "features": [
     {
       "title": "Certified pharmacists",
       "description": "Licensed pharmacists review prescriptions to ensure the right medication, correct dosage, and safe guidance for every patient.",
-      "icon": "check-circle"
+      "icon": "/home/certified.svg"
     },
     {
       "title": "Personalized guidance",
       "description": "We take the time to understand each patient’s needs, offering clear advice and attentive care without rushing the consultation.",
-      "icon": "hand"
+      "icon": "/home/personal.svg"
     },
     {
       "title": "Transparent & fair pricing",
       "description": "Clear, honest pricing with no hidden charges, ensuring patients receive quality care at a fair and affordable cost.",
-      "icon": "lightbulb"
+      "icon": "/about/cash.webp"
     },
     {
       "title": "Fast & reliable service",
       "description": "Efficient, dependable support ensuring patients receive medications & expert assistance without delay.",
-      "icon": "users"
+      "icon": "/home/startuser.svg"
     }
   ],
   "coreValues": {

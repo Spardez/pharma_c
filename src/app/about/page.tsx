@@ -5,7 +5,6 @@ import MissionVision from "@/components/about/MissionVision";
 import Timeline from "@/components/about/Timeline";
 import FounderBio from "@/components/about/FounderBio";
 import WhyChoosePharmC from "@/components/about/WhyChoosePharmC";
-import TeamSection from "@/components/about/TeamSection";
 import FAQSection from "@/components/contact/FAQSection";
 import { BASE_URL } from "../../../environment";
 import { Metadata } from "next";
@@ -72,7 +71,6 @@ export default async function AboutPage() {
       <Timeline/>
       <FounderBio/>
       <WhyChoosePharmC/>
-      <TeamSection/>
       <FAQSection page="about" />
       <NewsletterSection 
         title="Stay Informed on Wellness" 

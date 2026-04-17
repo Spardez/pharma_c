@@ -41,7 +41,7 @@ const ServiceGrid = () => {
           <h2 className="font-plus-jakarta font-medium text-[28px] leading-[28px] sm:text-[32px] sm:leading-[28px] md:text-[36px] md:leading-[28px] lg:text-[40px] lg:leading-[28px] tracking-normal text-black  mb-4 md:mb-6">
             {servicesSection.title}
           </h2>
-          <p className="font-satoshi text-black font-normal text-[16px] leading-[24px] sm:text-[18px] sm:leading-[26px] md:text-[20px] md:leading-[28px] tracking-normal text-center">
+          <p className="font-satoshi text-black font-normal text-[16px] leading-[24px] sm:text-[18px] sm:leading-[26px] md:text-[20px] md:leading-[28px] tracking-normal text-left">
             {servicesSection.description}
           </p>
         </motion.div>
@@ -62,23 +62,34 @@ const ServiceGrid = () => {
             <div className="flex flex-col justify-between h-full">
               {servicesSection.leftColumn.map((service: any, index: number) => (
                 <React.Fragment key={index}>
-                  <div className="py-4 md:py-6 first:pt-0 last:pb-0">
-                    <h3 className="font-plus-jakarta font-medium text-[16px] leading-[24px] sm:text-[18px] sm:leading-[26px] md:text-[20px] md:leading-[28px] tracking-normal text-black text-black text-center md:mb-4">
+                  <div className="py-4 md:py-6 first:pt-0 last:pb-0 flex flex-col items-start">
+                    {service.image && (
+                      <div className="mb-4">
+                        <Image
+                          src={service.image}
+                          alt={service.title}
+                          width={48}
+                          height={48}
+                          className="object-contain"
+                        />
+                      </div>
+                    )}
+                    <h3 className="font-plus-jakarta font-medium text-[16px] leading-[24px] sm:text-[18px] sm:leading-[26px] md:text-[20px] md:leading-[28px] tracking-normal text-black text-left mb-2 md:mb-4">
                       {service.title}
                     </h3>
-                    <p className="font-satoshi font-normal text-[14px] leading-[20px] sm:text-[15px] sm:leading-[22px] md:text-[16px] md:leading-[24px] tracking-normal text-center">
+                    <p className="font-satoshi font-normal text-[14px] leading-[20px] sm:text-[15px] sm:leading-[22px] md:text-[16px] md:leading-[24px] tracking-normal text-left">
                       {service.description}
                     </p>
                   </div>
- 
+
                   {index < servicesSection.leftColumn.length - 1 && (
-                    <div className="border-t border-gray-200 my-4 md:my-6" />
+                    <div className="border-t border-gray-200 my-4 md:my-6 w-full" />
                   )}
                 </React.Fragment>
               ))}
             </div>
           </motion.div>
- 
+
           {/* Middle Column (Image) */}
           <motion.div 
             variants={itemVariants}
@@ -91,7 +102,7 @@ const ServiceGrid = () => {
               className="object-cover"
             />
           </motion.div>
- 
+
           {/* Right Column */}
           <motion.div 
             variants={itemVariants}
@@ -100,17 +111,28 @@ const ServiceGrid = () => {
             <div className="flex flex-col justify-between h-full">
               {servicesSection.rightColumn.map((service: any, index: number) => (
                 <React.Fragment key={index}>
-                  <div className="py-4 md:py-6 first:pt-0 last:pb-0">
-                    <h3 className="font-plus-jakarta font-medium text-[16px] leading-[24px] sm:text-[18px] sm:leading-[26px] md:text-[20px] md:leading-[28px] tracking-normal text-black text-black text-center md:mb-4">
+                  <div className="py-4 md:py-6 first:pt-0 last:pb-0 flex flex-col items-start">
+                    {service.image && (
+                      <div className="mb-4">
+                        <Image
+                          src={service.image}
+                          alt={service.title}
+                          width={48}
+                          height={48}
+                          className="object-contain"
+                        />
+                      </div>
+                    )}
+                    <h3 className="font-plus-jakarta font-medium text-[16px] leading-[24px] sm:text-[18px] sm:leading-[26px] md:text-[20px] md:leading-[28px] tracking-normal text-black text-left mb-2 md:mb-4">
                       {service.title}
                     </h3>
-                    <p className="font-satoshi font-normal text-[14px] leading-[20px] sm:text-[15px] sm:leading-[22px] md:text-[16px] md:leading-[24px] tracking-normal text-center">
+                    <p className="font-satoshi font-normal text-[14px] leading-[20px] sm:text-[15px] sm:leading-[22px] md:text-[16px] md:leading-[24px] tracking-normal text-left">
                       {service.description}
                     </p>
                   </div>
- 
+
                   {index < servicesSection.rightColumn.length - 1 && (
-                    <div className="border-t border-gray-200 my-4 md:my-6" />
+                    <div className="border-t border-gray-200 my-4 md:my-6 w-full" />
                   )}
                 </React.Fragment>
               ))}

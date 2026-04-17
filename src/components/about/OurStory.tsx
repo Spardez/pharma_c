@@ -1,23 +1,16 @@
 "use client";
 import React from "react";
-import {  CheckCircle, HeartHandshake, Lightbulb, PersonStanding, Users } from "lucide-react";
 import aboutData from "@/data/about.json";
 import { motion } from "framer-motion";
-
-const iconMap = {
-  "check-circle": CheckCircle,
-  "hand": HeartHandshake,
-  "lightbulb": Lightbulb,
-  "users": Users,
-};
+import Image from "next/image";
 
 const OurStory = () => {
-  const { story, features } = aboutData;
+  const { story, features, branding } = aboutData;
 
   return (
     <section className="bg-white py-20 px-6">
-      <div className="max-w-4xl mx-auto text-center mb-20">
-        {/* Top Icon */}
+      <div className="max-w-4xl mx-auto text-center mb-16">
+        {/* Top Icon/Image */}
         <motion.div 
           initial={{ opacity: 0, scale: 0.8 }}
           whileInView={{ opacity: 1, scale: 1 }}
@@ -25,7 +18,13 @@ const OurStory = () => {
           transition={{ duration: 0.6 }}
           className="flex justify-center mb-8"
         >
-          <PersonStanding className="w-12 h-12 text-[#00A1E4]"/>
+          <Image 
+            src="/about/abouticon.webp" 
+            alt="Medical Symbol" 
+            width={48} 
+            height={48} 
+            className="w-12 h-12"
+          />
         </motion.div>
 
         <motion.h2 
@@ -52,16 +51,36 @@ const OurStory = () => {
             </motion.p>
           ))}
         </div>
-      </div>
 
-      {/* Divider */}
-      <motion.div 
-        initial={{ scaleX: 0 }}
-        whileInView={{ scaleX: 1 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.8, delay: 0.5 }}
-        className="max-w-6xl mx-auto border-t border-slate-100 my-16 origin-left" 
-      />
+        {/* Branding Tagline */}
+        {branding && (
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.6 }}
+            className="mt-12 flex flex-col items-center justify-center sm:flex-row sm:gap-1"
+          >
+            <div className="mb-2 sm:mb-0">
+              <Image 
+                src={branding.image} 
+                alt="We Branding" 
+                width={60} 
+                height={60} 
+                className=" object-contain"
+              />
+            </div>
+            <div className="text-left">
+              <p className="font-plus-jakarta font-bold text-[16px] text-[#2D2D2D] leading-[1.2]">
+                {branding.line1}
+              </p>
+              <p className="font-plus-jakarta font-bold text-[16px] text-[#525252] leading-[1.2]">
+                {branding.line2}
+              </p>
+            </div>
+          </motion.div>
+        )}
+      </div>
 
       {/* Features Row */}
       <motion.div 
@@ -76,10 +95,9 @@ const OurStory = () => {
             }
           }
         }}
-        className="max-w-6xl mx-auto grid grid-cols-2 md:grid-cols-4 gap-8"
+        className="max-w-7xl mx-auto grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 px-4"
       >
         {features.map((item: any, idx: number) => {
-          const Icon = iconMap[item.icon as keyof typeof iconMap] || CheckCircle;
           return (
             <motion.div 
               key={idx}
@@ -88,14 +106,24 @@ const OurStory = () => {
                 animate: { opacity: 1, y: 0 }
               }}
               transition={{ duration: 0.5 }}
-              className="flex flex-col items-center text-center group"
+              className="flex flex-col items-start text-left p-8 rounded-[24px] bg-white border border-[#E5E7EB] transition-all duration-300 hover:bg-[#00A1E4] group hover:shadow-xl hover:shadow-[#00A1E4]/20"
             >
-              <div className="w-16 h-16 rounded-full bg-slate-50 flex items-center justify-center mb-4 transition-all duration-300 group-hover:bg-[#00A1E4] group-hover:text-white">
-                <Icon size={32} className="text-[#00A1E4] group-hover:text-white transition-colors" />
+              <div className="w-14 h-14 rounded-2xl flex items-center justify-center mb-8  transition-colors duration-300">
+                <Image 
+                  src={item.icon} 
+                  alt={item.title} 
+                  width={32} 
+                  height={32} 
+                  className="transition-all duration-300 group-hover:brightness-0 group-hover:invert"
+                />
               </div>
-              <p className="font-plus-jakarta font-medium text-[16px] leading-[24px] sm:text-[18px] sm:leading-[26px] md:text-[20px] md:leading-[28px] tracking-normal">
-                {item.title}
-              </p>
+              <h3 className="font-plus-jakarta font-semibold text-[18px] leading-[1.3] md:text-[18px] md:leading-[24px] lg:text-[20px] lg:leading-[28px] mb-2 transition-colors duration-300 group-hover:text-white">
+  {item.title}
+</h3>
+
+<p className="font-satoshi font-normal text-[15px] leading-[1.6] md:text-[14px] md:leading-[22px] lg:text-[16px] lg:leading-[24px] transition-colors duration-300 group-hover:text-white">
+  {item.description}
+</p>
             </motion.div>
           );
         })}
