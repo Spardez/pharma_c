@@ -1,0 +1,61 @@
+{
+  "hero": {
+    "title": "Our Pharmacists",
+    "description": "PharmC is evolving. We are currently building a new digital experience to better serve our community across the UAE and the GCC",
+    "backgroundImage": "/about/teampharmc.webp"
+  },
+  "intro": {
+    "title": "Meet our Team",
+    "description": "Meet the dedicated professionals driving innovation at Pharm C. "
+  },
+  "team": [
+    {
+      "name": "Mahmoud Ahmed Ismail Ahmed Younes",
+      "designation": "Super Store Manager",
+      "license": "15834886-002",
+      "image": "/team/ismail.webp"
+    },
+    {
+      "name": "Mohammed Afham Variyathodi",
+      "designation": "Pharmacist",
+      "license": "T12183",
+      "image": "/team/afham.webp"
+    },
+    {
+      "name": "Abdul Ajmal Safwan",
+      "designation": "Super Store Manager",
+      "license": "T11528",
+      "image": "/team/ajmal.webp"
+    },
+    {
+      "name": "Mohammed Sajadth Kanneeri",
+      "designation": "Pharmacist",
+      "license": "95296919-002",
+      "image": "/team/kanneri.webp"
+    },
+    {
+      "name": "Shyma Rejeesh",
+      "designation": "Store Manager",
+      "license": "T10182",
+      "image": "/team/shyma.webp"
+    },
+    {
+      "name": "Abdul Mujeeb",
+      "designation": "Super Store Manager",
+      "license": "15834886-002",
+      "image": "/team/majeed.webp"
+    },
+    {
+      "name": "Arif Abbas",
+      "designation": "Super Store Manager",
+      "license": "15834886-002",
+      "image": "/team/arif.webp"
+    },
+    {
+      "name": "Suhail",
+      "designation": "Super Store Manager",
+      "license": "15834886-002",
+      "image": "/team/suhail.webp"
+    }
+  ]
+}

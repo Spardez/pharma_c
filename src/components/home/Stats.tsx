@@ -1,10 +1,9 @@
 "use client";
-import { Users, Pill, Star, MapPin, UserRound, LucideIcon } from "lucide-react";
+import { Star, LucideIcon } from "lucide-react";
 import { motion } from "framer-motion";
 import Image from "next/image";
 import data from "@/data/home.json";
 import Counter from "../services/Counter";
-
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 
@@ -37,19 +36,17 @@ interface StarRatingProps {
 
 // ─── Constants ───────────────────────────────────────────────────────────────
 
-const iconMap: Record<IconKey, LucideIcon> = {
-  users: Users,
-  pill: Pill,
-  star: Star,
-  "map-pin": MapPin,
-  pharmacist: UserRound,
+// Map icon keys to your SVG file paths in /public
+const iconMap: Record<Exclude<IconKey, "star">, string> = {
+  users:       "/home/userstar.svg",
+  pill:        "/home/medicine.svg",
+  "map-pin":   "/home/map.svg",
+  pharmacist:  "/home/pharmacist.svg",
 };
 
 // Placeholder images
-const pharmacyImg =
-  "/home/stat1.webp";
-const labImg =
-  "/home/stat2.webp";
+const pharmacyImg = "/home/stat1.webp";
+const labImg      = "/home/stat2.webp";
 
 // ─── Sub-components ──────────────────────────────────────────────────────────
 
@@ -69,29 +66,38 @@ function StarRating({ value }: StarRatingProps) {
           <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
         </svg>
       ))}
-      <span className="text-[14px] font-bold ml-1 text-slate-800"><Counter end={value} decimals={1} /></span>
+      <span className="text-[14px] font-bold ml-1 text-slate-800">
+        <Counter end={value} decimals={1} />
+      </span>
     </div>
   );
 }
 
-function StatCard({ icon, value, label, sub, className = "", noBackground = false }: StatCardProps) {
-  const Icon = iconMap[icon];
+function StatCard({
+  icon,
+  value,
+  label,
+  sub,
+  className = "",
+  noBackground = false,
+}: StatCardProps) {
   const isRating = icon === "star";
+  const svgSrc = !isRating ? iconMap[icon as Exclude<IconKey, "star">] : null;
 
   return (
     <motion.div
       initial={{ opacity: 0, scale: 0.8 }}
       whileInView={{ opacity: 1, scale: 1 }}
       viewport={{ once: true, margin: "-50px" }}
-      transition={{
-        type: "spring",
-        stiffness: 260,
-        damping: 20,
-        delay: 0.1
+      transition={{ type: "spring", stiffness: 260, damping: 20, delay: 0.1 }}
+      whileHover={{
+        y: -5,
+        boxShadow:
+          "0 10px 25px -5px rgba(0,0,0,0.1), 0 8px 10px -6px rgba(0,0,0,0.1)",
       }}
-      whileHover={{ y: -5, boxShadow: "0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.1)" }}
-      className={`rounded-2xl flex flex-col items-center justify-center gap-2 min-h-[180px] p-8 transition-shadow duration-300 ${noBackground ? "bg-transparent" : "bg-[#F1F5F9]"
-        } ${className}`}
+      className={`rounded-2xl flex flex-col items-center justify-center gap-2 min-h-[180px] p-8 transition-shadow duration-300 ${
+        noBackground ? "bg-transparent" : "bg-[#F1F5F9]"
+      } ${className}`}
     >
       {isRating ? (
         <>
@@ -102,13 +108,19 @@ function StatCard({ icon, value, label, sub, className = "", noBackground = fals
         </>
       ) : (
         <>
-          {Icon && (
+          {svgSrc && (
             <div className="mb-2">
-              <Icon size={42} className="text-[#0088CC]" strokeWidth={1} />
+              <Image
+                src={svgSrc}
+                alt={icon}
+                width={60}
+                height={60}  // won't tint — remove if not needed
+              />
             </div>
           )}
           <span className="font-plus-jakarta font-medium text-[32px] leading-[1.2] text-center md:text-[36px] md:leading-[40px] lg:text-[40px] lg:leading-[43px] text-black">
-            <Counter end={parseFloat(String(value))} />{String(value).replace(/[0-9.]/g, '')}
+            <Counter end={parseFloat(String(value))} />
+            {String(value).replace(/[0-9.]/g, "")}
           </span>
           {label && (
             <span className="font-satoshi font-medium text-[16px] leading-[1.4] md:text-[16px] md:leading-[24px] lg:text-[18px] lg:leading-[26px] text-black mt-1">
@@ -131,12 +143,7 @@ function ImageCard({ src, alt = "pharmacy", className = "" }: ImageCardProps) {
       whileHover={{ scale: 1.02 }}
       className={`rounded-2xl overflow-hidden min-h-[180px] cursor-pointer transition-transform duration-300 relative ${className}`}
     >
-      <Image
-        src={src}
-        alt={alt}
-        fill
-        className="object-cover block"
-      />
+      <Image src={src} alt={alt} fill className="object-cover block" />
     </motion.div>
   );
 }
@@ -149,7 +156,6 @@ const Stats = () => {
       <div className="max-w-[1240px] mx-auto grid grid-cols-1 sm:grid-cols-2 md:grid-cols-5 gap-4 md:gap-5">
         {/* ── Row 1 ── */}
 
-        {/* Title card (spans 2) */}
         <motion.div
           initial={{ opacity: 0, x: -30 }}
           whileInView={{ opacity: 1, x: 0 }}
@@ -157,37 +163,23 @@ const Stats = () => {
           transition={{ duration: 0.8, ease: "easeOut" }}
           className="bg-[#162544] rounded-[20px] p-6 md:p-8 flex flex-col justify-center col-span-1 sm:col-span-2 min-h-[180px] md:min-h-[200px]"
         >
-          <h2 className="text-white font-plus-jakarta font-medium text-[32px] leading-[1.2] md:text-[32px] md:leading-[40px] lg:text-[36px] lg:leading-[44px] mb-4 ">
+          <h2 className="text-white font-plus-jakarta font-medium text-[32px] leading-[1.2] md:text-[32px] md:leading-[40px] lg:text-[36px] lg:leading-[44px] mb-4">
             Our Journey in numbers
           </h2>
           <p className="text-white font-satoshi font-normal text-[16px] leading-[1.6] md:text-[16px] md:leading-[24px] lg:text-[18px] lg:leading-[26px] max-w-[100%]">
-            From a single neighborhood pharmacy to a trusted health network across the Emirates. Our growth is fueled by a commitment to excellence and the well-being of the communities we serve.
+            From a single neighborhood pharmacy to a trusted health network
+            across the Emirates. Our growth is fueled by a commitment to
+            excellence and the well-being of the communities we serve.
           </p>
         </motion.div>
 
-        {/* Customers/day */}
-        <StatCard
-          icon="users"
-          value="2000+"
-          label="Customers/day"
-        />
-
-        {/* Pharmacy image */}
+        <StatCard icon="users"      value="2000+" label="Customers/day" />
         <ImageCard src={pharmacyImg} alt="Pharmacists assisting" />
-
-        {/* Pharmacists */}
-        <StatCard icon="pharmacist" value="50+" label="Pharmacists" />
+        <StatCard icon="pharmacist" value="50+"   label="Pharmacists" />
 
         {/* ── Row 2 ── */}
 
-        {/* Authentic medicines */}
-        <StatCard
-          icon="pill"
-          value="10k"
-          label="Authentic medicines"
-        />
-
-        {/* Rating (spans 2) */}
+        <StatCard icon="pill" value="10k" label="Authentic medicines" />
         <StatCard
           icon="star"
           value="4.8"
@@ -195,15 +187,7 @@ const Stats = () => {
           noBackground={true}
           className="col-span-1 sm:col-span-2"
         />
-
-        {/* Branches */}
-        <StatCard
-          icon="map-pin"
-          value="10+"
-          label="Branches"
-        />
-
-        {/* Lab image */}
+        <StatCard icon="map-pin" value="10+" label="Branches" />
         <ImageCard src={labImg} alt="Scientist working in lab" />
       </div>
     </section>

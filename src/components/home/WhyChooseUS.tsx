@@ -28,7 +28,7 @@ export default function WhyChooseUs() {
 
           {/* Content Card Overlay */}
           <div className="relative z-10 w-full h-full flex items-center justify-center md:justify-end p-6 md:p-20">
-            <div className="bg-white rounded-[32px] p-8 md:p-14 w-full max-w-[480px] shadow-2xl">
+            <div className="bg-white rounded-3xl p-8 md:p-14 w-full max-w-[480px] shadow-2xl">
 
               <h2 className="font-plus-jakarta text-black font-medium text-[32px] leading-[1.2] md:text-[36px] md:leading-[42px] lg:text-[40px] lg:leading-[48px] mb-4">
                 {data.title}

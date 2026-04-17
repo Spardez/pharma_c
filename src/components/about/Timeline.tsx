@@ -1,115 +1,84 @@
 "use client";
-import React, { useState } from "react";
+import React from "react";
 import aboutData from "@/data/about.json";
-import { motion, AnimatePresence } from "framer-motion";
-import { ChevronDown } from "lucide-react";
+import { motion } from "framer-motion";
 import Image from "next/image";
 
 const Timeline = () => {
   const { timeline } = aboutData;
-  const [expandedIndex, setExpandedIndex] = useState<number | null>(null);
-  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
-
-  const handleMouseEnter = (idx: number) => {
-    if (typeof window !== "undefined" && window.innerWidth >= 1024) {
-      setHoveredIndex(idx);
-    }
-  };
-
-  const handleMouseLeave = () => {
-    if (typeof window !== "undefined" && window.innerWidth >= 1024) {
-      setHoveredIndex(null);
-    }
-  };
-
-  const toggleItem = (idx: number) => {
-    setExpandedIndex(expandedIndex === idx ? null : idx);
-  };
 
   return (
-    <section className="bg-white py-16 md:py-24 px-4 md:px-12">
-      <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16">
-        
-        {/* Left Side: Sticky Title and Description */}
-        <div className="lg:sticky lg:top-32 h-fit text-center lg:text-left">
-          <h2 className="text-black font-plus-jakarta font-medium text-[28px] leading-[28px] sm:text-[32px] sm:leading-[28px] md:text-[36px] md:leading-[28px] lg:text-[40px] lg:leading-[28px] tracking-normal mb-6 md:mb-8">
+    <section className="bg-white py-16 md:py-24 px-4 md:px-12 overflow-hidden">
+      <div className="max-w-7xl mx-auto">
+        {/* Header Section */}
+        <div className="text-center mb-16 md:mb-24">
+          <h2 className="text-black font-plus-jakarta font-medium text-[32px] md:text-[48px] leading-tight mb-6">
             {timeline.title}
           </h2>
-          <p className="text-black font-satoshi font-normal text-[16px] leading-[26px] sm:text-[18px] sm:leading-[26px] md:text-[20px] md:leading-[28px] tracking-normal max-w-md mx-auto lg:mx-0">
+          <p className="text-black font-satoshi font-normal text-lg md:text-xl max-w-3xl mx-auto leading-relaxed">
             {timeline.description}
           </p>
         </div>
 
-        {/* Right Side: Vertical Timeline */}
-        <div className="relative pl-8 md:pl-12 mt-8 lg:mt-0">
-          {/* Vertical Line */}
-          <div className="absolute left-0 top-0 bottom-0 w-[2px] bg-[#00A1E4]/30 ml-[5px] md:ml-[7px]" />
+        {/* Timeline Horizontal Line & Items */}
+        <div className="relative mb-12">
+          {/* Horizontal Line (Desktop) - Connecting the dots precisely */}
+          <div className="hidden md:block absolute top-[60px] left-[16.66%] right-[16.66%] h-[5px] bg-gray-200 z-0" />
 
-          <div className="space-y-12 md:space-y-16">
-            {timeline.items.map((item: any, idx: number) => {
-              const isExpanded = expandedIndex === idx || hoveredIndex === idx;
-              
-              return (
-                <div key={idx} className="relative">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-0 relative z-10">
+            {timeline.items.map((item: any, idx: number) => (
+              <div key={idx} className="flex flex-col items-center px-4">
+                {/* Year and Node */}
+                <div className="mb-12 flex flex-col items-center group">
+                  <span className="text-[#00A1E4] font-plus-jakarta font-bold text-2xl md:text-3xl mb-6 transition-transform duration-300 group-hover:scale-110 leading-none">
+                    {item.year}
+                  </span>
+                  
                   {/* Timeline Dot */}
-                  <div className={`absolute -left-[35px] md:-left-[47px] top-1.5 w-3 h-3 md:w-4 md:h-4 rounded-full border-4 border-white shadow-sm z-10 transition-colors duration-300 ${isExpanded ? 'bg-[#00A1E4]' : 'bg-slate-200'}`} />
-
-                  <div 
-                    className="flex flex-col cursor-pointer group"
-                    onClick={() => toggleItem(idx)}
-                    onMouseEnter={() => handleMouseEnter(idx)}
-                    onMouseLeave={handleMouseLeave}
-                  >
-                    <div className="flex items-center justify-between gap-4 mb-1 md:mb-2 text-[#00A1E4]">
-                      <span className="text-base md:text-lg font-bold">
-                        {item.year}
-                      </span>
-                      <motion.div
-                        animate={{ rotate: isExpanded ? 180 : 0 }}
-                        transition={{ duration: 0.3 }}
-                        className="text-slate-400 group-hover:text-[#00A1E4]"
-                      >
-                        <ChevronDown size={20} />
-                      </motion.div>
-                    </div>
-                    
-                    <h3 className={`text-black font-plus-jakarta font-medium text-[20px] leading-[28px] sm:text-[22px] sm:leading-[30px] md:text-[24px] md:leading-[32px] tracking-normal mb-2 md:mb-3 transition-colors duration-300 ${isExpanded ? 'text-[#00A1E4]' : 'text-slate-900'}`}>
-                      {item.title}:
-                    </h3>
-                    <p className="text-black font-satoshi font-normal text-[16px] leading-[24px] sm:text-[18px] sm:leading-[18px] md:text-[18px] md:leading-[22px] tracking-normal mb-1 md:mb-2">
-                      {item.description}
-                    </p>
-                    
-                    <AnimatePresence>
-                      {isExpanded && item.image && (
-                        <motion.div 
-                          initial={{ height: 0, opacity: 0, marginTop: 0 }}
-                          animate={{ height: "auto", opacity: 1, marginTop: 16 }}
-                          exit={{ height: 0, opacity: 0, marginTop: 0 }}
-                          transition={{ duration: 0.4, ease: "easeInOut" }}
-                          className="w-full max-w-[500px] rounded-[24px] overflow-hidden shadow-lg"
-                        >
-                          <Image 
-                            src={item.image} 
-                            alt={item.title} 
-                            width={800}
-                            height={450}
-                            className="w-full h-auto object-cover"
-                          />
-                        </motion.div>
-                      )}
-                    </AnimatePresence>
+                  <div className="relative flex items-center justify-center">
+                    <div className="w-5 h-5 rounded-full bg-[#00A1E4] border-4 border-white shadow-md z-10" />
+                    {/* Pulsing effect on hover */}
+                    <div className="absolute w-8 h-8 rounded-full bg-[#00A1E4]/20 scale-0 group-hover:scale-100 transition-transform duration-300 z-0" />
                   </div>
                 </div>
-              );
-            })}
+
+                {/* Content Card */}
+                <motion.div 
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: idx * 0.2, duration: 0.5 }}
+                  className="bg-[#F8F9FA] rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-300 flex flex-col h-full w-full max-w-[350px]"
+                >
+                  {/* Image Section */}
+                  <div className="relative h-56 w-full overflow-hidden">
+                    <Image 
+                      src={item.image} 
+                      alt={item.title} 
+                      fill
+                      className="object-cover transition-transform duration-500 hover:scale-105"
+                    />
+                  </div>
+
+                  {/* Text Content */}
+                  <div className="p-6 flex flex-col flex-grow">
+                    <h3 className="text-black font-plus-jakarta font-bold text-xl md:text-[18px] md:leading-[26px] mb-4 leading-tight">
+                      {item.title}
+                    </h3>
+                    <p className="text-black font-satoshi font-normal text-base md:text-lg leading-relaxed">
+                      {item.description}
+                    </p>
+                  </div>
+                </motion.div>
+              </div>
+            ))}
           </div>
         </div>
-
       </div>
     </section>
   );
 };
 
 export default Timeline;
+
 

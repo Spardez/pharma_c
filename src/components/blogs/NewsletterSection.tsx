@@ -59,7 +59,7 @@ const NewsletterSection = ({
           {/* Left Side: Image */}
           <div className="lg:w-1/2 relative min-h-[250px] sm:min-h-[300px] lg:min-h-[450px]">
             <Image
-              src={newsletter.newsletterImage || "/homebranch.webp"}
+              src={newsletter.newsletterImage || "/branchnew.webp"}
               alt="Newsletter Storefront"
               fill
               className="object-cover"

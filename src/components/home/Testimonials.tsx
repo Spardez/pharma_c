@@ -77,10 +77,10 @@ const Testimonials = () => {
         className="max-w-[1240px] mx-auto text-center mb-16"
       >
         <h2 className="text-black font-medium text-[32px] leading-[1.2] md:text-[36px] md:leading-[42px] lg:text-[40px] lg:leading-[48px] mb-6 font-plus-jakarta">
-          Testimonials
+          Customer Testimonials
         </h2>
         <p className=" max-w-[600px] mx-auto font-satoshi font-normal text-[18px] leading-[1.6] md:text-[18px] md:leading-[26px] lg:text-[20px] lg:leading-[28px]">
-          As the UAE&apos;s fastest-growing pharmacy chain, we offer more than just medicines.
+          Hear from our community about the care and excellence they experience at Pharm C every day.
         </p>
       </motion.div>
 
@@ -93,7 +93,7 @@ const Testimonials = () => {
             className="flex"
           >
             {reviews.map((testimonial: Review, index: number) => (
-              <div key={index} className="w-full flex-shrink-0 px-4">
+              <div key={index} className="w-full flex-shrink-0 md:px-4">
                 <motion.div
                   initial={{ opacity: 0.5, scale: 0.95 }}
                   animate={{
@@ -101,7 +101,7 @@ const Testimonials = () => {
                     scale: activeIndex === index ? 1 : 0.95
                   }}
                   transition={{ duration: 0.5 }}
-                  className="bg-white rounded-[32px] p-10 md:p-16 shadow-[0_10px_50px_rgba(0,0,0,0.04)] border border-slate-50 flex flex-col items-center"
+                  className="bg-white rounded-2xl p-8 md:p-16 shadow-[0_10px_50px_rgba(0,0,0,0.04)] border border-slate-50 flex flex-col items-center"
                 >
 
                   {/* Avatar */}

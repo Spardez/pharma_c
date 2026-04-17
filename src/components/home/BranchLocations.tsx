@@ -11,7 +11,7 @@ const BranchLocations = () => {
 
   return (
     <section className="py-24 bg-white overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:p-6 lg:p-8 bg-[#FBFAFA] rounded-3xl">
+      <div className="max-w-7xl mx-auto px-4 sm:p-6 lg:p-12 bg-[#FBFAFA] rounded-3xl">
         <div className="flex flex-col lg:flex-row items-center gap-16 ">
           {/* Text Content */}
           <motion.div
@@ -19,7 +19,7 @@ const BranchLocations = () => {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8, ease: "easeOut" }}
-            className="lg:w-1/2 space-y-8 order-2 lg:order-1"
+            className="lg:w-2/5 space-y-8 order-2 lg:order-1"
           >
             <h2 className="font-medium text-[28px] leading-[34px]  md:text-[36px] md:leading-[42px] lg:text-[40px] lg:leading-[48px] font-plus-jakarta text-black">
               {branchLocations.title}
@@ -43,7 +43,7 @@ const BranchLocations = () => {
             whileInView={{ opacity: 1, x: 0, scale: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
-            className="lg:w-1/2 order-1 lg:order-2 relative h-[350px] lg:h-[450px] w-full"
+            className="lg:w-3/5 order-1 lg:order-2 relative h-[350px] lg:h-[450px] w-full"
           >
             <div className="relative w-full h-full rounded-3xl overflow-hidden border border-gray-100 shadow-xl">
               <div className="absolute inset-0 bg-slate-200 flex items-center justify-center">

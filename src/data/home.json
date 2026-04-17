@@ -7,8 +7,12 @@
         "href": "/"
       },
       {
-        "label": "About us",
-        "href": "/about"
+        "label": "About Us",
+        "href": "#",
+        "dropdown": [
+          { "label": "About Us", "href": "/about" },
+          { "label": "Our Team", "href": "/about/team" }
+        ]
       },
       {
         "label": "Services",
@@ -43,49 +47,53 @@
   },
   "heroSlides": [
     {
-      "badge": "THE TIME IS RIGHT TO",
-      "title": "Where Pharmacy Meets True Care.",
+      "badge": "WELCOME TO PHARM C",
+      "title": "Where Pharmacy Meets True Care!",
       "description": "Experience personalized treatments & advanced healthcare solutions.",
       "image": "/banner1.webp",
       "thumbnail": "/banner2.webp",
       "action": "About us",
       "subCard": {
+        "image": "/home/medicalsymbol.svg",
         "title": "The care you deserve",
         "linkText": "Who we are"
       }
     },
     {
-      "badge": "THE TIME IS RIGHT TO",
-      "title": "Where Pharmacy Meets True Care.",
+      "badge": "QUALITY & AUTHENTICITY",
+      "title": "Your trusted source for authentic medicines",
       "description": "Experience personalized treatments & advanced healthcare solutions.",
       "image": "/banner2.webp",
       "thumbnail": "banner3.webp",
       "action": "Our Services",
       "subCard": {
+        "image": "/home/medicalsymbol.svg",
         "title": "The care you deserve",
         "linkText": "Who we are"
       }
     },
     {
-      "badge": "THE TIME IS RIGHT TO",
-      "title": "Where Pharmacy Meets True Care.",
+      "badge": "STAFF & EXPERTISE",
+      "title": "Friendly and experienced Staff who truly care",
       "description": "Experience personalized treatments & advanced healthcare solutions.",
       "image": "/banner3.webp",
       "thumbnail": "banner1.webp",
       "action": "Our Services",
       "subCard": {
+        "image": "/home/medicalsymbol.svg",
         "title": "The care you deserve",
         "linkText": "Who we are"
       }
     },
     {
-      "badge": "THE TIME IS RIGHT TO",
-      "title": "Where Pharmacy Meets True Care.",
+      "badge": "Convenience & Delivery",
+      "title": "On-time delivery, any time you need it.",
       "description": "Experience personalized treatments & advanced healthcare solutions.",
       "image": "/banner4.webp",
       "thumbnail": "banner1.webp",
       "action": "Our Services",
       "subCard": {
+        "image": "/home/medicalsymbol.svg",
         "title": "The care you deserve",
         "linkText": "Who we are"
       }
@@ -94,23 +102,19 @@
   "serviceHighlights": [
     {
       "title": "Certified pharmacists",
-      "description": "Licensed pharmacists review prescriptions to ensure the right medication, correct dosage, and safe guidance for every patient.",
-      "icon": "user-check"
+      "image": "/home/certified.svg"
     },
     {
       "title": "Personalized guidance",
-      "description": "We take the time to understand each patient’s needs, offering clear advice and attentive care without rushing the consultation.",
-      "icon": "heart"
+      "image": "/home/personal.svg"
     },
     {
       "title": "Transparent & fair pricing",
-      "description": "Clear, honest pricing with no hidden charges, ensuring patients receive quality care at a fair and affordable cost.",
-      "icon": "pill"
+      "image": "/home/thump.svg"
     },
     {
       "title": "Fast & reliable service",
-      "description": "Efficient, dependable support ensuring patients receive medications & expert assistance without delay.",
-      "icon": "users"
+      "image": "/home/startuser.svg"
     }
   ],
   "stats": [
@@ -136,17 +140,17 @@
     }
   ],
   "branchLocations": {
-    "title": "Bringing Health Closer to You across the Emirates.",
-    "subtext": "With 10+ branches in Sharjah, Ajman, and Dubai, Pharma-C ensures that quality healthcare is always around the corner.",
-    "cta": "Find a branch",
-    "image": "/homebranch.webp"
+    "title": "Branch Locations",
+    "subtext": "As the UAE’s fastest-growing pharmacy chain, we offer more than just medicines.",
+    "cta": "Know More",
+    "image": "/branchnew.webp"
   },
   "healthTools": [
     {
       "id": "bmi",
       "title": "Check Your Body Mass Index",
       "description": "As the UAE's fastest-growing pharmacy chain, we offer more than just medicines.",
-      "cta": "Check Now",
+      "cta": "Know More",
       "href": "/health-check/bmi-calculator",
       "image": "/home/bmi.webp"
     },
@@ -154,7 +158,7 @@
       "id": "period",
       "title": "Check Your Next period",
       "description": "As the UAE's fastest-growing pharmacy chain, we offer more than just medicines.",
-      "cta": "Check Now",
+      "cta": "Know More",
       "href": "/health-check/period-tracker",
       "image": "/home/period.webp"
     }
@@ -190,9 +194,28 @@
     ]
   },
   "coreValues": {
-    "title": "Our Core Values",
+    "title": "Pharm C Values",
     "description": "At Pharm C, our foundation is built on trust, integrity, and clinical excellence. We believe that every patient deserves high-quality healthcare delivered with transparency, respect, and a personal touch that larger chains often overlook.",
-    "image": "/home/corevalues.webp"
+    "bgImage": "/home/corevalues.webp",
+    "cta": "Know More",
+    "items": [
+      {
+        "title": "Care First",
+        "icon": "/home/values1.svg"
+      },
+      {
+        "title": "Honest Always",
+        "icon": "/home/values2.svg"
+      },
+      {
+        "title": "Trust Through Quality",
+        "icon": "/home/values3.svg"
+      },
+      {
+        "title": "Educate & Empower",
+        "icon": "/home/values4.svg"
+      }
+    ]
   },
   "whyChooseUs": {
     "title": "Why Choose us",
@@ -249,7 +272,7 @@
   },
   "footer": {
     "logo": "/logo/logowhite.png",
-    "description": "PharmC combines global pharmacy standards with neighborhood care –where certified pharmacists know you by name, not just your prescription.",
+    "description": "Redefining pharmaceutical excellence through personalized care. At Pharm C, we blend world-class healthcare standards with a human touch to support your journey to wellness.",
     "socials": [
   { "name": "instagram", "url": "https://www.instagram.com/pharmcpharmacy?igsh=MWl4a2lsNzQ0NG4xNA==" },
   { "name": "linkedin", "url": "https://www.linkedin.com/company/pharmcae/" }

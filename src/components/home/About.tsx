@@ -5,19 +5,15 @@ import { Heart, Pill, Users, BadgeCheck, ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
 import data from "@/data/home.json";
 import Link from "next/link";
+import Image from "next/image";
 
-const iconMap = {
-  "user-check": <BadgeCheck className="w-10 h-10" />,
-  heart: <Heart className="w-10 h-10" />,
-  pill: <Pill className="w-10 h-10" />,
-  users: <Users className="w-10 h-10" />,
-};
+
 
 const About = () => {
   const { serviceHighlights } = data;
 
   return (
-    <section className="py-20 bg-[#ffffff]">
+    <section className="py-20 bg-[#F8F7F7]">
       <div className="max-w-7xl mx-auto px-4 text-center">
 
         {/* Heading */}
@@ -54,28 +50,23 @@ const About = () => {
                   animate: { opacity: 1, y: 0 }
                 }}
                 transition={{ duration: 0.5, ease: "easeOut" }}
-                className="
-                  rounded-xl border p-6  text-left 
-                  bg-white text-gray-800 border-gray-200
-                  transition-all duration-300
-                  hover:bg-primary-blue hover:text-white hover:border-primary-blue hover:shadow-md
-                  group
-                "
+                className="rounded-xl p-6 text-gray-800"
               >
                 {/* Icon */}
-                <div className="mb-4 text-primary-blue group-hover:text-white">
-                  {iconMap[service.icon as keyof typeof iconMap]}
+                <div className="mb-8 flex items-center justify-center">
+                  <Image
+                    src={service.image}
+                    alt={`img${index}`}
+                    width={48}
+                    height={48}
+                    className="object-contain transition group-hover:brightness-0 group-hover:invert"
+                  />
                 </div>
 
                 {/* Title */}
-                <h3 className="font-plus-jakarta font-semibold text-[18px] leading-[1.3] md:text-[18px] md:leading-[24px] lg:text-[20px] lg:leading-[28px] mb-2">
+                <h3 className="font-plus-jakarta font-semibold text-[20px] leading-[1.4] text-center">
                   {service.title}
                 </h3>
-
-                {/* Description */}
-                <p className="font-satoshi font-normal text-[15px] leading-[1.6] md:text-[14px] md:leading-[22px] lg:text-[16px] lg:leading-[24px]">
-                  {service.description}
-                </p>
               </motion.div>
             );
           })}
@@ -84,7 +75,7 @@ const About = () => {
         {/* Button */}
         <div className="flex justify-center mt-12">
           <Link href={"/about"} className="inline-flex items-center gap-4  text-[#12284C] px-8 py-3 rounded-xl border transition-all group cursor-pointer shadow-md">
-            <span className="text-sm font-bold">About us</span>
+            <span className="text-sm font-bold">Know More</span>
             <div className="w-7 h-7 rounded-full bg-[#00A1E4] flex items-center justify-center group-hover:translate-x-1 transition-all">
               <ArrowRight className="w-5 h-5 text-white" strokeWidth={2.5} />
             </div>

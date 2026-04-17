@@ -31,13 +31,13 @@ const BlogSection = () => {
       <div className="max-w-7xl mx-auto px-4 lg:px-8">
 
         {/* Header */}
-        <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-6 mb-12">
+        <div className="flex flex-col sm:flex-col  gap-6 mb-12">
           <div>
             <h2 className=" font-plus-jakarta font-medium text-[32px] leading-[1.2] md:text-[36px] md:leading-[42px] lg:text-[40px] lg:leading-[48px] text-black">
               Our Blogs
             </h2>
-            <p className="text-black mt-2 max-w-md font-satoshi font-normal text-[18px] leading-[1.6] md:text-[18px] md:leading-[26px] lg:text-[20px] lg:leading-[28px]">
-              As the UAE's fastest-growing pharmacy chain, we offer more than just medicines.
+            <p className="text-black mt-2 max-w-xl font-satoshi font-normal text-[18px] leading-[1.6] md:text-[18px] md:leading-[26px] lg:text-[20px] lg:leading-[28px]">
+              Expert health tips and the latest medical insights, curated by the Pharm C team to keep you and your family thriving.
             </p>
           </div>
 

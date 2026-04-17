@@ -10,55 +10,88 @@ const CoreValues = () => {
   const { coreValues } = data;
 
   return (
-    <section className="py-24 bg-[#f5f7fa] overflow-x-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section className="relative min-h-[800px] flex items-center py-24 overflow-hidden">
+      {/* Background Image with Overlay */}
+      <div className="absolute inset-0 z-0">
+        <Image
+          src={coreValues.bgImage}
+          alt="Pharmacy background"
+          fill
+          className="object-cover"
+          priority
+        />
+        <div className="absolute inset-0 bg-blue-950/60 mix-blend-multiply" />
+        <div className="absolute inset-0 bg-black/40" />
+      </div>
 
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-
-          {/* Left Image */}
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
+      <div className="container relative z-10 mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-3xl mx-auto text-center mb-16 space-y-6">
+          <motion.h2
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.8, ease: "easeOut" }}
-            className="relative w-full h-[300px] md:h-[420px] rounded-3xl overflow-hidden"
+            transition={{ duration: 0.6 }}
+            className="font-plus-jakarta font-medium text-[32px] leading-[1.2] md:text-[36px] md:leading-[42px] lg:text-[40px] lg:leading-[48px] text-white"
           >
-            <Image
-              src={coreValues.image}
-              alt={coreValues.title}
-              fill
-              className="object-cover"
-            />
-          </motion.div>
-          {/* Right Content */}
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
+            {coreValues.title}
+          </motion.h2>
+
+          <motion.p
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.8, ease: "easeOut", delay: 0.2 }}
-            className="space-y-6 max-w-lg text-center lg:text-left mx-auto lg:mx-0"
+            transition={{ duration: 0.6, delay: 0.1 }}
+            className="font-Satoshi text-white font-normal tracking-normal text-center text-base leading-6 md:text-[18px] md:leading-7 lg:text-[20px] lg:leading-7"
           >
-            <h2 className="font-plus-jakarta font-medium text-[32px] leading-[1.2] md:text-[36px] md:leading-[42px] lg:text-[40px] lg:leading-[48px] text-black">
-              {coreValues.title}
-            </h2>
+            {coreValues.description}
+          </motion.p>
 
-            <p className="text-black font-satoshi font-normal text-[18px] leading-[1.6] md:text-[18px] md:leading-[26px] lg:text-[20px] lg:leading-[28px]">
-              {coreValues.description}
-            </p>
-
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="flex justify-center"
+          >
             <Link
               href={{ pathname: '/about', hash: 'core-values' }}
-              className="inline-flex items-center gap-4 bg-[#12284C] text-white pl-8 pr-2 py-2 rounded-2xl hover:bg-[#0d1e3a] transition-all group cursor-pointer shadow-md w-fit mx-auto lg:mx-0"
+              className="inline-flex items-center gap-4 bg-[#12284C] text-white pl-8 pr-2 py-2 rounded-xl hover:bg-[#0d1e3a] transition-all group cursor-pointer shadow-md w-fit mx-auto lg:mx-0"
             >
-              <span className="text-base font-semibold">About us</span>
+              <span className="text-base font-semibold">{coreValues.cta}</span>
               <div className="w-10 h-10 rounded-full bg-[#00A1E4] flex items-center justify-center group-hover:translate-x-1 transition-all">
                 <ArrowRight className="w-5 h-5 text-white" strokeWidth={2.5} />
               </div>
             </Link>
           </motion.div>
-
         </div>
 
+        {/* Glassmorphic Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 max-w-7xl mx-auto">
+          {coreValues.items.map((item, index) => (
+            <motion.div
+              key={item.title}
+              initial={{ opacity: 0, y: 30 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: 0.1 * index }}
+              className="relative group h-full"
+            >
+              <div className="h-full bg-white/20 backdrop-blur-xs border border-white/20 rounded-2xl p-8 flex flex-col items-center justify-center text-center gap-6 transition-all">
+                <div className="relative w-24 h-24 mb-2">
+                  <Image
+                    src={item.icon}
+                    alt={item.title}
+                    fill
+                    className="object-contain brightness-0 invert"
+                  />
+                </div>
+                <h3 className="text-xl md:text-2xl font-bold text-white">
+                  {item.title}
+                </h3>
+              </div>
+            </motion.div>
+          ))}
+        </div>
       </div>
     </section>
   );

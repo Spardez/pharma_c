@@ -1,6 +1,6 @@
 {
   "hero": {
-    "title": "Welcome to Pharma C",
+    "title": "The Science of Care Beyond Borders",
     "description": "We are currently building a new digital experience to better serve our community across the UAE and the GCC",
     "backgroundImage": "/about/abouthero.webp"
   },
@@ -15,23 +15,27 @@
   "features": [
     {
       "title": "Certified pharmacists",
+      "description": "Licensed pharmacists review prescriptions to ensure the right medication, correct dosage, and safe guidance for every patient.",
       "icon": "check-circle"
     },
     {
       "title": "Personalized guidance",
+      "description": "We take the time to understand each patient’s needs, offering clear advice and attentive care without rushing the consultation.",
       "icon": "hand"
     },
     {
       "title": "Transparent & fair pricing",
+      "description": "Clear, honest pricing with no hidden charges, ensuring patients receive quality care at a fair and affordable cost.",
       "icon": "lightbulb"
     },
     {
       "title": "Fast & reliable service",
+      "description": "Efficient, dependable support ensuring patients receive medications & expert assistance without delay.",
       "icon": "users"
     }
   ],
   "coreValues": {
-    "title": "Our Core Values",
+    "title": "Pharm C Values",
     "description": "At Pharm C, our foundation is built on trust, integrity, and clinical excellence. We believe that every patient deserves high-quality healthcare delivered with transparency, respect, and a personal touch that larger chains often overlook.",
     "items": [
       {
@@ -55,7 +59,11 @@
         "description": "We help you understand your health so you can make confident decisions."
       }
     ],
-    "image": "/home/corevalues.webp"
+    "images": [
+      "/about/pharm1.webp",
+      "/about/pharm2.webp",
+      "/about/pharm3.webp"
+    ]
   },
   "mission": {
     "title": "Mission",
@@ -68,45 +76,41 @@
     "image": "/about/aboutvision.webp"
   },
   "timeline": {
-    "title": "Our Milestones",
-    "description": "Over a decade of dedicated healthcare service in the UAE.",
+    "title": "Our Legacy of Care",
+    "description": "From a single community pharmacy to a regional leader in healthcare, our journey is defined by a commitment to quality and innovation.",
     "items": [
       {
-        "year": "2021",
-        "title": "First Product Launch",
-        "description": "Lorem ipsum dolor sit amet conse Lorem ipsum dolor sit amet cectetur. Lorem",
+        "year": "2012",
+        "title": "Launched the first Pharmacy in UAE",
+        "description": "We opened our doors with a mission to bring personalized pharmaceutical care to the neighborhood, setting a new standard for patient service.",
         "image": "/about/timeline.webp"
       },
       {
-        "year": "2022",
-        "title": "Expansion to Sharjah",
-        "description": "Lorem ipsum dolor sit amet conse Lorem ipsum dolor sit amet cectetur. Lorem",
-        "image": "/about/timeline.webp"
+        "year": "2019",
+        "title": "Expanding to 50+ Outlets Across the UAE",
+        "description": "Rapid expansion allowed us to serve more communities, establishing as one of the most accessible and trusted healthcare names in the region.",
+        "image": "/about/temeline2.webp"
       },
       {
-        "year": "2023",
-        "title": "Award for Excellence",
-        "description": "Lorem ipsum dolor sit amet conse Lorem ipsum dolor sit amet cectetur. Lorem",
-        "image": "/about/timeline.webp"
-      },
-      {
-        "year": "2024",
-        "title": "Digital Transformation",
-        "description": "Lorem ipsum dolor sit amet conse Lorem ipsum dolor sit amet cectetur. Lorem",
-        "image": "/about/timeline.webp"
+        "year": "2026",
+        "title": "Restructured as Pharm C: The Future",
+        "description": "Evolution meets excellence. We've rebranded and modernized our operations to integrate digital healthcare solutions with our signature 'True Care' approach.",
+        "image": "/branchnew.webp"
       }
     ]
   },
   "biography": {
     "title": "Founder's Biography",
-    "description": "Lorem ipsum dolor sit amet consectetur. Et ut faucibus massa tristique nam pellentesque. Condi",
+    "description": "A visionary leader with over two decades of experience in the pharmaceutical industry, driven by a passion for community health and excellence.",
     "name": "Abdul Rasheed",
     "role": "Founder of PharmC group",
     "bio": [
-      "Abdul Rasheed, Founder of PharmC Group, grew up in a small village in central Kerala where strong community values shaped his outlook on life. When he moved to the UAE to begin his career as a pharmacist, he carried those values with him — serving patients with empathy, listening to their concerns, and understanding that reassurance can be as important as medicine. These early experiences shaped his belief that healthcare is not just a service, but a responsibility toward people and communities.",
-      "In 2012, driven by this vision, he stepped into entrepreneurship and helped build a retail pharmacy venture that grew into a 25-branch network. Known for his people-first leadership, Abdul Rasheed focuses on creating teams that feel valued and supported, believing that empowered caregivers provide better patient care. Today, he leads PharmC's expansion across the UAE and GCC while pursuing a broader vision of clinics, hospitals, and healthcare education platforms that bring compassionate, high-quality care to more communities."
+      "**Abdul Rasheed, the Founder of Pharm C Group**, comes from a small village in central Kerala, where life was simple but values ran deep. Raised in an environment where community mattered and people depended on one another, he grew up understanding the importance of responsibility, empathy, and hard work. When he moved to the UAE to begin his five-year long career as a pharmacist, he carried those values with him — standing behind the pharmacy counter, interacting with patients face to face, listening to their concerns, explaining prescriptions patiently, and learning that sometimes reassurance heals as much as medicine.",
+      "Those early years shaped not just his profession, but his purpose. **He saw healthcare not as a business transaction, but as a human service.** With quiet determination and a long-term vision, he stepped into entrepreneurship in 2012, helping build a retail pharmacy venture that would grow into a 10+ branch network. **His journey from employee to employer was never about titles — it was about responsibility.** Known for his **people-first leadership**, Abdul Rasheed built teams that felt valued, heard, and supported. He believes that when caregivers feel secure and respected, they care better for patients. This philosophy led to strong employee loyalty, stable teams, and a service culture that customers could feel the moment they walked into a store.",
+      "Today, Abdul Rasheed leads PharmC’s reinvention — strengthening its UAE pharmacy network, expanding into GCC markets, and establishing multispecialty hospitals in India. Abdul Rasheed’s story is not simply one of business growth — it is the journey of a healthcare professional who rose with purpose, building institutions where care, community, and integrity will always lead the way."
     ],
-    "image": "/about/abdulrasheed.webp"
+    "image": "/about/abdulrasheed1.webp",
+    "linkedinUrl": "https://www.linkedin.com/in/abdul-rasheed-ar-roots-holding-878700107/"
   },
   "whyChoose": {
     "title": "Why Choose PharmC",
@@ -125,8 +129,9 @@
     ]
   },
   "team": {
-    "title": "Meet our Team",
-    "description": "Our dedicated professionals are here to provide the highest standard of care and expertise.",
-    "image": "/about/team.webp"
+    "title": "The People Behind Your Care",
+    "description": "Meet the dedicated professionals driving innovation at Pharm C. Our team of healthcare experts and visionary leaders works tirelessly to ensure that world-class pharmaceutical care is accessible to every community in the UAE.",
+    "image": "/about/teampharmc.webp",
+    "cta": "Meet our team"
   }
 }

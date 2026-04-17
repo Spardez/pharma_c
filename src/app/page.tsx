@@ -12,6 +12,7 @@ import Testimonials from "@/components/home/Testimonials";
 import { BASE_URL } from "../../environment";
 import { Metadata } from "next";
 import StickyBranchButton from "@/components/home/StickyBranchButton";
+import TeamSection from "@/components/about/TeamSection";
 
 export async function generateMetadata(): Promise<Metadata> {
   try {
@@ -76,8 +77,9 @@ export default async function Home() {
       <BranchLocations />
       <CommunityCommitment />
       <HealthTools />
-      <Testimonials />
+      <TeamSection/>
       <BlogSection />
+      <Testimonials />
       <CTASection 
         title="Ready for a Healthier Tomorrow?"
         description="Join thousands of satisfied customers who trust Pharm-C Pharmacy for their healthcare needs."

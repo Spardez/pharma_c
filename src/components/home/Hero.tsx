@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
-import { MapPinned } from "lucide-react";
+import { MapPinned, PhoneCall } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import data from "@/data/home.json";
 
@@ -73,7 +73,7 @@ const Hero = () => {
         >
 
           {/* LEFT — Badge + Title */}
-          <div className="max-w-[500px] w-full self-end">
+          <div className="max-w-[700px] w-full self-end">
             <motion.span
               variants={{
                 initial: { opacity: 0, y: 20 },
@@ -110,13 +110,21 @@ const Hero = () => {
               className="md:self-end"
             >
               <Link
-                href="/contact"
-                className="flex items-center gap-3 bg-white border-none rounded-[14px] pl-2 pr-5 py-2 cursor-pointer transition-all duration-300 hover:scale-[1.04] shadow-[0_6px_28px_rgba(0,0,0,0.12)]"
+                href="tel:800722335"
+                className="flex items-center gap-3 bg-[#00A1E4] border-none rounded-[14px] pl-2 pr-5 py-2 cursor-pointer transition-all duration-300 hover:scale-[1.04] shadow-[0_6px_28px_rgba(0,0,0,0.12)]"
               >
-                <div className="w-9 h-9 rounded-[9px] bg-[#1a6bbf] flex items-center justify-center text-white flex-shrink-0">
-                  <MapPinned className="w-4 h-4" />
+                <div className="w-9 h-9 rounded-[9px] bg-[#ffffff] flex items-center justify-center text-[#00A1E4] flex-shrink-0">
+                  <PhoneCall className="w-4 h-4" />
                 </div>
-                <span className="font-semibold text-[14px] leading-[150%] md:text-[13px] md:leading-[140%] font-plus-jakarta text-black">View our Branches</span>
+
+                <span className="font-semibold text-[14px] leading-[150%] md:text-[13px] md:leading-[140%] font-plus-jakarta text-white flex flex-col">
+                  <span className="uppercase text-[11px] tracking-wide opacity-90">
+                    toll free
+                  </span>
+                  <span className="text-[14px] md:text-[18px]">
+                    800 722 335
+                  </span>
+                </span>
               </Link>
             </motion.div>
 
@@ -151,10 +159,13 @@ const Hero = () => {
               {/* LEFT side — icon + text */}
               <div className="flex flex-col justify-between p-4 flex-1 text-left">
                 <div className="w-8 h-8 flex items-center justify-center flex-shrink-0">
-                  <svg width="28" height="28" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <path d="M12 2v20M8 6c0 0 2-2 4-2s4 2 4 2M7 9l2 2M17 9l-2 2M6 13c1.5 1 3 1.5 6 1.5s4.5-.5 6-1.5" stroke="white" strokeWidth="1.5" strokeLinecap="round"/>
-                  </svg>
-                </div>
+    <Image
+      src={slide.subCard.image}
+      alt={slide.subCard.title || "icon"}
+      width={28}
+      height={28}
+    />
+  </div>
                 <div>
                   <p className="font-satoshi font-bold text-[14px] leading-[20px] md:text-[18px] text-white mb-0.5">
                     {slide.subCard.title}
