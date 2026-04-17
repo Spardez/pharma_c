@@ -10,7 +10,7 @@
         "label": "About Us",
         "href": "#",
         "dropdown": [
-          { "label": "About Us", "href": "/about" },
+          { "label": "About Us", "href": "/about/aboutus" },
           { "label": "Our Team", "href": "/about/team" }
         ]
       },
@@ -287,7 +287,7 @@
           },
           {
             "label": "About us",
-            "href": "/about"
+            "href": "/about/aboutus"
           },
           {
             "label": "Branches",

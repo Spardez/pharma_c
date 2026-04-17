@@ -54,7 +54,7 @@ const CoreValues = () => {
             className="flex justify-center"
           >
             <Link
-              href={{ pathname: '/about', hash: 'core-values' }}
+              href={{ pathname: '/about/aboutus', hash: 'core-values' }}
               className="inline-flex items-center gap-4 bg-[#12284C] text-white pl-8 pr-2 py-2 rounded-xl hover:bg-[#0d1e3a] transition-all group cursor-pointer shadow-md w-fit mx-auto lg:mx-0"
             >
               <span className="text-base font-semibold">{coreValues.cta}</span>

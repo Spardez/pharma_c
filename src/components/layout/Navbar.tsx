@@ -30,7 +30,7 @@ const Navbar = () => {
   }, [isOpen]);
 
   return (
-    <div className="fixed top-4 md:top-6 left-0 w-full z-50 px-4 md:px-6 lg:px-8 pointer-events-none">
+    <div className="fixed top-4 md:top-4 left-0 w-full z-50 px-4 md:px-6 lg:px-8 pointer-events-none">
       <header className="max-w-7xl mx-auto bg-white/50 backdrop-blur-md rounded-2xl shadow-2xl shadow-black/5 pointer-events-auto border border-white/20">
         <div className="px-4 md:px-6 sm:px-8">
           <div className="flex justify-between items-center h-16 md:h-18">

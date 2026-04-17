@@ -36,7 +36,7 @@ const ServiceStats = () => {
               className="flex flex-col items-center"
             >
               {/* Icon Container */}
-              <div className="mb-4 md:mb-6 opacity-90 scale-75 md:scale-100 h-12 w-12 relative flex items-center justify-center">
+              <div className="mb-4 md:mb-6 opacity-100 scale-75 md:scale-100 h-12 w-12 relative flex items-center justify-center">
                 <Image
                   src={iconMap[stat.icon as keyof typeof iconMap]}
                   alt={stat.label}

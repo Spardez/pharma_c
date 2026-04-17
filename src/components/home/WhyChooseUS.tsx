@@ -39,7 +39,7 @@ export default function WhyChooseUs() {
               </p>
 
               <Link
-                href={{ pathname: '/about', hash: 'why-choose-us' }}
+                href={{ pathname: '/about/aboutus', hash: 'why-choose-us' }}
                 className="inline-flex items-center gap-4 bg-[#12284C] text-white pl-7 pr-2 py-2 rounded-2xl hover:bg-[#0d1e3a] transition-all group cursor-pointer shadow-lg w-fit"
               >
                 <span className="text-base font-semibold">{data.cta}</span>

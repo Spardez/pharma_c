@@ -60,8 +60,8 @@ const PeriodTrackerPage = async () => {
         />
       )}
       <PeriodHero
-        title="Check Your Next period"
-        description="Our easy-to-use tool helps you estimate your next cycle and fertile window, enabling you to plan with confidence."
+        title="Track Your Wellness Cycle"
+        description="Stay prepared and in control of your health. Use our cycle tracker to predict your next period, understand your symptoms, and manage your monthly wellness with ease."
         backgroundImage="/health/periodhero.webp"
       />
       

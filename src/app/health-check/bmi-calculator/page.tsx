@@ -61,7 +61,7 @@ const BmiCalculatorPage = async () => {
       )}
       <BmiHero
         title="Check Your Body Mass Index"
-        description="Understand your healthy weight range instantly. Use our simple tool for an immediate analysis based on your height and weight."
+        description="Understanding your BMI is a vital step in managing your health. Use our simple tool to get instant insights into your body composition."
         backgroundImage="/bmihero.webp"
       />
       

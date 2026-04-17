@@ -74,7 +74,7 @@ const About = () => {
 
         {/* Button */}
         <div className="flex justify-center mt-12">
-          <Link href={"/about"} className="inline-flex items-center gap-4  text-[#12284C] px-8 py-3 rounded-xl border transition-all group cursor-pointer shadow-md">
+          <Link href={"/about/aboutus"} className="inline-flex items-center gap-4  text-[#12284C] px-8 py-3 rounded-xl border transition-all group cursor-pointer shadow-md">
             <span className="text-sm font-bold">Know More</span>
             <div className="w-7 h-7 rounded-full bg-[#00A1E4] flex items-center justify-center group-hover:translate-x-1 transition-all">
               <ArrowRight className="w-5 h-5 text-white" strokeWidth={2.5} />

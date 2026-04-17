@@ -17,7 +17,7 @@ const TeamHero = () => {
           alt="Team Hero"
           fill
           priority
-          className="object-cover object-center"
+          className="object-cover object-"
           quality={90}
         />
         <div className="absolute inset-0 bg-black/60 md:bg-black/40 z-10" />

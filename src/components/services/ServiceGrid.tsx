@@ -64,7 +64,7 @@ const ServiceGrid = () => {
                 <React.Fragment key={index}>
                   <div className="py-4 md:py-6 first:pt-0 last:pb-0 flex flex-col items-start">
                     {service.image && (
-                      <div className="mb-4">
+                      <div>
                         <Image
                           src={service.image}
                           alt={service.title}
@@ -113,7 +113,7 @@ const ServiceGrid = () => {
                 <React.Fragment key={index}>
                   <div className="py-4 md:py-6 first:pt-0 last:pb-0 flex flex-col items-start">
                     {service.image && (
-                      <div className="mb-4">
+                      <div>
                         <Image
                           src={service.image}
                           alt={service.title}

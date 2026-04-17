@@ -6,7 +6,7 @@ import Timeline from "@/components/about/Timeline";
 import FounderBio from "@/components/about/FounderBio";
 import WhyChoosePharmC from "@/components/about/WhyChoosePharmC";
 import FAQSection from "@/components/contact/FAQSection";
-import { BASE_URL } from "../../../environment";
+import { BASE_URL } from "../../../../environment";
 import { Metadata } from "next";
 import NewsletterSection from "@/components/blogs/NewsletterSection";
 
