@@ -16,7 +16,7 @@ const ContactCTA = () => {
           <div className="lg:w-1/2 relative min-h-[250px] sm:min-h-[300px] lg:min-h-[450px]">
             <Image 
               src={ctaBanner.image} 
-              alt="Pharma-C Storefront" 
+              alt="Pharm C Storefront" 
               fill 
               className="object-cover"
             />

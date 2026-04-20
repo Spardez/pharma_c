@@ -1,16 +1,26 @@
 "use client";
-import React from "react";
+import React, { useState, useRef } from "react";
 import aboutData from "@/data/about.json";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import Image from "next/image";
 
 const Timeline = () => {
   const { timeline } = aboutData;
+  const [activeIndex, setActiveIndex] = useState(0);
+  const dragStartX = useRef(0);
+
+  const handleDragEnd = (_: any, info: any) => {
+    if (info.offset.x < -50 && activeIndex < timeline.items.length - 1) {
+      setActiveIndex((prev) => prev + 1);
+    } else if (info.offset.x > 50 && activeIndex > 0) {
+      setActiveIndex((prev) => prev - 1);
+    }
+  };
 
   return (
     <section className="bg-white py-16 md:py-24 px-4 md:px-12 overflow-hidden">
       <div className="max-w-7xl mx-auto">
-        {/* Header Section */}
+        {/* Header */}
         <div className="text-center mb-16 md:mb-24">
           <h2 className="text-black font-plus-jakarta font-medium text-[32px] md:text-[48px] leading-tight mb-6">
             {timeline.title}
@@ -20,12 +30,11 @@ const Timeline = () => {
           </p>
         </div>
 
-        {/* Timeline Horizontal Line & Items */}
-        <div className="relative mb-12">
-          {/* Horizontal Line (Desktop) - Connecting the dots precisely */}
-          <div className="hidden md:block absolute top-[60px] left-[16.66%] right-[16.66%] h-[5px] bg-gray-200 z-0" />
+        {/* ───── DESKTOP ───── */}
+        <div className="hidden md:block relative mb-12">
+          <div className="absolute top-[60px] left-[16.66%] right-[16.66%] h-[5px] bg-gray-200 z-0" />
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-0 relative z-10">
+          <div className="grid grid-cols-3 gap-0 relative z-10">
             {timeline.items.map((item: any, idx: number) => (
               <div key={idx} className="flex flex-col items-center px-4">
                 {/* Year and Node */}
@@ -62,7 +71,7 @@ const Timeline = () => {
 
                   {/* Text Content */}
                   <div className="p-6 flex flex-col flex-grow">
-                    <h3 className="text-black font-plus-jakarta font-bold text-xl md:text-[18px] md:leading-[26px] mb-4 leading-tight">
+                    <h3 className="text-black font-plus-jakarta font-bold text-xl md:text-2xl md:leading-[26px] mb-4 leading-tight">
                       {item.title}
                     </h3>
                     <p className="text-black font-satoshi font-normal text-base md:text-lg leading-relaxed">
@@ -73,6 +82,91 @@ const Timeline = () => {
               </div>
             ))}
           </div>
+        </div>
+
+        {/* ───── MOBILE ───── */}
+        <div className="md:hidden">
+
+          {/* Timeline */}
+          <div className="flex flex-col items-center mb-10 px-4">
+
+            {/* Year — fixed center, swipes in/out */}
+            <div className="overflow-hidden mb-6">
+              <AnimatePresence mode="wait">
+                <motion.span
+                  key={activeIndex}
+                  initial={{ opacity: 0, x: dragStartX.current < 0 ? 80 : -80 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  exit={{ opacity: 0, x: dragStartX.current < 0 ? -80 : 80 }}
+                  transition={{ duration: 0.4, ease: [0.32, 0.72, 0, 1] }}
+                  className="text-[#00A1E4] font-plus-jakarta font-bold text-3xl leading-none block text-center"
+                >
+                  {timeline.items[activeIndex].year}
+                </motion.span>
+              </AnimatePresence>
+            </div>
+
+            {/* Line + Dot — dot always center, lines grow on each side */}
+            <div className="relative w-full flex items-center justify-center h-5">
+
+          {/* Left line */}
+          <motion.div
+            className="absolute h-[5px] bg-gray-200 rounded-full"
+            style={{ right: "50%", left: 0 }}
+            animate={{ opacity: activeIndex === 0 ? 0 : 1 }}
+            transition={{ duration: 0.5, ease: [0.32, 0.72, 0, 1] }}
+          />
+
+          {/* Dot — always exactly center */}
+          <div className="absolute left-1/2 -translate-x-1/2 w-5 h-5 rounded-full bg-[#00A1E4] border-4 border-white shadow-md z-10 flex-shrink-0" />
+
+          {/* Right line */}
+          <motion.div
+            className="absolute h-[5px] bg-gray-200 rounded-full"
+            style={{ left: "50%", right: 0 }}
+            animate={{ opacity: activeIndex === timeline.items.length - 1 ? 0 : 1 }}
+            transition={{ duration: 0.5, ease: [0.32, 0.72, 0, 1] }}
+          />
+
+        </div>
+          </div>
+
+          {/* Card */}
+          <div className="overflow-hidden">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={activeIndex}
+                drag="x"
+                dragConstraints={{ left: 0, right: 0 }}
+                dragElastic={0.12}
+                onDragEnd={handleDragEnd}
+                initial={{ opacity: 0, x: dragStartX.current < 0 ? 80 : -80 }}
+                animate={{ opacity: 1, x: 0 }}
+                exit={{ opacity: 0, x: dragStartX.current < 0 ? -80 : 80 }}
+                transition={{ duration: 0.4, ease: [0.32, 0.72, 0, 1] }}
+                className="bg-[#F8F9FA] rounded-xl overflow-hidden shadow-sm cursor-grab active:cursor-grabbing"
+              >
+                <div className="relative h-64 w-full overflow-hidden">
+                  <Image
+                    src={timeline.items[activeIndex].image}
+                    alt={timeline.items[activeIndex].title}
+                    fill
+                    className="object-cover"
+                    priority
+                  />
+                </div>
+                <div className="p-6">
+                  <h3 className="text-black font-plus-jakarta font-bold text-xl leading-tight mb-3">
+                    {timeline.items[activeIndex].title}
+                  </h3>
+                  <p className="text-black font-satoshi font-normal text-base leading-relaxed">
+                    {timeline.items[activeIndex].description}
+                  </p>
+                </div>
+              </motion.div>
+            </AnimatePresence>
+          </div>
+
         </div>
       </div>
     </section>

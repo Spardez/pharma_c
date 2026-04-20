@@ -58,7 +58,7 @@ const BranchMapSection = ({
             UAE's fastest-growing pharmacy chain
           </h2>
           <p className="font-satoshi font-normal text-[16px] leading-[24px] sm:text-[18px] sm:leading-[26px] md:text-[20px] md:leading-[28px] tracking-normal text-center text-black">
-            60+ outlets in 6 Emirates, bringing healthcare closer
+            10+ outlets in 3 Emirates, bringing healthcare closer
           </p>
         </div>
 
@@ -117,7 +117,7 @@ const BranchMapSection = ({
               allowFullScreen={false}
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
-              title={selectedBranch?.Name || "All Pharma-C Branches"}
+              title={selectedBranch?.Name || "All Pharm C Branches"}
               className="w-full h-full"
             ></iframe>
 

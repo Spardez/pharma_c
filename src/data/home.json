@@ -250,14 +250,14 @@
       {
         "name": "Sarah Ahmed",
         "role": "Regular Customer",
-        "text": "The staff at Pharma-C are always so helpful and knowledgeable. They take the time to explain my medications properly. I highly recommend them to everyone.",
+        "text": "The staff at Pharm C are always so helpful and knowledgeable. They take the time to explain my medications properly. I highly recommend them to everyone.",
         "quote": "Excellent Service and Knowledgeable Staff",
         "image": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&q=80"
       },
       {
         "name": "John Doe",
         "role": "Verified Patient",
-        "text": "Pharma-C has the best selection of authentic medicines. The service is fast and reliable, and I never have to wait long.",
+        "text": "Pharm C has the best selection of authentic medicines. The service is fast and reliable, and I never have to wait long.",
         "quote": "Fast & Reliable Health Partner",
         "image": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=150&q=80"
       },
@@ -301,7 +301,7 @@
     ],
     "contact": {
       "phone": "+971 6 123 4567",
-      "email": "info@pharma-c.ae",
+      "email": "info@pharmc.ae",
       "address": "Sharjah, United Arab Emirates"
     }
   }

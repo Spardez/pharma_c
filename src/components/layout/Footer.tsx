@@ -25,12 +25,42 @@ const Footer = () => {
     ),
   };
 
+  /* ─── Shared contact list (used in both layouts) ─── */
+  const ContactList = () => (
+    <ul className="space-y-5">
+      <li className="flex items-start group">
+        <div className="w-10 h-10 flex items-center justify-center rounded-full bg-white/5 group-hover:bg-primary-blue/20 transition-colors mr-4 shrink-0">
+          <Phone className="w-5 h-5 text-white" />
+        </div>
+        <a href={`tel:${footer.contact.phone}`} className="text-white/70 group-hover:text-white transition-colors pt-2">
+          {footer.contact.phone}
+        </a>
+      </li>
+      <li className="flex items-start group">
+        <div className="w-10 h-10 flex items-center justify-center rounded-full bg-white/5 group-hover:bg-primary-blue/20 transition-colors mr-4 shrink-0">
+          <Mail className="w-5 h-5 text-white" />
+        </div>
+        <a href={`mailto:${footer.contact.email}`} className="text-white/70 group-hover:text-white transition-colors pt-2">
+          {footer.contact.email}
+        </a>
+      </li>
+      <li className="flex items-start group">
+        <div className="w-10 h-10 flex items-center justify-center rounded-full bg-white/5 group-hover:bg-primary-blue/20 transition-colors mr-4 shrink-0">
+          <MapPin className="w-5 h-5 text-white" />
+        </div>
+        <span className="text-white/70 group-hover:text-white transition-colors pt-2 leading-relaxed">
+          {footer.contact.address}
+        </span>
+      </li>
+    </ul>
+  );
+
   return (
     <footer className="bg-primary-navy pt-20 pb-10 text-white font-outfit">
       <div className="max-w-8xl mx-auto px-6 lg:px-16">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-4">
-          
-          {/* Left Section: Logo, Description, Socials, Assets */}
+        <div className="hidden lg:grid grid-cols-2 gap-16 lg:gap-4">
+
+          {/* Left Section */}
           <div className="space-y-4">
             <div className="space-y-6">
               <Link href="/" className="inline-block">
@@ -48,7 +78,6 @@ const Footer = () => {
               </p>
             </div>
 
-            {/* Social Icons */}
             <div className="flex items-center space-x-6">
               {footer.socials.map((social, index) => (
                 <a
@@ -64,7 +93,6 @@ const Footer = () => {
               ))}
             </div>
 
-            {/* Delivery Banner and Toll Free Section */}
             <div className="space-y-2">
               <div className="relative w-full">
                 <Image
@@ -75,7 +103,7 @@ const Footer = () => {
                   className="object-contain"
                 />
               </div>
-              
+
               <div className="flex items-center space-x-2">
                 <Image
                   src="/toll.png"
@@ -91,9 +119,8 @@ const Footer = () => {
             </div>
           </div>
 
-          {/* Right Section: Links Grid */}
+          {/* Right Section */}
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-12 lg:gap-2">
-            {/* Links Columns */}
             {footer.links.map((linkGroup, index) => (
               <div key={index} className="space-y-6">
                 <h3 className="text-lg font-bold text-white tracking-wide">
@@ -114,46 +141,74 @@ const Footer = () => {
               </div>
             ))}
 
-            {/* Contact Column */}
             <div className="space-y-6">
-              <h3 className="text-lg font-bold text-white tracking-wide">
-                Contact
-              </h3>
-              <ul className="space-y-5">
-                <li className="flex items-start group">
-                  <div className="w-10 h-10 flex items-center justify-center rounded-full bg-white/5 group-hover:bg-primary-blue/20 transition-colors mr-4 shrink-0">
-                    <Phone className="w-5 h-5 text-white" />
-                  </div>
-                  <a href={`tel:${footer.contact.phone}`} className="text-white/70 group-hover:text-white transition-colors pt-2">
-                    {footer.contact.phone}
-                  </a>
-                </li>
-                <li className="flex items-start group">
-                  <div className="w-10 h-10 flex items-center justify-center rounded-full bg-white/5 group-hover:bg-primary-blue/20 transition-colors mr-4 shrink-0">
-                    <Mail className="w-5 h-5 text-white" />
-                  </div>
-                  <a
-                    href={`mailto:${footer.contact.email}`}
-                    className="text-white/70 group-hover:text-white transition-colors pt-2"
-                  >
-                    {footer.contact.email}
-                  </a>
-                </li>
-                <li className="flex items-start group">
-                  <div className="w-10 h-10 flex items-center justify-center rounded-full bg-white/5 group-hover:bg-primary-blue/20 transition-colors mr-4 shrink-0">
-                    <MapPin className="w-5 h-5 text-white" />
-                  </div>
-                  <span className="text-white/70 group-hover:text-white transition-colors pt-2 leading-relaxed">
-                    {footer.contact.address}
-                  </span>
-                </li>
-              </ul>
+              <h3 className="text-lg font-bold text-white tracking-wide">Contact</h3>
+              <ContactList />
             </div>
           </div>
         </div>
 
-        {/* Bottom Bar separator */}
-        <div className="mt-1 pt-4 border-t border-white/10">
+        {/* ════════════════════════════════════════
+            MOBILE LAYOUT  (below lg)
+        ════════════════════════════════════════ */}
+        <div className="lg:hidden space-y-10">
+
+          {/* Logo + description */}
+          <div className="space-y-6">
+            <Link href="/" className="inline-block">
+              <Image src={footer.logo} alt="Pharm C Logo" width={140} height={45} className="object-contain" priority />
+            </Link>
+            <p className="text-white/80 text-sm leading-relaxed">
+              {footer.description}
+            </p>
+          </div>
+
+          {/* Social icons */}
+          <div className="flex items-center space-x-5">
+            {footer.socials.map((social, index) => (
+              <a key={index} href={social.url} target="_blank" rel="noopener noreferrer"
+                className="text-white hover:text-primary-blue transition-all duration-300" aria-label={social.name}>
+                {socialIcons[social.name as keyof typeof socialIcons]}
+              </a>
+            ))}
+          </div>
+
+          {/* Delivery banner + toll-free */}
+          <div className="space-y-3">
+            <Image src="/express.webp" alt="Free Express Delivery" width={90} height={70} className="object-contain" />
+            <div className="flex items-center space-x-2">
+              <Image src="/toll.png" alt="Toll Free" width={38} height={38} className="object-contain" />
+              <span className="text-base font-semibold tracking-wide">{footer.contact.phone}</span>
+            </div>
+          </div>
+
+          {/* Links grid */}
+          <div className="grid grid-cols-2 gap-8">
+            {footer.links.map((linkGroup, index) => (
+              <div key={index} className="space-y-4">
+                <h3 className="text-base font-bold text-white tracking-wide">{linkGroup.title}</h3>
+                <ul className="space-y-3">
+                  {linkGroup.items.map((item, itemIndex) => (
+                    <li key={itemIndex}>
+                      <Link href={item.href} className="text-white/70 hover:text-white text-sm transition-colors duration-200">
+                        {item.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+
+          {/* Contact section */}
+          <div className="space-y-6">
+            <h3 className="text-base font-bold text-white tracking-wide">Contact</h3>
+            <ContactList />
+          </div>
+        </div>
+
+        {/* ── Bottom bar (shared) ── */}
+        <div className="mt-10 pt-4 border-t border-white/10">
           <p className="text-sm text-white/50">
             {new Date().getFullYear()} Pharm C. All rights reserved
           </p>

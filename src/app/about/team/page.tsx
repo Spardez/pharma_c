@@ -6,8 +6,8 @@ import CTASection from "@/components/common/CTASection";
 import { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Our Team | PharmC Pharmacy",
-  description: "Meet the dedicated professionals and certified pharmacists behind PharmC Pharmacy.",
+  title: "Our Team | Pharm C Pharmacy",
+  description: "Meet the dedicated professionals and certified pharmacists behind Pharm C Pharmacy.",
 };
 
 const TeamPage = () => {

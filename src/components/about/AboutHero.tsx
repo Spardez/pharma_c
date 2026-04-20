@@ -13,7 +13,7 @@ const AboutHero = () => {
       <div className="absolute inset-0 z-0">
         <Image
           src={hero.backgroundImage}
-          alt="About Pharm-C"
+          alt="About Pharm C"
           fill
           priority
           className="object-cover object-top"

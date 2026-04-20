@@ -179,7 +179,7 @@ const Stats = () => {
 
         {/* ── Row 2 ── */}
 
-        <StatCard icon="pill" value="10k" label="Authentic medicines" />
+        <StatCard icon="pill" value="8k" label="Authentic medicines" />
         <StatCard
           icon="star"
           value="4.8"

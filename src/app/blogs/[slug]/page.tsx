@@ -115,7 +115,7 @@ export default function BlogDetail({ params }: { params: Promise<{ slug: string 
                 </div>
                 <div className="flex flex-col">
                   <span className="font-bold text-gray-900 text-sm">
-                    {blog.writerName || "Pharma-C Editorial"}
+                    {blog.writerName || "Pharm C Editorial"}
                   </span>
                   <span className="text-xs text-gray-400 font-medium tracking-wide uppercase">
                     {new Date(blog.dateOfPosting).toLocaleDateString("en-US", {

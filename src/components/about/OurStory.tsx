@@ -59,22 +59,22 @@ const OurStory = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.6 }}
-            className="mt-12 flex flex-col items-center justify-center sm:flex-row sm:gap-1"
+            className="mt-12 flex flex-row items-center justify-center sm:flex-row sm:gap-1"
           >
-            <div className="mb-2 sm:mb-0">
+            <div className="mb-2 sm:mb-0 w-[80px] md:w-[100px]">
               <Image 
                 src={branding.image} 
                 alt="We Branding" 
-                width={60} 
-                height={60} 
-                className=" object-contain"
+                width={100}
+                height={100}
+                className="object-contain w-full h-auto"
               />
             </div>
             <div className="text-left">
-              <p className="font-plus-jakarta font-bold text-[16px] text-[#2D2D2D] leading-[1.2]">
+              <p className="font-plus-jakarta font-bold text-[16px] md:text-[22px] text-[#000000] leading-[1.1] md:leading-[1.5]">
                 {branding.line1}
               </p>
-              <p className="font-plus-jakarta font-bold text-[16px] text-[#525252] leading-[1.2]">
+              <p className="font-plus-jakarta font-bold text-[16px] md:text-[22px] text-[#000000] leading-[1.1] md:leading-[1.5]">
                 {branding.line2}
               </p>
             </div>

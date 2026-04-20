@@ -44,13 +44,13 @@ const CoreValues = () => {
             transition={{ duration: 0.8, delay: 0.2 }}
             className="w-full rounded-[24px] overflow-hidden  relative aspect-[16/10] md:aspect-[4/3] lg:aspect-[16/10]"
           >
-            <AnimatePresence mode="wait">
+            <AnimatePresence mode="sync">
               <motion.div
                 key={currentImageIndex}
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                exit={{ opacity: 0 }}
-                transition={{ duration: 1 }}
+                initial={{ x: "100%", zIndex: 2 }}
+                animate={{ x: 0, zIndex: 2 }}
+                exit={{ x: 0, zIndex: 1 }}
+                transition={{ duration: 0.9, ease: [0.25, 0.46, 0.45, 0.94] }}
                 className="absolute inset-0"
               >
                 <Image 

@@ -16,7 +16,7 @@ const PrivacyPolicy = () => {
           <div className="shrink-0">
             <Image
               src="/logo/logowhite.png"
-              alt="Pharma-C Logo"
+              alt="Pharm C Logo"
               width={180}
               height={60}
               className="object-contain w-[100px] sm:w-[150px] md:w-[180px]"
@@ -98,7 +98,7 @@ const PrivacyPolicy = () => {
             <div className="space-y-3 font-satoshi">
               <p>For any questions regarding this Privacy Policy or your data, please contact us at:</p>
               <div className="pt-4 space-y-2 font-medium">
-                <p>Email: <a href="mailto:info@pharma-c.ae" className="text-primary-blue hover:underline">info@pharma-c.ae</a></p>
+                <p>Email: <a href="mailto:info@pharmc.ae" className="text-primary-blue hover:underline">info@pharmc.ae</a></p>
                 <p>Address: Sharjah, United Arab Emirates</p>
                 <p>Phone: <a href="tel:+97161234567" className="text-primary-blue hover:underline">+971 6 123 4567</a></p>
               </div>

@@ -16,7 +16,7 @@ const TermsOfService = () => {
           <div className="shrink-0">
             <Image
               src="/logo/logowhite.png"
-              alt="Pharma-C Logo"
+              alt="Pharm C Logo"
               width={180}
               height={60}
               className="object-contain w-[100px] sm:w-[150px] md:w-[180px]"

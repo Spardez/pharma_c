@@ -23,7 +23,7 @@ const About = () => {
 
         {/* Description */}
         <p className="text-[#3C3C3C] max-w-5xl mx-auto font-satoshi font-normal text-[24px] leading-[1.5] text-center md:text-[28px] md:leading-[1.4] lg:text-[32px] lg:leading-[1.3] mb-12">
-          Unlike large chains, PharmC combines global pharmacy standards with neighborhood care — where certified pharmacists know you by name, not just your prescription.
+          Unlike large chains, Pharm C combines global pharmacy standards with neighborhood care — where certified pharmacists know you by name, not just your prescription.
         </p>
 
         {/* Cards */}

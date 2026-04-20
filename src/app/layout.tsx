@@ -8,7 +8,7 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Pharma-C | Your Neighborhood Health Partner",
+  title: "Pharm C | Your Neighborhood Health Partner",
   description: "Committed to your well-being with authentic medicines and personalized guidance.",
   icons: {
     icon: "/logo/pharma_logo.png",

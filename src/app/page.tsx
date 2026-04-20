@@ -82,7 +82,7 @@ export default async function Home() {
       <Testimonials />
       <CTASection 
         title="Ready for a Healthier Tomorrow?"
-        description="Join thousands of satisfied customers who trust Pharm-C Pharmacy for their healthcare needs."
+        description="Join thousands of satisfied customers who trust Pharm C Pharmacy for their healthcare needs."
         buttonText="Find Branch"
         buttonLink="/branches"
       />
