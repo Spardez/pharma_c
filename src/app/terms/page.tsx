@@ -15,7 +15,7 @@ const TermsOfService = () => {
           </h1>
           <div className="shrink-0">
             <Image
-              src="/logo/logowhite.png"
+              src="/logo/white_logo.svg"
               alt="Pharm C Logo"
               width={180}
               height={60}

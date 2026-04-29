@@ -42,11 +42,11 @@ const Navbar = () => {
             </div>
  
             {/* Desktop Navigation */}
-            <nav className="hidden lg:flex space-x-8 items-center">
+            <nav className="hidden lg:flex space-x-4 xl:space-x-8 items-center">
               {header.nav.map((item: any, index: number) => (
                 <div key={index} className="relative group">
                   {item.dropdown ? (
-                    <div className={`flex items-center text-normal transition-colors py-8 cursor-pointer ${
+                    <div className={`flex items-center text-sm transition-colors py-8 cursor-pointer ${
                       item.dropdown?.some((sub: any) => sub.href === pathname) 
                         ? "font-bold text-primary-navy" 
                         : "font-normal text-primary-navy hover:text-black"
@@ -75,7 +75,7 @@ const Navbar = () => {
                   ) : (
                     <Link
                       href={item.href}
-                      className={`text-normal transition-colors py-2 ${
+                      className={`text-sm transition-colors py-2 ${
                         pathname === item.href ? "font-bold text-primary-navy" : "font-normal text-primary-navy hover:text-black"
                       }`}
                     >
@@ -88,7 +88,7 @@ const Navbar = () => {
  
             {/* CTA Button */}
             <div className="hidden lg:block">
-              <Link href="/branches" className="bg-primary-navy text-white px-6 py-2.5 rounded-xl text-base font-bold hover:bg-primary-blue transition-all flex items-center gap-2 shadow-lg shadow-primary-navy/20 active:scale-95 group">
+              <Link href="/branches" className="bg-primary-navy text-white px-6 py-2.5 rounded-xl text-sm xl:text-base font-bold hover:bg-primary-blue transition-all flex items-center gap-2 shadow-lg shadow-primary-navy/20 active:scale-95 group">
                 {header.cta}
                 <div className="w-5 h-5 rounded-full bg-primary-blue flex items-center justify-center group-hover:bg-white group-hover:text-black transition-colors">
                   <ArrowRight className="w-3 h-3" strokeWidth={3} />

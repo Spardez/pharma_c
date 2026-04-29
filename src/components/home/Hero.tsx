@@ -98,7 +98,7 @@ const Hero = () => {
           </div>
 
           {/* RIGHT — Controls */}
-          <div className="flex flex-col items-start gap-5 w-full self-end max-w-sm ml-auto pr-4 md:pr-6 lg:pr-0">
+          <div className="flex flex-col items-start gap-5 w-full self-end max-w-md ml-auto pr-4 md:pr-6">
 
             {/* View our Branches pill */}
             <motion.div

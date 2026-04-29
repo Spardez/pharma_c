@@ -19,11 +19,11 @@
         "image": "/service/free.svg"
       }
     ],
-    "middleImage": "/service/services.webp",
+    "middleImage": "/service/service-middle.svg",
     "rightColumn": [
       {
         "title": "Payment Methods Accepted",
-        "description": "We provide flexible and secure payment options for customer convenience cash, debit card, credit card, tabby",
+        "description": "We provide flexible and secure payment options for customer convenience cash, debit card, credit card, tabby.",
         "image": "/service/money.svg"
       },
       {
