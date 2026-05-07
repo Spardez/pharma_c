@@ -35,8 +35,8 @@
         "href": "/blogs"
       },
       {
-        "label": "Careers",
-        "href": "/career"
+        "label": "People & Culture",
+        "href": "/people-&-culture"
       },
       {
         "label": "Contact us",
@@ -292,7 +292,7 @@
       {
         "title": "More info",
         "items": [
-          { "label": "Careers", "href": "/career" },
+          { "label": "People & Culture", "href": "/people-culture" },
           { "label": "Contact us", "href": "/contact" },
           { "label": "Terms & Conditions", "href": "/terms" },
           { "label": "Privacy Policy", "href": "/privacy" }

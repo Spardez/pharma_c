@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   title: "Pharm C | Your Neighborhood Health Partner",
   description: "Committed to your well-being with authentic medicines and personalized guidance.",
   icons: {
-    icon: "/logo/pharma_logo.png",
+    icon: "/logo/Pharmc-favicon.png",
   },
 };
 

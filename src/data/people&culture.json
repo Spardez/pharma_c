@@ -1,0 +1,69 @@
+ {"hero": {
+    "badge": "OUR FOUNDATION",
+    "title": "Where Ambition Translates Into Impact",
+    "description": "At Pharm C, we build more than solutions-we build momentum. We bring together driven  individuals who take ownership, move fast, and create meaningful impact every day.",
+    "backgroundImage": "/people&culture/people-hero.png"
+  },
+  "purpose": {
+     "badge": "WHO WE ARE",
+    "title": "Driven by Purpose. Energised by People.",
+    "description": "We are a team that cares deeply about what we do. We take pride in our work, challenge each other to grow, and continuously raise the bar. There is a strong drive in how we operate-but equally, a belief that great performance comes from people who feel valued, supported, and balanced.",
+    "backgroundImage": "/people&culture/people-purpose.png"
+  },
+   "culture": {
+    "badge": "HOW WE WORK",
+    "title": "A Culture Defined by Ownership and Balance",
+    "description": "At Pharm C, work is fast-paced, purposeful, and accountable-without losing sight of people. We act with clarity, take ownership, and move with intent, while respecting boundaries and promoting a healthy balance.",
+    "backgroundImage": "/people&culture/people-culture.png"
+  },
+  "define": [
+      {
+        "id": "01",
+        "title": "Ownership & Accountability",
+        "description": "We take full responsibility for every service we provide. Committed to reliability, trust, and delivering on our promises."
+      },
+      {
+        "id": "02",
+        "title": "Excellence & Precision",
+        "description": "Accuracy matters in everything we do.From prescriptions to care, we ensure the highest standards."
+      },
+      {
+        "id": "03",
+        "title": "Integrity & Respect",
+        "description": "We operate with honesty and ethical practices at all times. Every customer is treated with dignity, care, and respect."
+      },
+      {
+        "id": "04",
+        "title": "Strong Collaboration",
+        "description": "We work together to deliver better healthcare outcomes. Teamwork with professionals ensures safe and effective service."
+      },
+      {
+        "id": "05",
+        "title": "Continuous Learning & Growth",
+        "description": "We stay updated with the latest in healthcare and pharmacy. Always improving to serve you better every day."
+      },
+      {
+        "id": "06",
+        "title": "Work-Life Balance & Well-being",
+        "description": "Healthy teams deliver better care to communities. We promote well-being for both our staff and customers."
+      }
+    ],
+   "life": {
+    "badge": "LIFE AT PHARM C",
+    "title": "Where Performance Meets Energy and Belonging",
+    "description": "Life at Pharm C is dynamic, engaging, and people-driven. We create an environment where work is meaningful and enjoyable-through team engagements, recognition, open conversations, and a positive workplace culture. We ensure that work feels motivating-not monotonous. Because when people feel connected, they perform better-and enjoy the journey along the way.",
+    "backgroundImage": "/people&culture/people-life.png" 
+},
+"team": {
+    "badge": "PEOPLE & CULTURE TEAM",
+    "title": "The Team Behind the Experience",
+    "description": "Our People & Culture team shapes the employee experience at every stage-from hiring to development to engagement. Their focus goes beyond processes. It’s about building an environment where people feel supported, motivated, and empowered to do their best work. We don’t just manage people-we build the experience of working at Pharm C.",
+    "backgroundImage": "/people&culture/people-team.png",
+    "smalltext": "Follow our LinkedIn page to stay updated on our latest initiatives, opportunities, and company highlights."
+ },
+ "recruit": {
+    "title": "For Those Who Want Growth, Balance, and Impact",
+    "description": "We are looking for individuals who bring curiosity, passion, discipline, and a strong sense of ownership. At Pharm C, you will find an environment that challenges you, supports you, and allows you to grow-without losing balance. You won’t just be part of the work; you’ll help shape it, grow with it, and make an impact.",
+    "backgroundImage": "/people&culture/people-recruitment.png"
+  }
+}
