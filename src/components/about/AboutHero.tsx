@@ -37,7 +37,7 @@ const AboutHero = () => {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.4, ease: "easeOut" }}
-            className="text-white/90 font-normal text-[14px] leading-[22px] sm:text-[16px] sm:leading-[24px] md:text-[18px] md:leading-[26px] tracking-normal max-w-xl font-satoshi"
+            className="text-white/90 font-normal text-[16px] leading-[22px] sm:text-[18px] sm:leading-[24px] md:text-[18px] md:leading-[26px] tracking-normal max-w-xl font-satoshi"
           >
             {hero.description}
           </motion.p>
