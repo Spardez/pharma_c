@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import ApplyNowModal from "@/components/career/ApplyNowModal";
+// import ApplyNowModal from "@/components/career/ApplyNowModal";
 
 export default function ApplyJobClient({ jobId }: { jobId: string | number }) {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -15,11 +15,13 @@ export default function ApplyJobClient({ jobId }: { jobId: string | number }) {
         Apply Now
       </button>
       
+      {/* 
       <ApplyNowModal 
         isOpen={isModalOpen} 
         onClose={() => setIsModalOpen(false)} 
         selectedJobId={jobId} 
       />
+      */}
     </>
   );
 }

@@ -5,9 +5,9 @@ export const WhoWeAre = () => {
   return (
     <section className="bg-[#F7F6F6] purpose">
       <div className="max-w-7xl mx-auto px-4 py-10 md:py-16">
-        <div className="flex flex-col md:flex-row justify-between gap-6 md:gap-10 mb-10 md:mb-14">
+        <div className="flex flex-col lg:flex-row justify-between gap-6 md:gap-10 mb-10 md:mb-14">
           {/* Left Column: Badge and Title */}
-          <div className="w-full md:w-[50%]">
+          <div className="w-full lg:w-[50%]">
             <span className="block mb-4 md:mb-6 uppercase text-[#00A1E4] text-[16px] md:text-[20px] font-semibold leading-tight md:leading-[28px] font-font-plus-jakarta tracking-normal">
               {peopleData.purpose.badge}
             </span>
@@ -17,7 +17,7 @@ export const WhoWeAre = () => {
           </div>
 
           {/* Right Column: Description */}
-          <div className="w-full md:w-[50%] flex items-end">
+          <div className="w-full lg:w-[50%] flex items-end">
             <p className="!text-black text-[#475467] text-[16px] leading-[24px] md:text-[20px] md:leading-[28px] font-normal font-satoshi tracking-normal">
               {peopleData.purpose.description}
             </p>
