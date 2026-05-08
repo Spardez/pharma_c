@@ -18,41 +18,41 @@ export const PeopleTeam = () => {
     });
   };
   return (
-    <section className="mx-auto w-[95%] max-w-[1312px] py-16 flex flex-col items-start text-left">
+    <section className="mx-auto w-full max-w-7xl px-4 md:px-6 py-10 md:py-16 flex flex-col items-start text-left">
       {/* Header Image */}
-      <div className="w-full overflow-hidden rounded-[20px] mb-10">
+      <div className="w-full overflow-hidden rounded-2xl mb-8 md:mb-10 h-[300px] md:h-[600px]">
         <img
           src={team.backgroundImage}
           alt="People-team"
-          className="w-full h-auto object-cover"
+          className="w-full h-full object-cover"
         />
       </div>
 
-      <span className="mb-4 font-['Plus_Jakarta_Sans'] text-sm font-semibold uppercase tracking-[1px] text-[#00A1E4]">
+      <span className="mb-3 md:mb-4 font-font-plus-jakarta text-[14px] md:text-[20px] font-semibold uppercase tracking-[1px] text-[#00A1E4]">
         {team.badge || "People & Culture Team"}
       </span>
 
-      <h2 className="mb-6 font-['Plus_Jakarta_Sans'] text-[24px] md:text-[30px] font-medium leading-[38px] text-[#000000]">
+      <h2 className="mb-4 md:mb-6 font-font-plus-jakarta text-2xl sm:text-3xl md:text-[40px] font-medium leading-tight md:leading-[48px] text-black">
         {team.title}
       </h2>
 
-      <p className="mb-8 w-full font-['Satoshi'] text-[16px] sm:text-[18px] font-normal leading-[26px] text-[#000000]">
+      <p className="mb-8 w-full font-satoshi text-base sm:text-lg md:text-[20px] font-normal leading-relaxed md:leading-[30px] text-black/80">
         {renderBioText(team.description)}
       </p>
 
       {/* LinkedIn */}
-      <div className="flex sm:flex-row items-center gap-2 sm:gap-3 py-2">
-        <div className="flex items-center justify-center w-8 h-8 sm:w-6 sm:h-6 bg-[#white] border-[1px] border-[rgba(0,161,228,1)] rounded-[4px]">
-          <a href="#">
+      <div className="flex items-start md:items-center gap-3 py-2 w-full">
+        <div className="flex-shrink-0 flex items-center justify-center w-8 h-8 md:w-10 md:h-10 bg-white border border-[#00A1E4] rounded-md transition-all hover:bg-blue-50 mt-1 md:mt-0">
+          <a href="#" className="flex items-center justify-center w-full h-full">
             <img
               src="/people&culture/linkedin-logo.svg"
               alt="linkedin logo"
-              className="w-5 h-5"
+              className="w-5 h-5 md:w-6 md:h-6"
             />
           </a>
         </div>
 
-        <span className="font-['Satoshi'] text-xs text-left sm:text-[16px] font-400 leading-[24px] text-[rgba(rgba(0, 0, 0, 1))]">
+        <span className="font-satoshi text-sm md:text-[18px] font-normal leading-relaxed text-black/70 flex-1">
           {team.smalltext}
         </span>
       </div>

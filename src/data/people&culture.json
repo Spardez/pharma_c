@@ -16,7 +16,9 @@
     "description": "At Pharm C, work is fast-paced, purposeful, and accountable-without losing sight of people. We act with clarity, take ownership, and move with intent, while respecting boundaries and promoting a healthy balance.",
     "backgroundImage": "/people&culture/people-culture.png"
   },
-  "define": [
+  "define": {
+    "title": "What defines us:",
+    "items": [
       {
         "id": "01",
         "title": "Ownership & Accountability",
@@ -47,7 +49,8 @@
         "title": "Work-Life Balance & Well-being",
         "description": "Healthy teams deliver better care to communities. We promote well-being for both our staff and customers."
       }
-    ],
+    ]
+  },
    "life": {
     "badge": "LIFE AT PHARM C",
     "title": "Where Performance Meets Energy and Belonging",

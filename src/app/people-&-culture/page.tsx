@@ -1,8 +1,10 @@
 import PeopleHero from "@/components/people-&-culture/PeopleHero";
-import { PeoplePurpose } from "@/components/people-&-culture/PeoplePurpose";
+import { WhoWeAre } from "@/components/people-&-culture/WhoWeAre";
 import { PeopleDefine } from "@/components/people-&-culture/PeopleDefine";
+import { PeopleLife } from "@/components/people-&-culture/PeopleLife";
 import { PeopleTeam } from "@/components/people-&-culture/PeopleTeam";
 import { PeopleRecruit } from "@/components/people-&-culture/PeopleRecruit";
+import { HowWeWork } from "@/components/people-&-culture/HowWeWork";
 // export async function generateMetadata(): Promise<Metadata> {
 //   try {
 //     const res = await fetch(`${BASE_URL}seo/get/services`, { cache: "no-store" });
@@ -58,8 +60,10 @@ export default async function PeoplePage() {
         />
       )} */}
       <PeopleHero />
-      <PeoplePurpose />
+      <WhoWeAre />
+      <HowWeWork />
       <PeopleDefine />
+      <PeopleLife />
       <PeopleTeam />
       <PeopleRecruit />
     </>

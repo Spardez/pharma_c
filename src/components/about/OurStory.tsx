@@ -71,10 +71,10 @@ const OurStory = () => {
               />
             </div>
             <div className="text-left">
-              <p className="font-plus-jakarta font-bold text-[16px] md:text-[22px] text-[#000000] leading-[1.1] md:leading-[1.5]">
+              <p className="font-plus-jakarta font-bold text-[16px] md:text-[22px] text-black leading-[1.1] md:leading-[1.5]">
                 {branding.line1}
               </p>
-              <p className="font-plus-jakarta font-bold text-[16px] md:text-[22px] text-[#000000] leading-[1.1] md:leading-[1.5]">
+              <p className="font-plus-jakarta font-bold text-[16px] md:text-[22px] text-black leading-[1.1] md:leading-[1.5]">
                 {branding.line2}
               </p>
             </div>
