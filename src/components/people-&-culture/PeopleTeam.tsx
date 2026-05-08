@@ -44,7 +44,12 @@ export const PeopleTeam = () => {
       {/* LinkedIn */}
       <div className="flex items-start md:items-center gap-3 py-2 w-full">
         <div className="flex-shrink-0 flex items-center justify-center w-8 h-8 md:w-10 md:h-10 bg-white border border-[#00A1E4] rounded-md transition-all hover:bg-blue-50 mt-1 md:mt-0">
-          <Link href="#" className="flex items-center justify-center w-full h-full">
+          <Link 
+            href="https://www.linkedin.com/company/pharmcae/" 
+            target="_blank" 
+            rel="noopener noreferrer" 
+            className="flex items-center justify-center w-full h-full"
+          >
             <img
               src="/people&culture/linkedin-logo.svg"
               alt="linkedin logo"
