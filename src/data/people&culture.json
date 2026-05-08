@@ -57,13 +57,14 @@
 "team": {
     "badge": "PEOPLE & CULTURE TEAM",
     "title": "The Team Behind the Experience",
-    "description": "Our People & Culture team shapes the employee experience at every stage-from hiring to development to engagement. Their focus goes beyond processes. It’s about building an environment where people feel supported, motivated, and empowered to do their best work. We don’t just manage people-we build the experience of working at Pharm C.",
+    "description": "Our People & Culture team shapes the employee experience at every stage-from hiring to development to engagement. Their focus goes beyond processes. It’s about building an environment where people feel supported, motivated, and empowered to do their best work. **We don’t just manage people-we build the experience of working at Pharm C**.",
     "backgroundImage": "/people&culture/people-team.png",
     "smalltext": "Follow our LinkedIn page to stay updated on our latest initiatives, opportunities, and company highlights."
  },
  "recruit": {
     "title": "For Those Who Want Growth, Balance, and Impact",
     "description": "We are looking for individuals who bring curiosity, passion, discipline, and a strong sense of ownership. At Pharm C, you will find an environment that challenges you, supports you, and allows you to grow-without losing balance. You won’t just be part of the work; you’ll help shape it, grow with it, and make an impact.",
-    "backgroundImage": "/people&culture/people-recruitment.png"
+    "backgroundImage": "/people&culture/people-recruitment.png",
+    "para": "If you are looking for routine, this may not be the place. If you are looking for growth, balance, and meaningful impact-you will find your place here."
   }
 }
