@@ -20,7 +20,16 @@ const PeopleHero = () => {
           className="object-cover object-top"
           quality={90}
         />
-        <div className="absolute inset-0 bg-black/60 md:bg-black/40" />
+         {/* Layer 1: Brand blue tint — #01A0E330 */}
+      <div className="absolute inset-0" style={{ background: "#01A0E330" }} />
+      {/* Layer 2: Directional gradient */}
+      <div
+        className="absolute inset-0"
+        style={{
+          background:
+            "linear-gradient(49.27deg, rgba(0, 0, 0, 0.54) 16.97%, rgba(102, 102, 102, 0) 36.61%)",
+        }}
+      />
       </div>
 
       <div className="relative z-20 container max-w-7xl mx-auto px-6 w-full">

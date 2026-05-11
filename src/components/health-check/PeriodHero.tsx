@@ -22,7 +22,18 @@ const PeriodHero = ({ title, description, backgroundImage }: PeriodHeroProps) =>
           className="object-cover object-top"
           quality={90}
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-[#0a1e3d]/80 via-[#0a1e3d]/60 to-[#0a1e3d]/80" />
+        {/* Layer 1: Dark base — #00000036 */}
+  <div className="absolute inset-0" style={{ background: "#00000036" }} />
+  {/* Layer 2: Brand blue tint — #01A0E326 */}
+  <div className="absolute inset-0" style={{ background: "#01A0E326" }} />
+  {/* Layer 3: Directional gradient */}
+  <div
+    className="absolute inset-0"
+    style={{
+      background:
+        "linear-gradient(61.04deg, rgba(0, 0, 0, 0.24) 9.48%, rgba(102, 102, 102, 0.24) 41.56%)",
+    }}
+  />
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-6 w-full">

@@ -16,10 +16,23 @@ const AboutHero = () => {
           alt="About Pharm C"
           fill
           priority
-          className="object-cover object-top"
+          className="object-cover"
           quality={90}
         />
-        <div className="absolute inset-0 bg-black/60 md:bg-black/50" />
+        {/* Layer 1: Dark semi-transparent base — #00000036 */}
+          <div className="absolute inset-0" style={{ background: "#00000036" }} />
+          {/* Layer 2: Brand blue tint — #01A0E333 */}
+          <div className="absolute inset-0" style={{ background: "#01A0E333" }} />
+          {/* Layer 3: Directional gradient */}
+          <div
+            className="absolute inset-0"
+            style={{
+              background:
+                "linear-gradient(61.04deg, rgba(0, 0, 0, 0.24) 9.48%, rgba(102, 102, 102, 0.24) 41.56%)",
+            }}
+          />
+          {/* Layer 4: Final dark veil — #00000033 */}
+          <div className="absolute inset-0" style={{ background: "#00000033" }} />
       </div>
  
       {/* Content */}

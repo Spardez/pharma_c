@@ -22,12 +22,16 @@ const BlogHero = () => {
         />
       </div>
 
-      {/* Dark gradient overlay */}
+      {/* Layer 1: Dark base — #00000036 */}
+      <div className="absolute inset-0" style={{ background: "#00000036" }} />
+      {/* Layer 2: Brand blue tint — #01A0E32E */}
+      <div className="absolute inset-0" style={{ background: "#01A0E32E" }} />
+      {/* Layer 3: Directional gradient */}
       <div
-        className="absolute inset-0 z-[2]"
+        className="absolute inset-0"
         style={{
           background:
-            "linear-gradient(to right, rgba(0,0,0,0.6) 0%, rgba(0,0,0,0.3) 50%, rgba(0,0,0,0.1) 100%)",
+            "linear-gradient(61.04deg, rgba(0, 0, 0, 0.24) 9.48%, rgba(102, 102, 102, 0.24) 41.56%)",
         }}
       />
 

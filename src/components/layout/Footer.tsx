@@ -32,9 +32,9 @@ const Footer = () => {
         <div className="w-10 h-10 flex items-center justify-center rounded-full bg-white/5 group-hover:bg-primary-blue/20 transition-colors mr-4 shrink-0">
           <Phone className="w-5 h-5 text-white" />
         </div>
-        <a href={`tel:${footer.contact.phone}`} className="text-white/70 group-hover:text-white transition-colors pt-2">
+        <Link href={`tel:${footer.contact.phone}`} className="text-white/70 group-hover:text-white transition-colors pt-2">
           {footer.contact.phone}
-        </a>
+        </Link>
       </li>
       <li className="flex items-start group">
         <div className="w-10 h-10 flex items-center justify-center rounded-full bg-white/5 group-hover:bg-primary-blue/20 transition-colors mr-4 shrink-0">
@@ -112,9 +112,12 @@ const Footer = () => {
                   height={45}
                   className="object-contain"
                 />
-                <span className="text-lg font-semibold tracking-wide">
-                  {footer.contact.phone}
-                </span>
+                <Link 
+                  href={`tel:${footer.contact.tollFree}`} 
+                  className="text-lg font-semibold tracking-wide hover:text-primary-blue transition-colors"
+                >
+                  {footer.contact.tollFree}
+                </Link>
               </div>
             </div>
           </div>
@@ -178,7 +181,12 @@ const Footer = () => {
             <Image src="/express.webp" alt="Free Express Delivery" width={90} height={70} className="object-contain" />
             <div className="flex items-center space-x-2">
               <Image src="/toll.png" alt="Toll Free" width={38} height={38} className="object-contain" />
-              <span className="text-base font-semibold tracking-wide">{footer.contact.phone}</span>
+              <Link 
+                href={`tel:${footer.contact.tollFree}`} 
+                className="text-base font-semibold tracking-wide hover:text-primary-blue transition-colors"
+              >
+                {footer.contact.tollFree}
+              </Link>
             </div>
           </div>
 

@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { Phone, Globe, MapPin, Send, ArrowRight, Loader2 } from "lucide-react";
+import Link from "next/link";
 import contactData from "@/data/contact.json";
 import { postData } from "@/lib/api";
 import { toast } from "sonner";
