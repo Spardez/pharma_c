@@ -9,20 +9,21 @@ const TeamHero = () => {
   const { hero } = teamData;
 
   return (
-    <section className="relative h-[65vh] md:h-[80vh] flex flex-col justify-end overflow-hidden pb-12 md:pb-24">
-      {/* Background Image with Overlay */}
-      <div className="absolute inset-0 z-0 bg-[#333131]">
-        <div className=" lg:hidden">
+    <section className="relative min-h-[65vh] lg:h-[80vh] flex flex-col lg:justify-end overflow-hidden bg-[#26313a]">
+      {/* Background Image Container */}
+      <div className="relative lg:absolute lg:inset-0 z-0">
+        {/* Mobile/Tablet Image - Stacked */}
+        <div className="relative w-full aspect-[16/13] lg:hidden">
         <Image
           src={hero.mobileBackgroundImage}
           alt="Team Hero"
           fill
           priority
-          className="object-contain object-top"
+          className="object-cover object-top"
           quality={90}
         />
         </div>
-        <div className=" hidden lg:block">
+        <div className=" hidden lg:block absolute inset-0">
         <Image
           src={hero.backgroundImage}
           alt="Team Hero"
@@ -32,23 +33,25 @@ const TeamHero = () => {
           quality={90}
         />
         </div>
-        {/* Layer 1: Dark semi-transparent base — #00000036 */}
-        <div className="absolute inset-0" style={{ background: "#00000036" }} />
-        {/* Layer 2: Brand blue tint — #01A0E333 */}
-        <div className="absolute inset-0" style={{ background: "#01A0E333" }} />
+      <div className="hidden lg:block">
+        {/* Layer 1: Dark semi-transparent base — #0000001A */}
+        <div className="absolute inset-0" style={{ background: "#0000001A" }} />
+        {/* Layer 2: Brand blue tint — #01A0E31A */}
+        <div className="absolute inset-0" style={{ background: "#01A0E31A" }} />
         {/* Layer 3: Directional gradient */}
         <div
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(61.04deg, rgba(0, 0, 0, 0.24) 9.48%, rgba(102, 102, 102, 0.24) 41.56%)",
+              "linear-gradient(61.04deg, rgba(0, 0, 0, 0.12) 9.48%, rgba(102, 102, 102, 0.12) 41.56%)",
           }}
         />
-        {/* Layer 4: Final dark veil — #00000033 */}
-        <div className="absolute inset-0" style={{ background: "#00000033" }} />
+        {/* Layer 4: Final dark veil — #0000001A */}
+        <div className="absolute inset-0" style={{ background: "#0000001A" }} />
+      </div>
       </div>
 
-      <div className="relative z-20 container max-w-7xl mx-auto px-6 w-full">
+      <div className="relative z-20 container max-w-7xl mx-auto px-6 py-12 lg:pb-24 w-full">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           animate={{ opacity: 1, y: 0 }}

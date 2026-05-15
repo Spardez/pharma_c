@@ -100,7 +100,7 @@ const PrivacyPolicy = () => {
               <div className="pt-4 space-y-2 font-medium">
                 <p>Email: <a href="mailto:info@pharmc.ae" className="text-primary-blue hover:underline">info@pharmc.ae</a></p>
                 <p>Address: Sharjah, United Arab Emirates</p>
-                <p>Phone: <a href="tel:+97161234567" className="text-primary-blue hover:underline">+971 6 123 4567</a></p>
+                <p>Phone: <a href="tel:+97161234567" className="text-primary-blue hover:underline">800722335</a></p>
               </div>
             </div>
           </section>
