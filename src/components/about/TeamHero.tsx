@@ -11,23 +11,27 @@ const TeamHero = () => {
   return (
     <section className="relative h-[65vh] md:h-[80vh] flex flex-col justify-end overflow-hidden pb-12 md:pb-24">
       {/* Background Image with Overlay */}
-      <div className="absolute inset-0 z-0 bg-[#333131] md:bg-blue-700">
+      <div className="absolute inset-0 z-0 bg-[#333131]">
+        <div className=" lg:hidden">
         <Image
           src={hero.mobileBackgroundImage}
           alt="Team Hero"
           fill
           priority
-          className="object-contain object-top sm:hidden"
+          className="object-contain object-top"
           quality={90}
         />
+        </div>
+        <div className=" hidden lg:block">
         <Image
           src={hero.backgroundImage}
           alt="Team Hero"
           fill
           priority
-          className="object-cover hidden sm:block"
+          className="object-cover"
           quality={90}
         />
+        </div>
         {/* Layer 1: Dark semi-transparent base — #00000036 */}
         <div className="absolute inset-0" style={{ background: "#00000036" }} />
         {/* Layer 2: Brand blue tint — #01A0E333 */}
