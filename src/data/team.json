@@ -2,6 +2,7 @@
   "hero": {
     "title": "Our Pharmacists",
     "description": "Pharm C is evolving. We are currently building a new digital experience to better serve our community across the UAE and the GCC",
+    "mobileBackgroundImage": "/team/Team-hero.jpeg",
     "backgroundImage": "/about/teampharmc.webp"
   },
   "intro": {
@@ -41,13 +42,13 @@
     },
     {
       "name": "Arif Abbas",
-      "designation": "Super Store Manager",
+      "designation": "Pharmacist",
       "license": "15834886-002",
       "image": "/team/arif.webp"
     },
     {
       "name": "Suhail",
-      "designation": "Super Store Manager",
+      "designation": "Pharmacist",
       "license": "15834886-002",
       "image": "/team/suhail.webp"
     }
