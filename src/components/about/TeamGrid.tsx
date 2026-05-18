@@ -55,18 +55,21 @@ const TeamGrid = () => {
               {/* Member Info */}
               <div className="space-y-1">
                 <div className="flex font-jakarta font-medium text-[14px] sm:text-[15px] md:text-[16px] leading-[20px] sm:leading-[22px] md:leading-[24px]">
-                  <span className="w-22">Name</span>
-                  <span>:&nbsp; {member.name}</span>
+                  <span className="w-24 shrink-0">Name</span>
+                  <span className="shrink-0 mr-2">:</span>
+                  <span className="flex-1 min-w-0">{member.name}</span>
                 </div>
 
                 <div className="flex font-jakarta font-medium text-[14px] sm:text-[15px] md:text-[16px] leading-[20px] sm:leading-[22px] md:leading-[24px]">
-                  <span className="w-22">Designation</span>
-                  <span>:&nbsp; {member.designation}</span>
+                  <span className="w-24 shrink-0">Designation</span>
+                  <span className="shrink-0 mr-2">:</span>
+                  <span className="flex-1 min-w-0">{member.designation}</span>
                 </div>
 
                 <div className="flex font-jakarta font-medium text-[14px] sm:text-[15px] md:text-[16px] leading-[20px] sm:leading-[22px] md:leading-[24px]">
-                  <span className="w-22">License No</span>
-                  <span>:&nbsp; {member.license}</span>
+                  <span className="w-24 shrink-0">License No</span>
+                  <span className="shrink-0 mr-2">:</span>
+                  <span className="flex-1 min-w-0">{member.license}</span>
                 </div>
               </div>
             </motion.div>
