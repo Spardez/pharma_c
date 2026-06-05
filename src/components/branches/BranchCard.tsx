@@ -3,6 +3,7 @@ import React from "react";
 import Image from "next/image";
 import { Phone, Clock, Navigation2, Smartphone, ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
+import { getDirectionsUrl } from "@/lib/maps";
 
 interface Branch {
   id: string;
@@ -77,7 +78,7 @@ const BranchCard = ({ branch, onClick, isActive }: { branch: Branch; onClick?: (
         <div className="flex items-center gap-3 mt-auto">
           {/* Direction Button */}
           <a
-            href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(branch.Name + " " + branch.address)}`}
+            href={getDirectionsUrl(branch.mapIframe || branch.mapUrl)}
             target="_blank"
             rel="noopener noreferrer"
             onClick={(e) => e.stopPropagation()}

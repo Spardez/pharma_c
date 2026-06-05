@@ -3,6 +3,7 @@
 import React, { useState, useRef } from "react";
 import { Search, MapPin, Maximize2 } from "lucide-react";
 import BranchCard from "./BranchCard";
+import { getDirectionsUrl } from "@/lib/maps";
 
 interface Branch {
   id: string;
@@ -47,7 +48,7 @@ const BranchMapSection = ({
 
   const selectedBranch = filteredBranches.find((b) => b.id === selectedBranchId);
 
-  const DEFAULT_MAP_URL = "https://www.google.com/maps/d/embed?mid=1w-4XHH9HKeu22uG-JKd-nQxchU1Cq80";
+  const DEFAULT_MAP_URL = "https://www.google.com/maps/d/embed?mid=1FFceejzBMwkHRX0abxqBaRGHc6MTBfg&ehbc=2E312F";
 
   return (
     <section className="py-20 bg-white overflow-hidden">
@@ -124,8 +125,8 @@ const BranchMapSection = ({
             <div className="absolute bottom-6 right-6 flex flex-col gap-2">
               <a
                 href={selectedBranch 
-                  ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(selectedBranch.Name + " " + selectedBranch.address)}`
-                  : "https://www.google.com/maps/d/u/0/viewer?mid=1w-4XHH9HKeu22uG-JKd-nQxchU1Cq80"
+                  ? getDirectionsUrl(selectedBranch.mapIframe || selectedBranch.mapUrl)
+                  : "https://www.google.com/maps/d/u/1/edit?mid=1FFceejzBMwkHRX0abxqBaRGHc6MTBfg&usp"
                 }
                 target="_blank"
                 rel="noopener noreferrer"
