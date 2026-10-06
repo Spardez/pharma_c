@@ -42,7 +42,7 @@ export default function RootLayout({
           </PageTransition>
         </main>
         <Footer />
-        <Script
+        <Script 
           src="https://www.googletagmanager.com/gtag/js?id=G-CVBD993PL7"
           strategy="afterInteractive"
         />
