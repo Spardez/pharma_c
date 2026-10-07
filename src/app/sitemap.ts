@@ -11,7 +11,7 @@ const staticRoutes: { path: string; changeFrequency: MetadataRoute.Sitemap[numbe
   { path: "/branches", changeFrequency: "monthly", priority: 0.8 },
   { path: "/blogs", changeFrequency: "weekly", priority: 0.7 },
   { path: "/contact", changeFrequency: "yearly", priority: 0.7 },
-  { path: "/people-&-culture", changeFrequency: "monthly", priority: 0.5 },
+  { path: "/people-&amp;-culture", changeFrequency: "monthly", priority: 0.5 },
   { path: "/health-check/bmi-calculator", changeFrequency: "yearly", priority: 0.5 },
   { path: "/health-check/period-tracker", changeFrequency: "yearly", priority: 0.5 },
   { path: "/privacy", changeFrequency: "yearly", priority: 0.2 },
