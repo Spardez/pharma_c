@@ -1,8 +1,31 @@
-"use client";
-
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Privacy Policy | Pharm C Pharmacy UAE",
+  description:
+    "Learn how Pharm C collects, uses and protects your personal information when you use our website and pharmacy services.",
+  alternates: {
+    canonical: "https://www.pharmc.ae/privacy",
+  },
+  openGraph: {
+    title: "Privacy Policy | Pharm C Pharmacy UAE",
+    description:
+      "Learn how Pharm C collects, uses and protects your personal information when you use our website and pharmacy services.",
+    url: "https://www.pharmc.ae/privacy",
+    siteName: "Pharm C",
+    locale: "en_AE",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Privacy Policy | Pharm C Pharmacy UAE",
+    description:
+      "Learn how Pharm C collects, uses and protects your personal information when you use our website and pharmacy services.",
+  },
+};
 
 const PrivacyPolicy = () => {
   return (

@@ -9,8 +9,9 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Pharm C | Your Neighborhood Health Partner",
-  description: "Committed to your well-being with authentic medicines and personalized guidance.",
+  metadataBase: new URL("https://www.pharmc.ae"),
+  title: "Pharm C | 24 Hour Pharmacy & Online Pharmacy in Dubai, UAE",
+  description: "Pharm C is your neighbourhood pharmacy in Dubai, Sharjah & Ajman. 24/7 service, free express home delivery & insurance accepted. Call 800 722 335.",
   icons: {
     icon: "/logo/Pharmc-favicon.png",
   },

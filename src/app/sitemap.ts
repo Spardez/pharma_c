@@ -4,18 +4,17 @@ import { getData } from "@/lib/api";
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.pharmc.ae";
 
 const staticRoutes: { path: string; changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"]; priority: number }[] = [
-  { path: "", changeFrequency: "weekly", priority: 1 },
+  { path: "", changeFrequency: "weekly", priority: 1.0 },
   { path: "/about/aboutus", changeFrequency: "monthly", priority: 0.8 },
-  { path: "/about/team", changeFrequency: "monthly", priority: 0.7 },
+  { path: "/about/team", changeFrequency: "monthly", priority: 0.8 },
   { path: "/services", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/health-check/bmi-calculator", changeFrequency: "yearly", priority: 0.8 },
   { path: "/branches", changeFrequency: "monthly", priority: 0.8 },
-  { path: "/blogs", changeFrequency: "weekly", priority: 0.7 },
-  { path: "/contact", changeFrequency: "yearly", priority: 0.7 },
-  { path: "/people-&amp;-culture", changeFrequency: "monthly", priority: 0.5 },
-  { path: "/health-check/bmi-calculator", changeFrequency: "yearly", priority: 0.5 },
-  { path: "/health-check/period-tracker", changeFrequency: "yearly", priority: 0.5 },
-  { path: "/privacy", changeFrequency: "yearly", priority: 0.2 },
-  { path: "/terms", changeFrequency: "yearly", priority: 0.2 },
+  { path: "/blogs", changeFrequency: "weekly", priority: 0.8 },
+  { path: "/people-&-culture", changeFrequency: "monthly", priority: 0.8 },
+  { path: "/contact", changeFrequency: "yearly", priority: 0.8 },
+  { path: "/terms", changeFrequency: "yearly", priority: 0.8 },
+  { path: "/privacy", changeFrequency: "yearly", priority: 0.8 },
 ];
 
 async function fetchSlugs(endpoint: string, prefix: string, priority: number): Promise<MetadataRoute.Sitemap> {

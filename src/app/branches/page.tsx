@@ -2,36 +2,35 @@ import BranchesClient from "./BranchesClient";
 import { BASE_URL } from "../../../environment";
 import { Metadata } from "next";
 
-export async function generateMetadata(): Promise<Metadata> {
-  try {
-    const res = await fetch(`${BASE_URL}seo/get/branches`, { cache: "no-store" });
-
-    if (!res.ok) return {};
-
-    const seoResponse = await res.json();
-    const seo = seoResponse?.data;
-
-    if (!seo) return {};
-
-    return {
-      title: seo.metaTitle,
-      description: seo.metaDescription,
-      keywords: seo.metaKeywords,
-      robots: seo.robots,
-      openGraph: {
-        title: seo.ogTitle || seo.metaTitle,
-        description: seo.ogDescription || seo.metaDescription,
-        images: seo.ogImage ? [{ url: seo.ogImage }] : [],
-      },
-      alternates: {
-        canonical: seo.canonicalUrl,
-      },
-    };
-  } catch (err) {
-    console.error("Error fetching SEO metadata:", err);
-    return {};
-  }
-}
+export const metadata: Metadata = {
+  title: "Pharmacy Near Me | Pharm C Branches Dubai, Sharjah, Ajman",
+  description:
+    "Find your nearest Pharm C pharmacy in Dubai, Sharjah & Ajman. Check opening hours, get directions or call toll free 800 722 335.",
+  keywords: [
+    "pharmacy open near me 24 hours",
+    "pharmacy open late near me",
+    "wellness pharmacy near me",
+    "24 hour pharmacy open near me",
+  ],
+  alternates: {
+    canonical: "https://www.pharmc.ae/branches",
+  },
+  openGraph: {
+    title: "Pharmacy Near Me | Pharm C Branches Dubai, Sharjah, Ajman",
+    description:
+      "Find your nearest Pharm C pharmacy in Dubai, Sharjah & Ajman. Check opening hours, get directions or call toll free 800 722 335.",
+    url: "https://www.pharmc.ae/branches",
+    siteName: "Pharm C",
+    locale: "en_AE",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Pharmacy Near Me | Pharm C Branches Dubai, Sharjah, Ajman",
+    description:
+      "Find your nearest Pharm C pharmacy in Dubai, Sharjah & Ajman. Check opening hours, get directions or call toll free 800 722 335.",
+  },
+};
 
 export default async function BranchesPage() {
   let seoData = null;
