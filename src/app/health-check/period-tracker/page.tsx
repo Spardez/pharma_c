@@ -5,36 +5,34 @@ import { BASE_URL } from "../../../../environment";
 import { Metadata } from "next";
 import CTASection from "@/components/common/CTASection";
 
-export async function generateMetadata(): Promise<Metadata> {
-  try {
-    const res = await fetch(`${BASE_URL}seo/get/period`, { cache: "no-store" });
-
-    if (!res.ok) return {};
-
-    const seoResponse = await res.json();
-    const seo = seoResponse?.data;
-
-    if (!seo) return {};
-
-    return {
-      title: seo.metaTitle,
-      description: seo.metaDescription,
-      keywords: seo.metaKeywords,
-      robots: seo.robots,
-      openGraph: {
-        title: seo.ogTitle || seo.metaTitle,
-        description: seo.ogDescription || seo.metaDescription,
-        images: seo.ogImage ? [{ url: seo.ogImage }] : [],
-      },
-      alternates: {
-        canonical: seo.canonicalUrl,
-      },
-    };
-  } catch (err) {
-    console.error("Error fetching SEO metadata:", err);
-    return {};
-  }
-}
+export const metadata: Metadata = {
+  title: "Period Tracker & Calculator | Next Period Date | Pharm C",
+  description:
+    "Track your cycle and predict your next period date with Pharm C's free period tracker. Simple and easy to use.",
+  keywords: [
+    "period tracker",
+    "period calculator",
+    "next period date calculator",
+  ],
+  alternates: {
+    canonical: "https://www.pharmc.ae/health-check/period-tracker",
+  },
+  openGraph: {
+    title: "Period Tracker & Calculator | Next Period Date | Pharm C",
+    description:
+      "Track your cycle and predict your next period date with Pharm C's free period tracker. Simple and easy to use.",
+    url: "https://www.pharmc.ae/health-check/period-tracker",
+    siteName: "Pharm C",
+    locale: "en_AE",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Period Tracker & Calculator | Next Period Date | Pharm C",
+    description:
+      "Track your cycle and predict your next period date with Pharm C's free period tracker. Simple and easy to use.",
+  },
+};
 
 const PeriodTrackerPage = async () => {
   let seoData = null;

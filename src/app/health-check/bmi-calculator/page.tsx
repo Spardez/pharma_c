@@ -5,36 +5,30 @@ import CTASection from "@/components/common/CTASection";
 import { Metadata } from "next";
 import { BASE_URL } from "../../../../environment";
 
-export async function generateMetadata(): Promise<Metadata> {
-  try {
-    const res = await fetch(`${BASE_URL}seo/get/bmi`, { cache: "no-store" });
-
-    if (!res.ok) return {};
-
-    const seoResponse = await res.json();
-    const seo = seoResponse?.data;
-
-    if (!seo) return {};
-
-    return {
-      title: seo.metaTitle,
-      description: seo.metaDescription,
-      keywords: seo.metaKeywords,
-      robots: seo.robots,
-      openGraph: {
-        title: seo.ogTitle || seo.metaTitle,
-        description: seo.ogDescription || seo.metaDescription,
-        images: seo.ogImage ? [{ url: seo.ogImage }] : [],
-      },
-      alternates: {
-        canonical: seo.canonicalUrl,
-      },
-    };
-  } catch (err) {
-    console.error("Error fetching SEO metadata:", err);
-    return {};
-  }
-}
+export const metadata: Metadata = {
+  title: "BMI Calculator Online | Check Your BMI Free | Pharm C",
+  description:
+    "Use Pharm C's free BMI calculator to check your body mass index in seconds. Get guidance from certified pharmacists across the UAE.",
+  keywords: ["BMI calculator UAE", "BMI calculator online"],
+  alternates: {
+    canonical: "https://www.pharmc.ae/health-check/bmi-calculator",
+  },
+  openGraph: {
+    title: "BMI Calculator Online | Check Your BMI Free | Pharm C",
+    description:
+      "Use Pharm C's free BMI calculator to check your body mass index in seconds. Get guidance from certified pharmacists across the UAE.",
+    url: "https://www.pharmc.ae/health-check/bmi-calculator",
+    siteName: "Pharm C",
+    locale: "en_AE",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "BMI Calculator Online | Check Your BMI Free | Pharm C",
+    description:
+      "Use Pharm C's free BMI calculator to check your body mass index in seconds. Get guidance from certified pharmacists across the UAE.",
+  },
+};
 
 const BmiCalculatorPage = async () => {
   let seoData = null;

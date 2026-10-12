@@ -14,36 +14,34 @@ import { Metadata } from "next";
 import StickyBranchButton from "@/components/home/StickyBranchButton";
 import TeamSection from "@/components/about/TeamSection";
 
-export async function generateMetadata(): Promise<Metadata> {
-  try {
-    const res = await fetch(`${BASE_URL}seo/get/home`, { cache: "no-store" });
-
-    if (!res.ok) return {};
-
-    const seoResponse = await res.json();
-    const seo = seoResponse?.data;
-
-    if (!seo) return {};
-
-    return {
-      title: seo.metaTitle,
-      description: seo.metaDescription,
-      keywords: seo.metaKeywords,
-      robots: seo.robots,
-      openGraph: {
-        title: seo.ogTitle || seo.metaTitle,
-        description: seo.ogDescription || seo.metaDescription,
-        images: seo.ogImage ? [{ url: seo.ogImage }] : [],
-      },
-      alternates: {
-        canonical: seo.canonicalUrl,
-      },
-    };
-  } catch (err) {
-    console.error("Error fetching SEO metadata:", err);
-    return {};
-  }
-}
+export const metadata: Metadata = {
+  title: "Pharm C | 24 Hour Pharmacy & Online Pharmacy in Dubai, UAE",
+  description:
+    "Pharm C is your neighbourhood pharmacy in Dubai, Sharjah & Ajman. 24/7 service, free express home delivery & insurance accepted. Call 800 722 335.",
+  keywords: [
+    "online pharmacy dubai",
+    "24 hour pharmacy open near me",
+    "pharmacy delivery dubai",
+  ],
+  alternates: {
+    canonical: "https://www.pharmc.ae/",
+  },
+  openGraph: {
+    title: "Pharm C | 24 Hour Pharmacy & Online Pharmacy in Dubai, UAE",
+    description:
+      "Pharm C is your neighbourhood pharmacy in Dubai, Sharjah & Ajman. 24/7 service, free express home delivery & insurance accepted. Call 800 722 335.",
+    url: "https://www.pharmc.ae/",
+    siteName: "Pharm C",
+    locale: "en_AE",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Pharm C | 24 Hour Pharmacy & Online Pharmacy in Dubai, UAE",
+    description:
+      "Pharm C is your neighbourhood pharmacy in Dubai, Sharjah & Ajman. 24/7 service, free express home delivery & insurance accepted. Call 800 722 335.",
+  },
+};
 
 export default async function Home() {
   let seoData = null;

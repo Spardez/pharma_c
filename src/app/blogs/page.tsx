@@ -6,36 +6,30 @@ import { BASE_URL } from "../../../environment";
 import { Metadata } from "next";
 import blogsData from "@/data/blogs.json";
 
-export async function generateMetadata(): Promise<Metadata> {
-  try {
-    const res = await fetch(`${BASE_URL}seo/get/blogs`, { cache: "no-store" });
-
-    if (!res.ok) return {};
-
-    const seoResponse = await res.json();
-    const seo = seoResponse?.data;
-
-    if (!seo) return {};
-
-    return {
-      title: seo.metaTitle,
-      description: seo.metaDescription,
-      keywords: seo.metaKeywords,
-      robots: seo.robots,
-      openGraph: {
-        title: seo.ogTitle || seo.metaTitle,
-        description: seo.ogDescription || seo.metaDescription,
-        images: seo.ogImage ? [{ url: seo.ogImage }] : [],
-      },
-      alternates: {
-        canonical: seo.canonicalUrl,
-      },
-    };
-  } catch (err) {
-    console.error("Error fetching SEO metadata:", err);
-    return {};
-  }
-}
+export const metadata: Metadata = {
+  title: "Health Blog | Pharmacy Tips & Wellness Advice | Pharm C",
+  description:
+    "Expert health tips, wellness advice and medicine guidance from the Pharm C pharmacist team to keep you and your family healthy.",
+  keywords: ["wellness pharmacy", "pharmacy health tips"],
+  alternates: {
+    canonical: "https://www.pharmc.ae/blogs",
+  },
+  openGraph: {
+    title: "Health Blog | Pharmacy Tips & Wellness Advice | Pharm C",
+    description:
+      "Expert health tips, wellness advice and medicine guidance from the Pharm C pharmacist team to keep you and your family healthy.",
+    url: "https://www.pharmc.ae/blogs",
+    siteName: "Pharm C",
+    locale: "en_AE",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Health Blog | Pharmacy Tips & Wellness Advice | Pharm C",
+    description:
+      "Expert health tips, wellness advice and medicine guidance from the Pharm C pharmacist team to keep you and your family healthy.",
+  },
+};
 
 export default async function BlogsPage() {
   let seoData = null;

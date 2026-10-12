@@ -6,8 +6,11 @@ export default function robots(): MetadataRoute.Robots {
   return {
     rules: {
       userAgent: "*",
-      allow: "/",
+      disallow: ["/cgi-bin/"],
     },
-    sitemap: `${SITE_URL}/sitemap.xml`,
+    sitemap: [
+      `${SITE_URL}/`,
+      `${SITE_URL}/sitemap.xml`,
+    ],
   };
 }

@@ -1,8 +1,31 @@
-"use client";
-
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { Metadata } from "next";
+
+export const metadata: Metadata = {
+  title: "Terms & Conditions | Pharm C Pharmacy UAE",
+  description:
+    "Read the terms and conditions for using the Pharm C website and pharmacy services in the UAE.",
+  alternates: {
+    canonical: "https://www.pharmc.ae/terms",
+  },
+  openGraph: {
+    title: "Terms & Conditions | Pharm C Pharmacy UAE",
+    description:
+      "Read the terms and conditions for using the Pharm C website and pharmacy services in the UAE.",
+    url: "https://www.pharmc.ae/terms",
+    siteName: "Pharm C",
+    locale: "en_AE",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Terms & Conditions | Pharm C Pharmacy UAE",
+    description:
+      "Read the terms and conditions for using the Pharm C website and pharmacy services in the UAE.",
+  },
+};
 
 const TermsOfService = () => {
   return (
