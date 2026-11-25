@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 
 import { getData } from "@/lib/api";
+import { staticBlogs } from "@/data/staticBlogs";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.pharmc.ae";
 
@@ -45,7 +46,15 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority,
   }));
 
-  const blogs = await fetchSlugs("/blog/weblist", "/blogs", 0.6);
+  const staticBlogUrls: MetadataRoute.Sitemap = staticBlogs.map((item) => ({
+    url: `${SITE_URL}/blogs/${item.slug}`,
+    lastModified: new Date(item.dateOfPosting),
+    changeFrequency: "weekly" as const,
+    priority: 0.7,
+  }));
 
-  return [...pages, ...blogs];
+  const blogs = await fetchSlugs("/blog/weblist", "/blogs", 0.6);
+  const dynamicBlogs = blogs.filter((b) => !staticBlogUrls.some((sb) => sb.url === b.url));
+
+  return [...pages, ...staticBlogUrls, ...dynamicBlogs];
 }

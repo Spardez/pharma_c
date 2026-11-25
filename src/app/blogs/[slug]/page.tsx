@@ -1,75 +1,149 @@
-"use client";
-
-import React, { useEffect, useState } from "react";
+import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLeft, Loader2 } from "lucide-react";
-import { getData } from "@/lib/api";
+import { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { ArrowLeft } from "lucide-react";
+import { getBlogBySlug, getRecentBlogs, getAllBlogs } from "@/lib/blogs";
 
-export default function BlogDetail({ params }: { params: Promise<{ slug: string }> }) {
-  const [blog, setBlog] = useState<any>(null);
-  const [recentBlogs, setRecentBlogs] = useState<any[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(false);
+interface Props {
+  params: Promise<{ slug: string }>;
+}
 
-  useEffect(() => {
-    const fetchBlogData = async () => {
-      try {
-        const resolvedParams = await params;
-        
-        // Fetch current blog
-        const response = await getData(`/blog/web/${resolvedParams.slug}`);
-        
-        if (response.status && response.data) {
-          setBlog(response.data);
-          
-          // Fetch recent blogs for sidebar
-          const listResponse = await getData("/blog/weblist?limit=4");
-          if (listResponse.status && listResponse.data) {
-            // Filter out current blog and take top 3
-            const filtered = listResponse.data
-              .filter((b: any) => b.slug !== resolvedParams.slug)
-              .slice(0, 3);
-            setRecentBlogs(filtered);
-          }
-        } else {
-          setError(true);
-        }
-      } catch (err) {
-        console.error("Failed to fetch blog data:", err);
-        setError(true);
-      } finally {
-        setLoading(false);
-      }
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { slug } = await params;
+  const blog = await getBlogBySlug(slug);
+
+  if (!blog) {
+    return {
+      title: "Blog Not Found | Pharm C",
+      description: "The requested health article could not be found.",
     };
-
-    fetchBlogData();
-  }, [params]);
-
-  if (loading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center">
-        <Loader2 className="w-10 h-10 animate-spin text-primary-blue" />
-      </div>
-    );
   }
 
-  if (error || !blog) {
-    return (
-      <main className="min-h-screen flex flex-col items-center justify-center bg-gray-50 gap-4">
-        <h1 className="text-3xl font-bold text-primary-navy">Blog Not Found</h1>
-        <p className="text-text-secondary">The blog post you are looking for does not exist or may have been removed.</p>
-        <Link href="/blogs" className="inline-flex items-center gap-2 mt-4 text-primary-blue font-semibold hover:underline">
-          <ArrowLeft className="w-4 h-4" /> Back to Blogs
-        </Link>
-      </main>
-    );
+  const title = blog.seoTitle || `${blog.title} | Pharm C`;
+  const description =
+    blog.metaDescription ||
+    (blog.content ? blog.content.replace(/<[^>]*>/g, "").slice(0, 160) : blog.title);
+  const canonicalUrl = `https://www.pharmc.ae/blogs/${blog.slug}`;
+  const imageUrl = blog.image.startsWith("http")
+    ? blog.image
+    : `https://www.pharmc.ae${blog.image}`;
+
+  return {
+    title,
+    description,
+    keywords: blog.keywords || ["pharmacy UAE", "health advice"],
+    alternates: {
+      canonical: canonicalUrl,
+    },
+    openGraph: {
+      title,
+      description,
+      url: canonicalUrl,
+      siteName: "Pharm C",
+      locale: "en_AE",
+      type: "article",
+      publishedTime: blog.dateOfPosting,
+      images: [
+        {
+          url: imageUrl,
+          alt: blog.imageAlt || blog.title,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [imageUrl],
+    },
+  };
+}
+
+// Generate static params for known blogs
+export async function generateStaticParams() {
+  const blogs = await getAllBlogs();
+  return blogs.map((b) => ({ slug: b.slug }));
+}
+
+function formatBlogContent(content: string) {
+  if (!content) return "";
+  if (content.includes("<p>") || content.includes("<h2") || content.includes("<div>")) {
+    return content;
   }
+  return content
+    .replace(/\n\n/g, "<br/><br/>")
+    .replace(/## (.*?)\n/g, "<h2 class='text-2xl font-bold mt-8 mb-4 text-gray-900'>$1</h2>")
+    .replace(/### (.*?)\n/g, "<h3 class='text-xl font-bold mt-6 mb-3 text-gray-900'>$1</h3>")
+    .replace(/- (.*?)\n/g, "<li class='ml-4 list-disc text-gray-700 my-1'>$1</li>");
+}
+
+export default async function BlogDetail({ params }: Props) {
+  const { slug } = await params;
+  const blog = await getBlogBySlug(slug);
+
+  if (!blog) {
+    notFound();
+  }
+
+  const recentBlogs = await getRecentBlogs(blog.slug, 3);
+
+  // Structured Data (JSON-LD) for SEO
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: blog.title,
+    description: blog.metaDescription || blog.title,
+    image: blog.image.startsWith("http") ? blog.image : `https://www.pharmc.ae${blog.image}`,
+    datePublished: blog.dateOfPosting,
+    dateModified: blog.dateOfPosting,
+    author: {
+      "@type": "Organization",
+      name: blog.writerName || "Pharm C Clinical Team",
+    },
+    publisher: {
+      "@type": "Organization",
+      name: "Pharm C",
+      logo: {
+        "@type": "ImageObject",
+        url: "https://www.pharmc.ae/logo/pharma_logo.png",
+      },
+    },
+    mainEntityOfPage: {
+      "@type": "WebPage",
+      "@id": `https://www.pharmc.ae/blogs/${blog.slug}`,
+    },
+  };
+
+  const faqJsonLd = blog.faqs && blog.faqs.length > 0 ? {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: blog.faqs.map((faq) => ({
+      "@type": "Question",
+      name: faq.question,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: faq.answer,
+      },
+    })),
+  } : null;
 
   return (
     <main className="min-h-screen bg-white pt-28 pb-20">
+      {/* Schema.org Rich Results */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+      {faqJsonLd && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
+        />
+      )}
+
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
         {/* Back link */}
         <div className="mb-8">
           <Link
@@ -79,13 +153,13 @@ export default function BlogDetail({ params }: { params: Promise<{ slug: string 
             <div className="flex items-center justify-center w-8 h-8 rounded-full border border-gray-200 group-hover:border-primary-blue transition-colors">
               <ArrowLeft className="w-4 h-4" />
             </div>
-            Back
+            Back to Blogs
           </Link>
         </div>
 
         <div className="flex flex-col lg:flex-row gap-12">
-          {/* Main Content Area (Left side on desktop) */}
-          <div className="flex-1 lg:max-w-[calc(100%-380px)]">
+          {/* Main Content Area */}
+          <article className="flex-1 lg:max-w-[calc(100%-380px)]">
             {/* Title */}
             <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-gray-900 leading-tight mb-8">
               {blog.title}
@@ -95,14 +169,14 @@ export default function BlogDetail({ params }: { params: Promise<{ slug: string 
             <div className="relative w-full h-[300px] sm:h-[480px] rounded-3xl overflow-hidden mb-8 shadow-xl shadow-primary-blue/5">
               <Image
                 src={blog.image}
-                alt={blog.title}
+                alt={blog.imageAlt || blog.title}
                 fill
                 className="object-cover"
                 priority
               />
             </div>
 
-            {/* Writer Info & Read Time (Below hero image) */}
+            {/* Writer Info & Read Time */}
             <div className="flex flex-row sm:flex-row sm:items-center justify-between gap-4 mb-10 pb-6 border-b border-gray-100">
               <div className="flex items-center gap-4">
                 <div className="relative w-10 h-10 rounded-full overflow-hidden border border-primary-blue/10 shrink-0">
@@ -126,31 +200,31 @@ export default function BlogDetail({ params }: { params: Promise<{ slug: string 
                   </span>
                 </div>
               </div>
-              
-              {/* Read Time on the Right */}
-              <div className="flex items-center gap-2 px-4 py-2  shrink-0 self-start sm:self-center">
+
+              {/* Read Time */}
+              <div className="flex items-center gap-2 px-4 py-2 shrink-0 self-start sm:self-center">
                 <span className="text-gray-600 font-semibold text-sm tracking-tight">
                   {blog.readTime || "5 min read"}
                 </span>
               </div>
             </div>
 
-            {/* Content */}
-            <div className="prose prose-lg prose-gray max-w-none
-              prose-headings:font-bold prose-headings:text-gray-900
-              prose-p:text-gray-600 prose-p:leading-relaxed prose-p:mb-6
-              prose-a:text-primary-blue prose-a:font-semibold prose-a:no-underline hover:prose-a:underline
-              prose-strong:text-gray-900
-              prose-img:rounded-2xl prose-img:shadow-lg
-              prose-li:text-gray-600">
+            {/* Content Body */}
+            <div
+              className="prose prose-lg prose-gray max-w-none
+                prose-headings:font-bold prose-headings:text-gray-900
+                prose-h2:text-2xl prose-h2:md:text-3xl prose-h2:mt-10 prose-h2:mb-4
+                prose-h3:text-xl prose-h3:mt-8 prose-h3:mb-3
+                prose-p:text-gray-600 prose-p:leading-relaxed prose-p:mb-6
+                prose-a:text-primary-blue prose-a:font-semibold prose-a:no-underline hover:prose-a:underline
+                prose-strong:text-gray-900
+                prose-img:rounded-2xl prose-img:shadow-lg
+                prose-li:text-gray-600"
+            >
               {blog.content ? (
                 <div
                   dangerouslySetInnerHTML={{
-                    __html: blog.content
-                      .replace(/\n\n/g, "<br/><br/>")
-                      .replace(/## (.*?)\n/g, "<h2>$1</h2>")
-                      .replace(/### (.*?)\n/g, "<h3>$1</h3>")
-                      .replace(/- (.*?)\n/g, "<li>$1</li>"),
+                    __html: formatBlogContent(blog.content),
                   }}
                 />
               ) : (
@@ -159,9 +233,9 @@ export default function BlogDetail({ params }: { params: Promise<{ slug: string 
                 </div>
               )}
             </div>
-          </div>
+          </article>
 
-          {/* Sidebar (Right side on desktop) */}
+          {/* Sidebar */}
           <aside className="lg:w-[340px] shrink-0">
             <div className="sticky top-28 space-y-10">
               {/* Recent Posts Section */}
@@ -169,9 +243,9 @@ export default function BlogDetail({ params }: { params: Promise<{ slug: string 
                 <section>
                   <h3 className="text-2xl font-bold text-gray-900 mb-6 tracking-tight">Recent Posts</h3>
                   <div className="space-y-4">
-                    {recentBlogs.map((item: any) => (
-                      <Link 
-                        key={item.id} 
+                    {recentBlogs.map((item) => (
+                      <Link
+                        key={item.id}
                         href={`/blogs/${item.slug}`}
                         className="group block p-3 rounded-2xl border border-gray-100 hover:border-primary-blue/30 hover:bg-primary-blue/[0.02] hover:shadow-lg hover:shadow-primary-blue/5 transition-all duration-300 bg-white"
                       >
@@ -196,15 +270,15 @@ export default function BlogDetail({ params }: { params: Promise<{ slug: string 
                 </section>
               )}
 
-              {/* Keywords Section (Now below Recent Posts) */}
+              {/* Keywords / Tags Section */}
               {blog.keywords && blog.keywords.length > 0 && (
                 <section className="pt-6 border-t border-gray-100">
                   <h3 className="text-lg font-bold text-gray-900 mb-4">Tags & Keywords</h3>
                   <div className="flex flex-wrap gap-2">
-                    {blog.keywords.map((keyword: string, idx: number) => (
-                      <span 
+                    {blog.keywords.map((keyword, idx) => (
+                      <span
                         key={idx}
-                        className="px-4 py-2 bg-gray-50 text-[13px] font-semibold text-gray-600 rounded-xl border border-gray-100  cursor-default"
+                        className="px-4 py-2 bg-gray-50 text-[13px] font-semibold text-gray-600 rounded-xl border border-gray-100 cursor-default"
                       >
                         {keyword}
                       </span>
@@ -212,6 +286,28 @@ export default function BlogDetail({ params }: { params: Promise<{ slug: string 
                   </div>
                 </section>
               )}
+
+              {/* Quick Branch & Delivery Callout */}
+              <div className="p-6 rounded-2xl bg-primary-navy text-white space-y-4">
+                <h4 className="text-lg font-bold">24/7 Healthcare Support</h4>
+                <p className="text-sm text-gray-200 leading-relaxed">
+                  Have questions about your prescription or symptoms? Talk directly with our UAE licensed pharmacists.
+                </p>
+                <div className="space-y-2 pt-2">
+                  <a
+                    href="tel:800722335"
+                    className="block w-full py-2.5 px-4 text-center rounded-xl bg-primary-blue hover:bg-sky-400 font-bold text-sm text-white transition-colors"
+                  >
+                    Call Toll Free 800 722 335
+                  </a>
+                  <Link
+                    href="/branches"
+                    className="block w-full py-2.5 px-4 text-center rounded-xl border border-white/20 hover:bg-white/10 font-bold text-sm text-white transition-colors"
+                  >
+                    Find Nearest Branch
+                  </Link>
+                </div>
+              </div>
             </div>
           </aside>
         </div>
