@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" width="100%" height="100%">
+  <defs>
+    <linearGradient id="headerGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#12284C" />
+      <stop offset="100%" stop-color="#00A1E4" />
+    </linearGradient>
+    <filter id="shadow" x="-5%" y="-5%" width="110%" height="110%">
+      <feDropShadow dx="0" dy="4" stdDeviation="8" flood-opacity="0.08" />
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="520" rx="20" fill="#F8FAFC" />
+  
+  <!-- Header Bar -->
+  <rect width="800" height="90" rx="20" fill="url(#headerGrad)" />
+  <rect y="70" width="800" height="20" fill="url(#headerGrad)" />
+
+  <text x="40" y="44" fill="#FFFFFF" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="22" font-weight="bold">Cold vs. Flu: Quick Symptom Guide</text>
+  <text x="40" y="68" fill="#E0F2FE" font-family="'Satoshi', system-ui, sans-serif" font-size="14">Pharm C Pharmacy UAE • Expert Clinical Care & Guidance</text>
+
+  <!-- Table Container Card -->
+  <rect x="30" y="110" width="740" height="340" rx="14" fill="#FFFFFF" filter="url(#shadow)" stroke="#E2E8F0" stroke-width="1" />
+
+  <!-- Table Header -->
+  <rect x="30" y="110" width="740" height="46" rx="14" fill="#F1F5F9" />
+  <rect x="30" y="142" width="740" height="14" fill="#F1F5F9" />
+  
+  <text x="60" y="139" fill="#475569" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="14" font-weight="700">SYMPTOM</text>
+  <text x="310" y="139" fill="#0284C7" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="14" font-weight="700">COLD (Gradual)</text>
+  <text x="560" y="139" fill="#DC2626" font-family="'Plus Jakarta Sans', system-ui, sans-serif" font-size="14" font-weight="700">FLU (Sudden)</text>
+
+  <!-- Row 1: Start -->
+  <line x1="30" y1="156" x2="770" y2="156" stroke="#E2E8F0" stroke-width="1" />
+  <text x="60" y="184" fill="#0F172A" font-family="'Satoshi', system-ui, sans-serif" font-size="14" font-weight="600">Onset of Symptoms</text>
+  <text x="310" y="184" fill="#334155" font-family="'Satoshi', system-ui, sans-serif" font-size="14">Gradual, over 1 to 2 days</text>
+  <text x="560" y="184" fill="#991B1B" font-family="'Satoshi', system-ui, sans-serif" font-size="14" font-weight="600">Sudden, within hours</text>
+
+  <!-- Row 2: Fever -->
+  <line x1="30" y1="202" x2="770" y2="202" stroke="#E2E8F0" stroke-width="1" />
+  <text x="60" y="230" fill="#0F172A" font-family="'Satoshi', system-ui, sans-serif" font-size="14" font-weight="600">Fever</text>
+  <text x="310" y="230" fill="#334155" font-family="'Satoshi', system-ui, sans-serif" font-size="14">Uncommon or mild</text>
+  <text x="560" y="230" fill="#991B1B" font-family="'Satoshi', system-ui, sans-serif" font-size="14" font-weight="600">Common, can be high (38°C+)</text>
+
+  <!-- Row 3: Body Aches -->
+  <line x1="30" y1="248" x2="770" y2="248" stroke="#E2E8F0" stroke-width="1" />
+  <text x="60" y="276" fill="#0F172A" font-family="'Satoshi', system-ui, sans-serif" font-size="14" font-weight="600">Body Aches</text>
+  <text x="310" y="276" fill="#334155" font-family="'Satoshi', system-ui, sans-serif" font-size="14">Mild or slight</text>
+  <text x="560" y="276" fill="#991B1B" font-family="'Satoshi', system-ui, sans-serif" font-size="14" font-weight="600">Strong, prominent</text>
+
+  <!-- Row 4: Tiredness -->
+  <line x1="30" y1="294" x2="770" y2="294" stroke="#E2E8F0" stroke-width="1" />
+  <text x="60" y="322" fill="#0F172A" font-family="'Satoshi', system-ui, sans-serif" font-size="14" font-weight="600">Exhaustion / Fatigue</text>
+  <text x="310" y="322" fill="#334155" font-family="'Satoshi', system-ui, sans-serif" font-size="14">Mild, can still work</text>
+  <text x="560" y="322" fill="#991B1B" font-family="'Satoshi', system-ui, sans-serif" font-size="14" font-weight="600">Heavy, can last 2-3 weeks</text>
+
+  <!-- Row 5: Runny Nose -->
+  <line x1="30" y1="340" x2="770" y2="340" stroke="#E2E8F0" stroke-width="1" />
+  <text x="60" y="368" fill="#0F172A" font-family="'Satoshi', system-ui, sans-serif" font-size="14" font-weight="600">Runny / Blocked Nose</text>
+  <text x="310" y="368" fill="#0284C7" font-family="'Satoshi', system-ui, sans-serif" font-size="14" font-weight="600">Very common</text>
+  <text x="560" y="368" fill="#334155" font-family="'Satoshi', system-ui, sans-serif" font-size="14">Sometimes</text>
+
+  <!-- Row 6: Usual recovery -->
+  <line x1="30" y1="386" x2="770" y2="386" stroke="#E2E8F0" stroke-width="1" />
+  <text x="60" y="414" fill="#0F172A" font-family="'Satoshi', system-ui, sans-serif" font-size="14" font-weight="600">Usual Recovery</text>
+  <text x="310" y="414" fill="#334155" font-family="'Satoshi', system-ui, sans-serif" font-size="14">About 7 to 10 days</text>
+  <text x="560" y="414" fill="#334155" font-family="'Satoshi', system-ui, sans-serif" font-size="14">About 1-2 weeks</text>
+
+  <!-- Footer Notice -->
+  <text x="40" y="482" fill="#64748B" font-family="'Satoshi', system-ui, sans-serif" font-size="12">⚠️ Emergency Warning: Trouble breathing, high persistent fever, or chest pain requires prompt medical consultation. Call 998 in an emergency.</text>
+  <text x="40" y="502" fill="#00A1E4" font-family="'Satoshi', system-ui, sans-serif" font-size="12" font-weight="600">Pharm C Pharmacy UAE • Call Toll-Free: 800 722 335 • 24/7 Delivery Across Dubai, Sharjah &amp; Ajman</text>
+</svg>

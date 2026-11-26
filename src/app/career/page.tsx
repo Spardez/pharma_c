@@ -6,36 +6,30 @@ import careerData from "@/data/career.json";
 import { BASE_URL } from "../../../environment";
 import { Metadata } from "next";
 
-export async function generateMetadata(): Promise<Metadata> {
-  try {
-    const res = await fetch(`${BASE_URL}seo/get/career`, { cache: "no-store" });
-
-    if (!res.ok) return {};
-
-    const seoResponse = await res.json();
-    const seo = seoResponse?.data;
-
-    if (!seo) return {};
-
-    return {
-      title: seo.metaTitle,
-      description: seo.metaDescription,
-      keywords: seo.metaKeywords,
-      robots: seo.robots,
-      openGraph: {
-        title: seo.ogTitle || seo.metaTitle,
-        description: seo.ogDescription || seo.metaDescription,
-        images: seo.ogImage ? [{ url: seo.ogImage }] : [],
-      },
-      alternates: {
-        canonical: seo.canonicalUrl,
-      },
-    };
-  } catch (err) {
-    console.error("Error fetching SEO metadata:", err);
-    return {};
-  }
-}
+export const metadata: Metadata = {
+  title: "Careers | Join Pharm C Pharmacy UAE",
+  description:
+    "Explore career opportunities and job openings at Pharm C Pharmacy across Dubai, Sharjah and Ajman. Join our healthcare team.",
+  keywords: ["Pharm C careers", "pharmacy jobs Dubai", "pharmacist jobs UAE"],
+  alternates: {
+    canonical: "https://www.pharmc.ae/career",
+  },
+  openGraph: {
+    title: "Careers | Join Pharm C Pharmacy UAE",
+    description:
+      "Explore career opportunities and job openings at Pharm C Pharmacy across Dubai, Sharjah and Ajman. Join our healthcare team.",
+    url: "https://www.pharmc.ae/career",
+    siteName: "Pharm C",
+    locale: "en_AE",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Careers | Join Pharm C Pharmacy UAE",
+    description:
+      "Explore career opportunities and job openings at Pharm C Pharmacy across Dubai, Sharjah and Ajman. Join our healthcare team.",
+  },
+};
 
 export default async function CareerPage() {
   let seoData = null;

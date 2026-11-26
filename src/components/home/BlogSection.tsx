@@ -4,19 +4,17 @@ import Image from "next/image";
 import Link from "next/link";
 import { Clock, ArrowRight, Loader2 } from "lucide-react";
 import { motion } from "framer-motion";
-import { getData } from "@/lib/api";
+import { getAllBlogs, UnifiedBlog } from "@/lib/blogs";
 
 const BlogSection = () => {
-  const [blogs, setBlogs] = useState<any[]>([]);
+  const [blogs, setBlogs] = useState<UnifiedBlog[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     const fetchBlogs = async () => {
       try {
-        const response = await getData("/blog/weblist?limit=3");
-        if (response.status) {
-          setBlogs(response.data);
-        }
+        const data = await getAllBlogs({ limit: 3 });
+        setBlogs(data);
       } catch (error) {
         console.error("Failed to fetch blogs for home:", error);
       } finally {

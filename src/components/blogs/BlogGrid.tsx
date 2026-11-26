@@ -4,22 +4,20 @@ import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Clock, ArrowRight, Loader2 } from "lucide-react";
-import { getData } from "@/lib/api";
+import { getAllBlogs, UnifiedBlog } from "@/lib/blogs";
 import blogsData from "@/data/blogs.json";
 import { motion } from "framer-motion";
 
 const BlogGrid = () => {
   const { blogList } = blogsData;
-  const [blogs, setBlogs] = useState<any[]>([]);
+  const [blogs, setBlogs] = useState<UnifiedBlog[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     const fetchBlogs = async () => {
       try {
-        const response = await getData("/blog/weblist");
-        if (response.status) {
-          setBlogs(response.data);
-        }
+        const data = await getAllBlogs();
+        setBlogs(data);
       } catch (error) {
         console.error("Failed to fetch blogs:", error);
       } finally {
