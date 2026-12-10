@@ -13,7 +13,7 @@ import { BASE_URL } from "../../environment";
 import { Metadata } from "next";
 import StickyBranchButton from "@/components/home/StickyBranchButton";
 import TeamSection from "@/components/about/TeamSection";
-
+// Changes
 export const metadata: Metadata = {
   title: "Pharm C | 24 Hour Pharmacy & Online Pharmacy in Dubai, UAE",
   description:
