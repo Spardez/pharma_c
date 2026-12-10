@@ -28,6 +28,7 @@ const Navbar = () => {
       document.body.style.overflow = "unset";
     };
   }, [isOpen]);
+  console.log("Robin is her");
 
   return (
     <div className="fixed top-4 md:top-4 left-0 w-full z-50 px-4 md:px-6 lg:px-8 pointer-events-none">
