@@ -1,0 +1,74 @@
+name: Sync client main
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+concurrency:
+  group: pharma-client-main
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    if: github.repository == 'Spardez/pharma_c' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          ref: main
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Authenticate to the client repository
+        env:
+          CLIENT_KEY: ${{ secrets.PHARMA_CLIENT_DEPLOY_KEY }}
+        run: |
+          set -euo pipefail
+          umask 077
+          test -n "$CLIENT_KEY"
+          printf '%s\n' "$CLIENT_KEY" > "$RUNNER_TEMP/client_key"
+          curl -fsSL https://api.github.com/meta | jq -er '.ssh_keys[] | select(startswith("ssh-ed25519 ")) | "github.com " + .' > "$RUNNER_TEMP/hosts"
+          echo "GIT_SSH_COMMAND=ssh -i $RUNNER_TEMP/client_key -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=$RUNNER_TEMP/hosts" >> "$GITHUB_ENV"
+      - name: Publish application files without internal workflows
+        run: |
+          set -euo pipefail
+          git remote add client git@github.com:DnB2023/pharma-web.git
+          git fetch --no-tags client main
+          client=$(git rev-parse FETCH_HEAD)
+          source=$(git rev-parse HEAD)
+          # Compare Git trees without checking out or running client code.
+          app_tree() {
+            git read-tree "$1"
+            git rm -qr --cached --ignore-unmatch -- .github
+            git write-tree
+          }
+          tree=$(app_tree "$source")
+          current=$(app_tree "$client")
+          if [[ "$tree" == "$current" ]]; then
+            echo "Client files are already up to date."
+            exit 0
+          fi
+          baseline=8bd963fd7d0d47ce92a63505bbcb764a4dd9df01
+          if ! git merge-base --is-ancestor "$client" "$source"; then
+            previous=$(git log -1 --format='%(trailers:key=Spardez-Source,valueonly)' "$client")
+            if [[ ! "$previous" =~ ^[0-9a-f]{40}$ ]] ||
+               ! git merge-base --is-ancestor "$previous" "$source" ||
+               [[ "$(app_tree "$previous")" != "$current" ]]; then
+              echo "::error::Client main changed independently. Merge it into Spardez main before syncing."
+              exit 1
+            fi
+          fi
+          git merge-base --is-ancestor "$baseline" "$client"
+          git read-tree "$tree"
+          if git cat-file -e "$client:.github" 2>/dev/null; then
+            git read-tree --prefix=.github/ "$client:.github"
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          next=$(git commit-tree "$(git write-tree)" -p "$client" -m "Sync application from Spardez" -m "Spardez-Source: $source")
+          git push client "$next:refs/heads/main"
+      - name: Remove deploy key
+        if: always()
+        run: rm -f "$RUNNER_TEMP/client_key"
